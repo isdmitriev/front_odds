@@ -1,0 +1,72 @@
+.market-card {
+  display: flex;
+  flex-direction: column;
+  max-width: 340px;
+  background: #12151b;
+  border: 1px solid #232833;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.market-card__header {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8b93a7;
+  background: #171b22;
+  border-bottom: 1px solid #232833;
+}
+
+.market-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+}
+
+.market-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 8px;
+}
+
+.market-line__parametr {
+  flex: 0 0 32px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8b93a7;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-line__outcomes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.market-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #1b1f27;
+  border-radius: 8px;
+}
+
+.market-row__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #d7dae2;
+}
+
+.market-row__price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f5f0;
+  font-variant-numeric: tabular-nums;
+}

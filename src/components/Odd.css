@@ -1,0 +1,78 @@
+.odd-card {
+  display: grid;
+  grid-template-columns: 1fr 0.82fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  background: #12151b;
+  border: 1px solid #232833;
+  border-radius: 10px;
+  max-width: 340px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.odd-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #1b1f27;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.odd-cell:hover {
+  background: #232936;
+  transform: translateY(-1px);
+}
+
+.odd-cell:active {
+  transform: translateY(0);
+}
+
+.odd-cell__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #8b93a7;
+  text-transform: uppercase;
+}
+
+.odd-cell__value {
+  font-size: 17px;
+  font-weight: 700;
+  color: #f5f5f0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Средний блок — ничья, акцентный цвет */
+.odd-cell--draw {
+  background: #201b12;
+}
+
+.odd-cell--draw:hover {
+  background: #2a2216;
+}
+
+.odd-cell--draw .odd-cell__label {
+  color: #c99a4d;
+}
+
+.odd-cell--draw .odd-cell__value {
+  color: #f2a93b;
+}
+
+/* Выбранное состояние */
+.odd-cell.is-selected {
+  border-color: #f2a93b;
+  background: #26210f;
+  box-shadow: 0 0 0 1px rgba(242, 169, 59, 0.35);
+}
+
+.odd-cell.is-selected .odd-cell__label,
+.odd-cell.is-selected .odd-cell__value {
+  color: #f2a93b;
+}

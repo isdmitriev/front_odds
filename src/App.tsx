@@ -1,26 +1,31 @@
 import React from 'react';
 import logo from './logo.svg';
 import './App.css';
+import {mockEvents} from "./mockData";
+import {mockOddMarkets} from "./mockData";
+import OddMarket from "./components/OddMarket";
+
+import TournamentList from "./components/tournaments/TournamentList";
+import EventList from "./components/events/EventList";
+import Tournaments from "./components/tournaments/Tournaments";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    return (
+        <div>
+            <div>
+                <Tournaments/>
+
+
+            </div>
+
+
+            {/*<div>*/}
+            {/*    {mockOddMarkets.map((market, index) => (*/}
+            {/*        <OddMarket key={index} market_conf={market.market_conf} outcomes={market.outcomes}/>*/}
+            {/*    ))}*/}
+            {/*</div>*/}
+        </div>)
 }
+
 
 export default App;
