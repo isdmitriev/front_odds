@@ -1,0 +1,148 @@
+/*
+ * Токены взяты из TournamentList.css один в один — та же ширина,
+ * фон, радиусы, шрифт и акцентный цвет, чтобы карточки стояли рядом
+ * как часть одного интерфейса.
+ */
+
+.odds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 340px;
+  background: #12151b;
+  border: 1px solid #232833;
+  border-radius: 10px;
+  padding: 6px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.odds-list__header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 8px;
+}
+
+.odds-list__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8b93a7;
+}
+
+.odds-list__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f5f5f0;
+}
+
+.odds-list__meta {
+  font-size: 11px;
+  color: #8b93a7;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #1b1f27;
+  border-radius: 8px;
+}
+
+.market-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.market-row__category {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8b93a7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.market-row__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f5f5f0;
+}
+
+.market-row__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.market-row__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.market-row__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.market-row__line-label {
+  flex: none;
+  min-width: 26px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b93a7;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #232833;
+  color: #8b93a7;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge--outcome {
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.badge--outcome:hover {
+  background: #2a303c;
+}
+
+.badge--outcome:active {
+  background: #323a48;
+}
+
+.badge__price {
+  color: #f2a93b;
+  font-weight: 700;
+}
+
+@media (max-width: 360px) {
+  .odds-list {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge--outcome {
+    transition: none;
+  }
+}

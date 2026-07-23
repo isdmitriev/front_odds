@@ -24,6 +24,16 @@
   color: white;
 }
 
+.app-container {
+  display: flex;
+  justify-content: center; /* Центрирование по горизонтали */
+  align-items: center;     /* Центрирование по вертикали */
+  min-height: 100vh;       /* Занимает всю высоту экрана */
+  width: 100%;
+  background-color: #0d1117;
+
+}
+
 .App-link {
   color: #61dafb;
 }
