@@ -1,14 +1,11 @@
 import React from 'react';
 import {EventOddsCard} from './EventOddsCard';
 import type {OddsListResponse} from './types';
-import data from './get-odds.json';
-import {useEffect, useState} from 'react';
-// const response = data as unknown as OddsListResponse;
-import {EventOddFront} from "./types";
-import {Event} from "../events/event";
+
 import {useParams} from 'react-router-dom';
+
 export default function Odds() {
-    const { fixture_id } = useParams<{ fixture_id: string }>();
+    const {fixture_id} = useParams<{ fixture_id: string }>();
     console.log(fixture_id);
 
 
@@ -20,11 +17,11 @@ export default function Odds() {
 
 
     if (!eventOdds) {
-        return <div style={{ color: '#fff', padding: 24 }}>No odds</div>;
+        return <div style={{color: '#fff', padding: 24}}>No odds</div>;
     }
 
     return (
-        <div style={{ background: '#05060a', minHeight: '100vh', padding: 24, display: 'flex', gap: 16 }}>
+        <div style={{background: '#05060a', minHeight: '100vh', padding: 24, display: 'flex', gap: 16}}>
             <EventOddsCard
                 key={eventOdds.id}
                 event={eventOdds}

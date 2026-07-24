@@ -1,12 +1,9 @@
 import React from 'react';
-import logo from './logo.svg';
+
 import './App.css';
-import {mockEvents} from "./mockData";
-import {mockOddMarkets} from "./mockData";
-import OddMarket from "./components/OddMarket";
+
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-import TournamentList from "./components/tournaments/TournamentList";
-import EventList from "./components/events/EventList";
+
 import Tournaments from "./components/tournaments/Tournaments";
 import Odds from "./components/odds/Odds";
 import Events from "./components/events/Events";

@@ -1,6 +1,6 @@
 import React from 'react';
-import {useEffect, useState} from 'react';
-import {Event, EventsList} from "./event";
+
+import {Event} from "./event";
 import {useParams} from 'react-router-dom';
 import EventList from "./EventList";
 
