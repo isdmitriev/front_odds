@@ -1,8 +1,7 @@
 import React from 'react';
 import {useEffect, useState} from 'react';
 import TournamentList, {TournamentsList} from './TournamentList';
-import { Link } from 'react-router-dom';
-import Any = jasmine.Any;
+const API_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000/feed-data/get-all';
 
 // interface Tournament {
 //     tournament_id: number
@@ -27,7 +26,7 @@ export default function Tournaments() {
 
         async function getTournaments() {
             try {
-                const response = await fetch('http://127.0.0.1:8000/feed-data/get-all', {signal: controller.signal})
+                const response = await fetch(API_URL, {signal: controller.signal})
                 if (!response.ok) {
                     throw new Error(`HTTP error: ${response.status}`);
                 }
