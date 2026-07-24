@@ -11,6 +11,7 @@ import Tournaments from "./components/tournaments/Tournaments";
 import Odds from "./components/odds/Odds";
 import Events from "./components/events/Events";
 
+
 function App() {
     return (
         <BrowserRouter>
@@ -26,6 +27,7 @@ function App() {
 
 
                     </Route>
+
 
                 </Routes>
 
