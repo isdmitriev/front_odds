@@ -1,7 +1,8 @@
 import React from 'react';
 import {useEffect, useState} from 'react';
 import TournamentList, {TournamentsList} from './TournamentList';
-const API_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000/feed-data/get-all';
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
 
 // interface Tournament {
 //     tournament_id: number
@@ -26,12 +27,19 @@ export default function Tournaments() {
 
         async function getTournaments() {
             try {
-                const response = await fetch(API_URL, {signal: controller.signal})
+                const response = await fetch(`${API_BASE_URL}/feed-data/get-all`, {
+                    signal: controller.signal,
+                    headers: {
+                        'Content-Type': 'application/json',
+
+                        'ngrok-skip-browser-warning': 'true',
+                    }
+                });
                 if (!response.ok) {
                     throw new Error(`HTTP error: ${response.status}`);
                 }
                 const data = await response.json();
-                localStorage.setItem('feedData',JSON.stringify(data));
+                localStorage.setItem('feedData', JSON.stringify(data));
                 setTournaments(data.tournaments);
 
             } catch (e) {
