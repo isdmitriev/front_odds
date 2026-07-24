@@ -44,7 +44,7 @@ const EventList: React.FC<EventsList> = ({events}) => {
 
                     {event.has_odds ? (
 
-                        <Link className="event-row__link" to={`/odds/event-odds/${event.fixture_id}'`}>View odds</Link>
+                        <Link className="event-row__link" to={`/odds/event-odds/${event.fixture_id}`}>View odds</Link>
                     ) : (
                         <span className="event-row__link is-disabled">View odds</span>
                     )}

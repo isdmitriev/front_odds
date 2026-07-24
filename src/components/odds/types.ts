@@ -30,6 +30,10 @@ export interface EventOddFront {
   markets: Market[];
 }
 
-export interface OddsListResponse {
+export interface Odds{
   odds_list: EventOddFront[];
+
+}
+export interface OddsListResponse {
+  odds:Odds;
 }
