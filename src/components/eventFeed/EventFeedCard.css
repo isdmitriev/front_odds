@@ -1,0 +1,286 @@
+/* Карточка сравнения коэффициентов. Светлая тема, плотная табличная сетка. */
+
+.oc-card {
+    --oc-border: #e2e8f0;
+    --oc-border-strong: #cbd5e1;
+    --oc-text: #0f172a;
+    --oc-muted: #64748b;
+    --oc-bg: #ffffff;
+    --oc-bg-alt: #f8fafc;
+    --oc-best-bg: #ecfdf5;
+    --oc-best-text: #047857;
+    --oc-best-line: #a7f3d0;
+
+    box-sizing: border-box;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    background: var(--oc-bg);
+    border: 1px solid var(--oc-border);
+    border-radius: 10px;
+    color: var(--oc-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial,
+        sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow: hidden;
+}
+
+.oc-card *,
+.oc-card *::before,
+.oc-card *::after {
+    box-sizing: inherit;
+}
+
+/* ─── шапка ─── */
+
+.oc-card__header {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--oc-border);
+    background: var(--oc-bg-alt);
+}
+
+.oc-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--oc-muted);
+}
+
+.oc-card__tournament {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+.oc-card__time::before {
+    content: '·';
+    margin-right: 8px;
+}
+
+.oc-card__time {
+    font-variant-numeric: tabular-nums;
+}
+
+.oc-card__title {
+    margin: 4px 0 0;
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+/* ─── рынки ─── */
+
+.oc-card__body {
+    padding: 4px 0 8px;
+}
+
+.oc-market {
+    padding: 14px 20px 6px;
+    border-top: 1px solid var(--oc-border);
+}
+
+.oc-market:first-child {
+    border-top: 0;
+}
+
+.oc-market__title {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--oc-muted);
+}
+
+.oc-scroll {
+    overflow-x: auto;
+    margin: 0 -4px;
+    padding: 0 4px 4px;
+}
+
+/* ─── таблица ─── */
+
+.oc-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.oc-th {
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--oc-muted);
+    text-align: center;
+    border-bottom: 1px solid var(--oc-border-strong);
+    vertical-align: middle;
+}
+
+.oc-th--provider {
+    text-align: left;
+    min-width: 110px;
+}
+
+.oc-th--sub {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    padding-top: 2px;
+    padding-bottom: 4px;
+}
+
+.oc-tr {
+    border-bottom: 1px solid var(--oc-border);
+}
+
+.oc-tr:last-child {
+    border-bottom: 0;
+}
+
+.oc-tr:hover .oc-td {
+    background: var(--oc-bg-alt);
+}
+
+.oc-tr--main .oc-td--provider {
+    font-weight: 700;
+}
+
+.oc-td {
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.oc-td--provider {
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.oc-td--price {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+    font-size: 14px;
+    min-width: 62px;
+}
+
+.oc-td--pair-end {
+    border-right: 1px solid var(--oc-border);
+}
+
+.oc-tr .oc-td--pair-end:last-child {
+    border-right: 0;
+}
+
+.oc-td--best {
+    background: var(--oc-best-bg);
+    color: var(--oc-best-text);
+    font-weight: 700;
+}
+
+.oc-tr:hover .oc-td--best {
+    background: var(--oc-best-bg);
+}
+
+.oc-td--empty {
+    color: #cbd5e1;
+}
+
+.oc-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 5px;
+    border: 1px solid var(--oc-border-strong);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--oc-muted);
+    vertical-align: middle;
+}
+
+.oc-empty {
+    margin: 0;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--oc-muted);
+}
+
+/* ─── мобильные ─── */
+
+@media (max-width: 640px) {
+    .oc-card__header {
+        padding: 14px 14px 12px;
+    }
+
+    .oc-market {
+        padding: 12px 14px 6px;
+    }
+
+    .oc-card__title {
+        font-size: 16px;
+    }
+}
+
+/* ─── доступность ─── */
+
+.oc-card :focus-visible {
+    outline: 2px solid #0f172a;
+    outline-offset: 2px;
+}
+
+/* ─── фильтр по рынкам ─── */
+
+.oc-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--oc-border);
+}
+
+.oc-chip {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 5px 11px;
+    border: 1px solid var(--oc-border);
+    border-radius: 999px;
+    background: var(--oc-bg);
+    color: var(--oc-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.oc-chip:hover {
+    background: var(--oc-bg-alt);
+    color: var(--oc-text);
+}
+
+.oc-chip--active,
+.oc-chip--active:hover {
+    background: var(--oc-best-bg);
+    border-color: var(--oc-best-line);
+    color: var(--oc-best-text);
+}
+
+@media (max-width: 640px) {
+    .oc-filters {
+        padding: 10px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-chip {
+        transition: none;
+    }
+}

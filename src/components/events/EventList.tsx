@@ -20,11 +20,13 @@ export interface EventsList {
 
 const formatStartTime = (value: Date) => {
     const date = value instanceof Date ? value : new Date(value);
-    return date.toLocaleString('ru-RU', {
-        day: '2-digit',
-        month: '2-digit',
+    if (Number.isNaN(date.getTime())) return '';
+    return date.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
+        hour12: false,
     });
 };
 
