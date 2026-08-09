@@ -1,0 +1,262 @@
+/* Плоская таблица коэффициентов. Светлая тема, единая с остальными экранами. */
+
+.odds-table {
+  --ot-border: #e2e8f0;
+  --ot-border-strong: #cbd5e1;
+  --ot-text: #0f172a;
+  --ot-muted: #64748b;
+  --ot-bg: #ffffff;
+  --ot-bg-alt: #f8fafc;
+  --ot-accent: #047857;
+
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--ot-bg);
+  border: 1px solid var(--ot-border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--ot-text);
+}
+
+.odds-table *,
+.odds-table *::before,
+.odds-table *::after {
+  box-sizing: inherit;
+}
+
+/* ─── фильтры ─── */
+
+.odds-table__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--ot-bg-alt);
+  border-bottom: 1px solid var(--ot-border);
+}
+
+.odds-table__search,
+.odds-table__select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ot-text);
+  background: var(--ot-bg);
+  border: 1px solid var(--ot-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.odds-table__search {
+  min-width: 200px;
+  flex: 1 1 200px;
+  max-width: 280px;
+}
+
+.odds-table__select {
+  cursor: pointer;
+  max-width: 200px;
+}
+
+.odds-table__search:focus-visible,
+.odds-table__select:focus-visible,
+.odds-table__reset:focus-visible,
+.odds-table__page-btn:focus-visible,
+.odds-th__button:focus-visible {
+  outline: 2px solid var(--ot-text);
+  outline-offset: 2px;
+}
+
+.odds-table__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ot-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.odds-table__reset {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ot-accent);
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.odds-table__reset:hover {
+  text-decoration: underline;
+}
+
+.odds-table__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ot-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── таблица ─── */
+
+.odds-table__scroll {
+  overflow-x: auto;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.odds-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.odds-th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0;
+  background: var(--ot-bg);
+  border-bottom: 1px solid var(--ot-border-strong);
+  text-align: left;
+}
+
+.odds-th--num {
+  text-align: right;
+}
+
+.odds-th__button {
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ot-muted);
+  background: none;
+  border: none;
+  width: 100%;
+  padding: 9px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: inherit;
+}
+
+.odds-th--num .odds-th__button {
+  justify-content: flex-end;
+}
+
+.odds-th__button:hover {
+  color: var(--ot-text);
+}
+
+.odds-th--active .odds-th__button {
+  color: var(--ot-accent);
+}
+
+.odds-th__arrow {
+  font-size: 8px;
+  line-height: 1;
+}
+
+.odds-tr {
+  border-bottom: 1px solid var(--ot-border);
+}
+
+.odds-tr:last-child {
+  border-bottom: 0;
+}
+
+.odds-tr:hover .odds-td {
+  background: var(--ot-bg-alt);
+}
+
+.odds-td {
+  padding: 7px 12px;
+  vertical-align: middle;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.odds-td--num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.odds-td--muted {
+  color: var(--ot-muted);
+}
+
+.odds-td--strong {
+  font-weight: 600;
+}
+
+.odds-td--price {
+  font-weight: 700;
+}
+
+.odds-table__empty {
+  margin: 0;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--ot-muted);
+}
+
+/* ─── постраничная навигация ─── */
+
+.odds-table__pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--ot-border);
+  background: var(--ot-bg-alt);
+}
+
+.odds-table__page-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ot-text);
+  background: var(--ot-bg);
+  border: 1px solid var(--ot-border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.odds-table__page-btn:hover:not(:disabled) {
+  border-color: var(--ot-border-strong);
+}
+
+.odds-table__page-btn:disabled {
+  color: #cbd5e1;
+  cursor: default;
+}
+
+.odds-table__page-info {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ot-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .odds-table__filters {
+    padding: 10px 12px;
+  }
+
+  .odds-table__count {
+    margin-left: 0;
+  }
+}

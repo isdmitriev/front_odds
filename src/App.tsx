@@ -7,7 +7,8 @@ import Placeholder from './Placeholder';
 import Tournaments from "./components/tournaments/Tournaments";
 import Events from "./components/events/Events";
 import EventFeedOdds from "./components/eventFeed/EventFeedOdds";
-
+import OddsView from "./components/sportsBook/oddsView";
+import {RadixTabs} from "./components/sportsBook/sportsBookTab";
 function App() {
     return (
         <BrowserRouter>
@@ -49,11 +50,8 @@ function App() {
                         />
                         <Route
                             path="/sportsbooks"
-                            element={
-                                <Placeholder
-                                    title="Sportsbooks"
-                                    description="The bookmakers covered by the feed and what each one offers."
-                                />
+                            element={<RadixTabs />
+
                             }
                         />
 

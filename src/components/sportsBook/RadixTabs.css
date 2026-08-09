@@ -1,0 +1,76 @@
+/* Вкладки Radix. Светлая тема, единая с таблицей и навигацией. */
+
+.tabs {
+  --tb-border: #e2e8f0;
+  --tb-text: #0f172a;
+  --tb-muted: #64748b;
+  --tb-bg: #ffffff;
+  --tb-bg-alt: #f8fafc;
+  --tb-accent: #047857;
+
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.tabs__list {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 14px;
+  background: var(--tb-bg-alt);
+  border: 1px solid var(--tb-border);
+  border-radius: 8px;
+}
+
+.tabs__trigger {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--tb-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.tabs__trigger:hover {
+  color: var(--tb-text);
+}
+
+.tabs__trigger[data-state='active'] {
+  color: var(--tb-accent);
+  background: var(--tb-bg);
+  border-color: var(--tb-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.tabs__trigger:focus-visible {
+  outline: 2px solid var(--tb-text);
+  outline-offset: 2px;
+}
+
+.tabs__content:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .tabs__list {
+    display: flex;
+    width: 100%;
+  }
+
+  .tabs__trigger {
+    flex: 1 1 0;
+    padding: 7px 8px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs__trigger {
+    transition: none;
+  }
+}
