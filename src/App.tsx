@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import './app.css';
 
 import NavBar from "./components/NavBar/NavBar";
@@ -7,28 +7,27 @@ import Placeholder from './Placeholder';
 import Tournaments from "./components/tournaments/Tournaments";
 import Events from "./components/events/Events";
 import EventFeedOdds from "./components/eventFeed/EventFeedOdds";
-import OddsView from "./components/sportsBook/oddsView";
+
+import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
+
 function App() {
     return (
         <BrowserRouter>
             <div className="app-container">
-                <NavBar />
+                <NavBar/>
 
                 <main className="app-content">
                     <Routes>
-                        <Route path="/" element={<Tournaments />} />
-                        <Route path="/tournament/events/:tournament_id" element={<Events />} />
-                        <Route path="/odds/event-odds/:fixture_id" element={<EventFeedOdds />} />
+                        <Route path="/" element={<Tournaments/>}/>
+                        <Route path="/tournament/events/:tournament_id" element={<Events/>}/>
+                        <Route path="/odds/event-odds/:fixture_id" element={<EventFeedOdds/>}/>
 
                         <Route
                             path="/positive-ev"
-                            element={
-                                <Placeholder
-                                    title="Positive EV"
-                                    description="Outcomes priced above their fair probability, using 1xBet as the reference book."
-                                />
-                            }
+                            element={<ValueBetsView/>}
+
+
                         />
                         <Route
                             path="/arbitrage"
@@ -50,7 +49,7 @@ function App() {
                         />
                         <Route
                             path="/sportsbooks"
-                            element={<RadixTabs />
+                            element={<RadixTabs/>
 
                             }
                         />
