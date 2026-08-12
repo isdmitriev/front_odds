@@ -1,0 +1,229 @@
+/* Лучшие линии. Светлая тема, единая с остальными экранами. */
+
+.bo {
+  --bo-border: #e2e8f0;
+  --bo-border-strong: #cbd5e1;
+  --bo-text: #0f172a;
+  --bo-muted: #64748b;
+  --bo-bg: #ffffff;
+  --bo-bg-alt: #f8fafc;
+  --bo-accent: #047857;
+  --bo-accent-bg: #ecfdf5;
+  --bo-accent-line: #a7f3d0;
+
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--bo-bg);
+  border: 1px solid var(--bo-border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--bo-text);
+}
+
+.bo *,
+.bo *::before,
+.bo *::after {
+  box-sizing: inherit;
+}
+
+/* ─── панель рынков ─── */
+
+.bo__markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--bo-bg-alt);
+  border-bottom: 1px solid var(--bo-border);
+}
+
+.bo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--bo-muted);
+  background: var(--bo-bg);
+  border: 1px solid var(--bo-border);
+  border-radius: 8px;
+  padding: 7px 9px 7px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.bo-chip:hover {
+  color: var(--bo-text);
+  border-color: var(--bo-border-strong);
+}
+
+.bo-chip--active,
+.bo-chip--active:hover {
+  background: var(--bo-accent-bg);
+  border-color: var(--bo-accent-line);
+  color: var(--bo-accent);
+}
+
+.bo-chip__count {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--bo-muted);
+  background: var(--bo-bg-alt);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.bo-chip--active .bo-chip__count {
+  color: var(--bo-accent);
+  background: rgba(4, 120, 87, 0.1);
+}
+
+.bo-chip:focus-visible,
+.bo__search:focus-visible,
+.bo__select:focus-visible {
+  outline: 2px solid var(--bo-text);
+  outline-offset: 2px;
+}
+
+/* ─── фильтры ─── */
+
+.bo__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--bo-border);
+}
+
+.bo__search,
+.bo__select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--bo-text);
+  background: var(--bo-bg);
+  border: 1px solid var(--bo-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.bo__search {
+  flex: 1 1 200px;
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.bo__select {
+  cursor: pointer;
+  max-width: 240px;
+}
+
+.bo__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bo-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── таблица ─── */
+
+.bo__scroll {
+  overflow-x: auto;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.bo__table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.bo-th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 12px;
+  background: var(--bo-bg);
+  border-bottom: 1px solid var(--bo-border-strong);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bo-muted);
+}
+
+.bo-th--num {
+  text-align: right;
+}
+
+.bo-tr {
+  border-bottom: 1px solid var(--bo-border);
+}
+
+.bo-tr:last-child {
+  border-bottom: 0;
+}
+
+.bo-tr:hover .bo-td {
+  background: var(--bo-bg-alt);
+}
+
+.bo-td {
+  padding: 8px 12px;
+  vertical-align: middle;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bo-td--num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bo-td--muted {
+  color: var(--bo-muted);
+}
+
+.bo-td--strong {
+  font-weight: 600;
+}
+
+.bo-td--price {
+  font-weight: 700;
+  color: var(--bo-accent);
+}
+
+.bo__empty {
+  margin: 0;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--bo-muted);
+}
+
+@media (max-width: 640px) {
+  .bo__markets,
+  .bo__filters {
+    padding: 10px 12px;
+  }
+
+  .bo__count {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-chip {
+    transition: none;
+  }
+}

@@ -6,8 +6,7 @@ import ValueBets from "./ValueBets"
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
 export default function ValueBetsView() {
     const [valueBets, setValueBets] = useState<ValueBetsResponse>();
-    const [error, setError] = useState<string>();
-    const [loading, setLoading] = useState(true);
+
     useEffect(() => {
         let cancelled = false;
 
@@ -24,11 +23,12 @@ export default function ValueBetsView() {
                 const data: ValueBetsResponse = await response.json();
                 if (!cancelled) setValueBets(data);
             } catch (e) {
-                if (!cancelled) setError(e instanceof Error ? e.message : 'Request failed');
+
             } finally {
-                if (!cancelled) setLoading(false);
+
             }
         }
+
         getValueBets();
         return () => {
             cancelled = true;
