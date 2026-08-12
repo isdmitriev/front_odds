@@ -292,10 +292,16 @@ export interface EventFeedCardProps {
 const EventFeedCard: React.FC<EventFeedCardProps> = ({ feed }) => {
     const [selected, setSelected] = useState<string>(ALL_MARKETS);
 
-    /** A market may be missing entirely — fall back to safe values. */
+    /** A market may be missing entirely — fall back to safe values.
+     *  Мемоизируем: `?? []` иначе даёт новую ссылку на каждом рендере. */
     const hasDraw = feed.money_lines?.has_draw ?? false;
-    const moneyOdds = feed.money_lines?.odds ?? [];
-    const totalMarkets = feed.totals ?? [];
+
+    const moneyOdds = useMemo(
+        () => feed.money_lines?.odds ?? [],
+        [feed.money_lines],
+    );
+
+    const totalMarkets = useMemo(() => feed.totals ?? [], [feed.totals]);
 
     const moneyColumns = useMemo<SimpleColumn[]>(() => {
         const cols: SimpleColumn[] = [{ key: 'home', label: 'Home' }];
