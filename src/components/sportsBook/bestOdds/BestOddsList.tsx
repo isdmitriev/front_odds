@@ -1,0 +1,196 @@
+import React, { useMemo, useState } from 'react';
+import { Link,NavLink } from 'react-router-dom';
+import './BestOddsList.css';
+import type { BestODD } from './bestOdd';
+
+/* ─────────────── helpers ─────────────── */
+
+const formatTime = (iso: string): string => {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+    });
+};
+
+const ALL_TOURNAMENTS = '';
+
+interface MarketOption {
+    config: string;
+    count: number;
+}
+
+/** Рынки строятся из того, что реально пришло: значение + число строк. */
+const collectMarkets = (rows: BestODD[]): MarketOption[] => {
+    const counts = new Map<string, number>();
+    for (const row of rows) {
+        if (!row.market_config) continue;
+        counts.set(row.market_config, (counts.get(row.market_config) ?? 0) + 1);
+    }
+    return Array.from(counts, ([config, count]) => ({ config, count })).sort(
+        (a, b) => b.count - a.count || a.config.localeCompare(b.config),
+    );
+};
+
+/** По умолчанию мани-лайн; если его нет — самый населённый рынок. */
+const defaultMarket = (markets: MarketOption[]): string => {
+    if (markets.length === 0) return '';
+    const moneyline = markets.find((m) => m.config.toLowerCase().startsWith('1x2'));
+    return (moneyline ?? markets[0]).config;
+};
+
+/* ─────────────── card ─────────────── */
+
+const BestOddCard: React.FC<{ odd: BestODD }> = ({ odd }) => (
+    <article className="bl-card">
+        <div className="bl-card__top">
+            <span className="bl-card__tournament">{odd.tournament_name}</span>
+            <time className="bl-card__time" dateTime={odd.start_time}>
+                {formatTime(odd.start_time)}
+            </time>
+        </div>
+
+        <h3 className="bl-card__event">{odd.event_name}</h3>
+
+        <div className="bl-card__market">
+            <span className="bl-card__selection">
+                {odd.selection_kind}
+                {odd.line !== 0 && <span className="bl-card__line"> {odd.line}</span>}
+            </span>
+            <span className="bl-card__config">{odd.market_config}</span>
+        </div>
+
+        <div className="bl-card__price-row">
+            <div className="bl-card__price-box">
+                <span className="bl-card__price-label">Best price</span>
+                <span className="bl-card__price">{odd.max_price.toFixed(2)}</span>
+            </div>
+            <span className="bl-card__provider">{odd.bet_provider}</span>
+        </div>
+
+        <div className="bl-card__links">
+            <NavLink className="bl-card__link" to={`/calculators/kelly/${odd.max_price}`}>
+                Kelly
+            </NavLink>
+            <Link className="bl-card__link" to={`/calculators/ev/${odd.max_price}`}>
+                Expected value
+            </Link>
+        </div>
+    </article>
+);
+
+/* ─────────────── list ─────────────── */
+
+export interface BestOddsListProps {
+    odds: BestODD[];
+}
+
+const BestOddsList: React.FC<BestOddsListProps> = ({ odds }) => {
+    const markets = useMemo(() => collectMarkets(odds), [odds]);
+
+    const [market, setMarket] = useState<string | null>(null);
+    const [tournament, setTournament] = useState(ALL_TOURNAMENTS);
+    const [search, setSearch] = useState('');
+
+    /** null означает «выбор ещё не делали» — берём дефолт из данных. */
+    const activeMarket = market ?? defaultMarket(markets);
+
+    /** Турниры показываем только те, что есть внутри выбранного рынка. */
+    const tournaments = useMemo(() => {
+        const set = new Set<string>();
+        for (const row of odds) {
+            if (row.market_config === activeMarket && row.tournament_name) {
+                set.add(row.tournament_name);
+            }
+        }
+        return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }, [odds, activeMarket]);
+
+    const visible = useMemo(() => {
+        const needle = search.trim().toLowerCase();
+
+        return odds
+            .filter((row) => {
+                if (row.market_config !== activeMarket) return false;
+                if (tournament && row.tournament_name !== tournament) return false;
+                if (needle && !row.event_name.toLowerCase().includes(needle)) return false;
+                return true;
+            })
+            .sort(
+                (a, b) =>
+                    new Date(a.start_time).getTime() - new Date(b.start_time).getTime() ||
+                    a.event_name.localeCompare(b.event_name),
+            );
+    }, [odds, activeMarket, tournament, search]);
+
+    const selectMarket = (config: string) => {
+        setMarket(config);
+        setTournament(ALL_TOURNAMENTS);
+    };
+
+    return (
+        <div className="bl">
+            <div className="bl__panel">
+                <div className="bl__markets" role="group" aria-label="Market">
+                    {markets.map((m) => (
+                        <button
+                            key={m.config}
+                            type="button"
+                            className={`bl-chip${m.config === activeMarket ? ' bl-chip--active' : ''}`}
+                            aria-pressed={m.config === activeMarket}
+                            onClick={() => selectMarket(m.config)}
+                        >
+                            <span className="bl-chip__name">{m.config}</span>
+                            <span className="bl-chip__count">{m.count}</span>
+                        </button>
+                    ))}
+                </div>
+
+                <div className="bl__filters">
+                    <input
+                        className="bl__search"
+                        type="search"
+                        placeholder="Search event"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+
+                    <select
+                        className="bl__select"
+                        value={tournament}
+                        onChange={(e) => setTournament(e.target.value)}
+                        aria-label="Tournament"
+                    >
+                        <option value={ALL_TOURNAMENTS}>All tournaments</option>
+                        {tournaments.map((name) => (
+                            <option key={name} value={name}>
+                                {name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <span className="bl__count">
+                        {visible.length.toLocaleString('en-US')}{' '}
+                        {visible.length === 1 ? 'line' : 'lines'}
+                    </span>
+                </div>
+            </div>
+
+            {visible.length === 0 ? (
+                <p className="bl__empty">No lines match these filters.</p>
+            ) : (
+                <div className="bl__grid">
+                    {visible.map((odd) => (
+                        <BestOddCard key={odd.id} odd={odd} />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default BestOddsList;

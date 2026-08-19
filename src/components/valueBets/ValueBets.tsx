@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './ValueBets.css';
 import type { EventOddEV } from './valueOdds';
 
@@ -56,6 +57,13 @@ const ValueBetCard: React.FC<{ bet: EventOddEV }> = ({ bet }) => (
                 <dt>True prob (1xBet)</dt>
                 <dd>{toPercent(bet.true_prob_1xbet)}</dd>
             </div>
+
+            <Link
+                className="vb-card__calc"
+                to={`/calculators/kelly/${bet.price_other}/${bet.true_prob_1xbet}`}
+            >
+                Kelly
+            </Link>
         </dl>
     </article>
 );

@@ -264,3 +264,30 @@
     transition: none;
   }
 }
+/* Дописать в конец ValueBets.css — ссылка на калькулятор в карточке. */
+
+.vb-card__calc {
+  margin-left: auto;
+  align-self: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--vb-accent);
+  text-decoration: none;
+  background: var(--vb-accent-bg);
+  border: 1px solid var(--vb-accent-line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.vb-card__calc:hover {
+  background: #d1fae5;
+}
+
+.vb-card__calc:focus-visible {
+  outline: 2px solid var(--vb-text);
+  outline-offset: 2px;
+}

@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import BestOddsResponse from "./bestOdd";
 import BestOddsTable from "./BestOddsTable";
+import BestOddsList from "./BestOddsList";
 
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
@@ -33,9 +34,9 @@ export default function BestOddsView() {
             cancelled = true;
         };
 
-    })
+    },[])
     return (<div>
-        <BestOddsTable odds={bestOdds?.odds_list ?? []}/>
+        <BestOddsList odds={bestOdds?.odds_list ?? []}/>
     </div>)
 
 }

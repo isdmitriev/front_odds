@@ -1,0 +1,43 @@
+import React from 'react';
+import {Routes, Route} from 'react-router-dom';
+import {NavLink} from "react-router-dom";
+import KellyCalculator from "./KellyCalculator";
+import './CalculatorTabs.css';
+import BestParlaysView from "../parlayBets/BestParlaysView";
+import EVCalculator from "./expectedValue";
+export default function CalculatorsTab() {
+    return (
+        <div>
+            <div className='calc-tabs'>
+                <NavLink className='calc-tabs__link' to={'/calculators/kelly'}>Kelly
+
+                </NavLink>
+                <NavLink className='calc-tabs__link' to={'/calculators/expectedValue'}>Expected Value
+
+                </NavLink>
+                <NavLink className='calc-tabs__link'  to={'/calculators/parlays'}>Parlay Bets
+
+                </NavLink>
+                <NavLink className='calc-tabs__link'  to={'/calculators/parlays/best'}>Parlays Best
+
+                </NavLink>
+            </div>
+            <div>
+                <Routes>
+                    <Route path="kelly" element={<KellyCalculator />} >
+
+                    </Route>
+                    <Route path="expectedValue" element={<EVCalculator />} >
+
+                    </Route>
+                    <Route path="kelly/:price/:trueProb" element={<KellyCalculator/>}/>
+                    <Route path="kelly/:price" element={<KellyCalculator />} />
+                    <Route path="parlays/best" element={<BestParlaysView />} />
+
+                </Routes>
+
+            </div>
+        </div>
+
+    );
+}

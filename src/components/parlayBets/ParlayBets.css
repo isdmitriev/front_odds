@@ -1,0 +1,195 @@
+/* Карточки экспрессов. Светлая тема, единая с остальными экранами. */
+
+.pl {
+  --pl-border: #e2e8f0;
+  --pl-border-strong: #cbd5e1;
+  --pl-text: #0f172a;
+  --pl-muted: #64748b;
+  --pl-bg: #ffffff;
+  --pl-bg-alt: #f8fafc;
+  --pl-accent: #047857;
+  --pl-accent-bg: #ecfdf5;
+  --pl-accent-line: #a7f3d0;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--pl-text);
+}
+
+.pl *,
+.pl *::before,
+.pl *::after {
+  box-sizing: inherit;
+}
+
+/* ─── карточка ─── */
+
+.pl-card {
+  background: var(--pl-bg);
+  border: 1px solid var(--pl-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.pl-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--pl-bg-alt);
+  border-bottom: 1px solid var(--pl-border);
+}
+
+.pl-card__title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.pl-card__legs {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--pl-muted);
+  background: var(--pl-bg);
+  border: 1px solid var(--pl-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-card__totals {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.pl-card__ev {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pl-accent);
+  background: var(--pl-accent-bg);
+  border: 1px solid var(--pl-accent-line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pl-card__price {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── плечи ─── */
+
+.pl-card__legs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pl-leg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--pl-border);
+}
+
+.pl-leg:first-child {
+  border-top: 0;
+}
+
+.pl-leg:hover {
+  background: var(--pl-bg-alt);
+}
+
+.pl-leg__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pl-leg__title {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-leg__selection {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pl-accent);
+}
+
+.pl-leg__market {
+  font-size: 12px;
+  color: var(--pl-muted);
+}
+
+.pl-leg__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  flex: 0 0 auto;
+}
+
+.pl-leg__odds {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-leg__provider {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--pl-muted);
+  white-space: nowrap;
+}
+
+.pl__empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .pl-card__header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .pl-leg {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+}

@@ -10,6 +10,8 @@ import EventFeedOdds from "./components/eventFeed/EventFeedOdds";
 
 import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
+import KellyCalculator from "./components/calculators/KellyCalculator";
+import CalculatorsTab from "./components/calculators/СalculatorsTab";
 
 function App() {
     return (
@@ -55,14 +57,12 @@ function App() {
                         />
 
                         <Route
-                            path="*"
+                            path="/calculators/*"
                             element={
-                                <Placeholder
-                                    title="Page not found"
-                                    description="Check the address, or pick a section from the menu above."
-                                />
+                                <CalculatorsTab/>
                             }
                         />
+
                     </Routes>
                 </main>
             </div>

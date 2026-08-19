@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import './OddsTable.css';
 import type { EventODD } from './eventOdd';
-
+import { Link } from 'react-router-dom';
 /* ─────────────── helpers ─────────────── */
 
 const formatTime = (iso: string): string => {
@@ -293,6 +293,9 @@ const OddsTable: React.FC<OddsTableProps> = ({ odds }) => {
                                 <td className="odds-td">{row.selection_kind}</td>
                                 <td className="odds-td odds-td--num odds-td--price">
                                     {row.price.toFixed(2)}
+                                </td>
+                                <td>
+                                    <Link to={`/calculators/kelly/${row.price.toFixed(2)}`}>kelly</Link>
                                 </td>
                             </tr>
                         ))}

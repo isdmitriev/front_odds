@@ -20,6 +20,8 @@ const NAV_ITEMS: NavItem[] = [
     { label: 'Arbitrage', to: '/arbitrage', match: ['/arbitrage'] },
     { label: 'Bet tracker', to: '/bet-tracker', match: ['/bet-tracker'] },
     { label: 'Sportsbooks', to: '/sportsbooks', match: ['/sportsbooks'] },
+    { label: 'Calculators', to: '/calculators', match: ['/calculators'] }
+
 ];
 
 const isActive = (pathname: string, item: NavItem): boolean =>
