@@ -1,0 +1,176 @@
+/* Калькулятор No-Vig. Светлая тема, единая с остальными экранами. */
+
+.nv {
+  --nv-border: #e2e8f0;
+  --nv-border-strong: #cbd5e1;
+  --nv-text: #0f172a;
+  --nv-muted: #64748b;
+  --nv-bg: #ffffff;
+  --nv-bg-alt: #f8fafc;
+  --nv-accent: #047857;
+  --nv-accent-bg: #ecfdf5;
+  --nv-accent-line: #a7f3d0;
+  --nv-error: #b91c1c;
+
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--nv-bg);
+  border: 1px solid var(--nv-border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--nv-text);
+}
+
+.nv *,
+.nv *::before,
+.nv *::after {
+  box-sizing: inherit;
+}
+
+/* ─── форма ─── */
+
+.nv__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  max-width: 320px;
+}
+
+.nv__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nv__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nv-muted);
+}
+
+.nv__input {
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--nv-text);
+  background: var(--nv-bg);
+  border: 1px solid var(--nv-border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  width: 100%;
+}
+
+.nv__input:hover {
+  border-color: var(--nv-border-strong);
+}
+
+.nv__input--error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.nv__input:focus-visible {
+  outline: 2px solid var(--nv-text);
+  outline-offset: 2px;
+}
+
+.nv__error {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--nv-error);
+}
+
+/* ─── результат ─── */
+
+.nv__result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--nv-accent-bg);
+  border-top: 1px solid var(--nv-accent-line);
+}
+
+.nv__outcomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.nv__outcome {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 120px;
+}
+
+.nv__outcome-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nv-muted);
+}
+
+.nv__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nv__detail dt {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--nv-muted);
+}
+
+.nv__detail dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--nv-text);
+}
+
+.nv__vig {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nv-accent-line);
+}
+
+.nv__vig-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nv-muted);
+}
+
+.nv__vig-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--nv-accent);
+}
+
+@media (max-width: 640px) {
+  .nv__form {
+    padding: 12px;
+    max-width: none;
+  }
+
+  .nv__result {
+    padding: 12px;
+  }
+}
