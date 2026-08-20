@@ -34,7 +34,7 @@ export default function ValueBetsView() {
             cancelled = true;
         };
 
-    })
+    }, [])
     return (<div>
         <ValueBets odds={valueBets?.odds_list ?? []}/>
     </div>)

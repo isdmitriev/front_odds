@@ -1,0 +1,246 @@
+/* Мани-лайн: исходы в строках, букмекеры в колонках. Светлая тема. */
+
+.ml {
+  --ml-border: #e2e8f0;
+  --ml-border-strong: #cbd5e1;
+  --ml-text: #0f172a;
+  --ml-muted: #64748b;
+  --ml-bg: #ffffff;
+  --ml-bg-alt: #f8fafc;
+  --ml-accent: #047857;
+  --ml-accent-bg: #ecfdf5;
+  --ml-accent-line: #a7f3d0;
+
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--ml-bg);
+  border: 1px solid var(--ml-border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--ml-text);
+}
+
+.ml *,
+.ml *::before,
+.ml *::after {
+  box-sizing: inherit;
+}
+
+/* ─── шапка ─── */
+
+.ml__header {
+  padding: 16px 20px 14px;
+  background: var(--ml-bg-alt);
+  border-bottom: 1px solid var(--ml-border);
+}
+
+.ml__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ml-muted);
+}
+
+.ml__tournament {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ml__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.ml__time::before {
+  content: '·';
+  margin-right: 8px;
+}
+
+.ml__title {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* ─── рынок ─── */
+
+.ml-market {
+  padding: 14px 20px 10px;
+  border-top: 1px solid var(--ml-border);
+}
+
+.ml-market:first-of-type {
+  border-top: 0;
+}
+
+.ml-market__title {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ml-market__kinds {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ml-muted);
+}
+
+/* ─── таблица ─── */
+
+.ml-scroll {
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 0 4px 4px;
+}
+
+.ml-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.ml-th {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ml-muted);
+  text-align: center;
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--ml-border-strong);
+}
+
+.ml-th--outcome {
+  text-align: left;
+  min-width: 90px;
+}
+
+.ml-th--stat {
+  line-height: 1.25;
+  min-width: 62px;
+}
+
+.ml-tr {
+  border-bottom: 1px solid var(--ml-border);
+}
+
+.ml-tr:last-child {
+  border-bottom: 0;
+}
+
+.ml-tr:hover .ml-td {
+  background: var(--ml-bg-alt);
+}
+
+.ml-td {
+  padding: 8px 10px;
+  text-align: center;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-td--outcome {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.ml-td--best {
+  font-weight: 700;
+  color: var(--ml-accent);
+  background: var(--ml-accent-bg);
+}
+
+.ml-tr:hover .ml-td--best {
+  background: var(--ml-accent-bg);
+}
+
+.ml-td--avg {
+  font-weight: 600;
+  color: var(--ml-muted);
+}
+
+/* ─── ячейка провайдера ─── */
+
+.ml-td--cell {
+  min-width: 78px;
+}
+
+.ml-price {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 3px 0;
+}
+
+.ml-price--best {
+  color: var(--ml-accent);
+  font-weight: 700;
+}
+
+.ml-price--empty {
+  color: #cbd5e1;
+}
+
+.ml-kelly {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ml-accent);
+  text-decoration: none;
+  background: var(--ml-accent-bg);
+  border: 1px solid var(--ml-accent-line);
+  border-radius: 5px;
+  padding: 3px 6px;
+  transition: background 0.15s ease;
+}
+
+.ml-kelly:hover {
+  background: #d1fae5;
+}
+
+.ml-kelly:focus-visible {
+  outline: 2px solid var(--ml-text);
+  outline-offset: 2px;
+}
+
+.ml__empty {
+  margin: 0;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--ml-muted);
+}
+
+@media (max-width: 640px) {
+  .ml__header {
+    padding: 14px 14px 12px;
+  }
+
+  .ml-market {
+    padding: 12px 14px 8px;
+  }
+
+  .ml__title {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-kelly {
+    transition: none;
+  }
+}

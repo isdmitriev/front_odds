@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import BestOddsResponse from "./bestOdd";
-import BestOddsTable from "./BestOddsTable";
+
 import BestOddsList from "./BestOddsList";
 
 
@@ -34,7 +34,7 @@ export default function BestOddsView() {
             cancelled = true;
         };
 
-    },[])
+    }, [])
     return (<div>
         <BestOddsList odds={bestOdds?.odds_list ?? []}/>
     </div>)

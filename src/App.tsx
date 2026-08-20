@@ -12,6 +12,7 @@ import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
 import KellyCalculator from "./components/calculators/KellyCalculator";
 import CalculatorsTab from "./components/calculators/СalculatorsTab";
+import FixtureMarketsView from "./components/sportsBook/odds/fixtureMarkets/FixtureMarketsView";
 
 function App() {
     return (
@@ -62,6 +63,13 @@ function App() {
                                 <CalculatorsTab/>
                             }
                         />
+                        <Route
+                            path="/markets/:fixture_id"
+                            element={
+                                <FixtureMarketsView/>
+                            }
+                        />
+
 
                     </Routes>
                 </main>

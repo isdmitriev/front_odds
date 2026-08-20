@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {useForm, SubmitHandler} from 'react-hook-form';
 import './KellyCalculator.css';
 import {useParams} from 'react-router-dom';
-import AlculatorsTab from "./СalculatorsTab";
+
 interface KellyFormValues {
     odds: number;
     probability: number;
