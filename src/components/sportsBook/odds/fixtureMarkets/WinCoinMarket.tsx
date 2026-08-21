@@ -1,17 +1,17 @@
-import React, { useMemo } from 'react';
+import React, {useMemo} from 'react';
 import OutcomeMarketTable, {
     groupOutcomeOdds,
     OutcomeDef,
 } from './OutcomeMarketTable';
-import type EventMarkets from '../fixturesMarkets';
-import type { MarketProps } from './MoneyLinesMarket';
+
+import type {MarketProps} from './MoneyLinesMarket';
 
 const OUTCOMES: OutcomeDef[] = [
-    { key: 'home', label: 'Home' },
-    { key: 'away', label: 'Away' },
+    {key: 'home', label: 'Home'},
+    {key: 'away', label: 'Away'},
 ];
 
-const WinCoinMarket: React.FC<MarketProps> = ({ eventMarkets, kellyPath }) => {
+const WinCoinMarket: React.FC<MarketProps> = ({eventMarkets, kellyPath}) => {
     const groups = useMemo(
         () => groupOutcomeOdds(eventMarkets.wincoin_odds ?? [], OUTCOMES),
         [eventMarkets.wincoin_odds],

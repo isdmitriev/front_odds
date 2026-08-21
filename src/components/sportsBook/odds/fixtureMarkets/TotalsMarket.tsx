@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import React, {useMemo} from 'react';
+import {Link} from 'react-router-dom';
 import './OutcomeMarketTable.css';
 import {
     Price,
@@ -7,8 +7,8 @@ import {
     formatPrice,
     kindLabel,
 } from './OutcomeMarketTable';
-import type EventMarkets from '../fixturesMarkets';
-import type { MarketProps } from './MoneyLinesMarket';
+
+import type {MarketProps} from './MoneyLinesMarket';
 
 /* ─────────────── types ─────────────── */
 
@@ -116,9 +116,9 @@ const groupTotals = (odds: TotalOdd[]): TotalsGroup[] => {
 /* ─────────────── table ─────────────── */
 
 const TotalsTable: React.FC<{ group: TotalsGroup; kellyPath: string }> = ({
-    group,
-    kellyPath,
-}) => (
+                                                                              group,
+                                                                              kellyPath,
+                                                                          }) => (
     <section className="om-market">
         <h3 className="om-market__title">
             Total
@@ -130,29 +130,29 @@ const TotalsTable: React.FC<{ group: TotalsGroup; kellyPath: string }> = ({
         <div className="om-scroll">
             <table className="om-table">
                 <thead>
-                    <tr>
-                        <th className="om-th om-th--outcome" scope="col">Outcome</th>
-                        <th className="om-th om-th--stat" scope="col">Best<br />odds</th>
-                        <th className="om-th om-th--stat" scope="col">Avg<br />odds</th>
-                        {group.providers.map((p) => (
-                            <th key={p} className="om-th" scope="col">{p}</th>
-                        ))}
-                    </tr>
+                <tr>
+                    <th className="om-th om-th--outcome" scope="col">Outcome</th>
+                    <th className="om-th om-th--stat" scope="col">Best<br/>odds</th>
+                    <th className="om-th om-th--stat" scope="col">Avg<br/>odds</th>
+                    {group.providers.map((p) => (
+                        <th key={p} className="om-th" scope="col">{p}</th>
+                    ))}
+                </tr>
                 </thead>
                 <tbody>
-                    {group.rows.map((row, index) => (
-                        <tr
-                            key={row.key}
-                            className={`om-tr${
-                                row.startsLine && index > 0 ? ' om-tr--line-start' : ''
-                            }`}
-                        >
-                            <th className="om-td om-td--outcome" scope="row">{row.label}</th>
-                            <td className="om-td om-td--best">{formatPrice(row.best)}</td>
-                            <td className="om-td om-td--avg">{formatPrice(row.avg)}</td>
+                {group.rows.map((row, index) => (
+                    <tr
+                        key={row.key}
+                        className={`om-tr${
+                            row.startsLine && index > 0 ? ' om-tr--line-start' : ''
+                        }`}
+                    >
+                        <th className="om-td om-td--outcome" scope="row">{row.label}</th>
+                        <td className="om-td om-td--best">{formatPrice(row.best)}</td>
+                        <td className="om-td om-td--avg">{formatPrice(row.avg)}</td>
 
-                            {row.prices.map((price, i) => (
-                                <td key={group.providers[i]} className="om-td om-td--cell">
+                        {row.prices.map((price, i) => (
+                            <td key={group.providers[i]} className="om-td om-td--cell">
                                     <span
                                         className={[
                                             'om-price',
@@ -165,15 +165,15 @@ const TotalsTable: React.FC<{ group: TotalsGroup; kellyPath: string }> = ({
                                         {formatPrice(price)}
                                     </span>
 
-                                    {hasPrice(price) && (
-                                        <Link className="om-kelly" to={`${kellyPath}/${price}`}>
-                                            Kelly
-                                        </Link>
-                                    )}
-                                </td>
-                            ))}
-                        </tr>
-                    ))}
+                                {hasPrice(price) && (
+                                    <Link className="om-kelly" to={`${kellyPath}/${price}`}>
+                                        Kelly
+                                    </Link>
+                                )}
+                            </td>
+                        ))}
+                    </tr>
+                ))}
                 </tbody>
             </table>
         </div>
@@ -183,9 +183,9 @@ const TotalsTable: React.FC<{ group: TotalsGroup; kellyPath: string }> = ({
 /* ─────────────── component ─────────────── */
 
 const TotalsMarket: React.FC<MarketProps> = ({
-    eventMarkets,
-    kellyPath = '/calculators/kelly',
-}) => {
+                                                 eventMarkets,
+                                                 kellyPath = '/calculators/kelly',
+                                             }) => {
     const groups = useMemo(
         () => groupTotals(eventMarkets.totals ?? []),
         [eventMarkets.totals],

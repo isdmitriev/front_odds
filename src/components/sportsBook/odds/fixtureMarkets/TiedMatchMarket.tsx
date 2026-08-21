@@ -3,7 +3,7 @@ import OutcomeMarketTable, {
     groupOutcomeOdds,
     OutcomeDef,
 } from './OutcomeMarketTable';
-import type EventMarkets from '../fixturesMarkets';
+
 import type { MarketProps } from './MoneyLinesMarket';
 
 const OUTCOMES: OutcomeDef[] = [
