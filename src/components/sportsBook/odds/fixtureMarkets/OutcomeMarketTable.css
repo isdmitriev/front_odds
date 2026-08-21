@@ -245,3 +245,10 @@
     transition: none;
   }
 }
+
+/* ─── тоталы: отступ между линиями ─── */
+
+.om-tr--line-start > .om-td {
+  border-top: 1px solid var(--om-border-strong);
+  padding-top: 14px;
+}

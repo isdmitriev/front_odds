@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import './OutcomeMarketTable.css';
 import type EventMarkets from '../fixturesMarkets';
 import MoneyLinesMarket from './MoneyLinesMarket';
+import TotalsMarket from './TotalsMarket';
 import TiedMatchMarket from './TiedMatchMarket';
 import WinCoinMarket from './WinCoinMarket';
 
@@ -43,6 +44,7 @@ export default function FixtureMarketsView() {
 
     const hasMarkets =
         (eventMarkets.money_lines?.length ?? 0) +
+            (eventMarkets.totals?.length ?? 0) +
             (eventMarkets.tied_match_odds?.length ?? 0) +
             (eventMarkets.wincoin_odds?.length ?? 0) >
         0;
@@ -62,6 +64,7 @@ export default function FixtureMarketsView() {
             {hasMarkets ? (
                 <div className="om__body">
                     <MoneyLinesMarket eventMarkets={eventMarkets} />
+                    <TotalsMarket eventMarkets={eventMarkets} />
                     <TiedMatchMarket eventMarkets={eventMarkets} />
                     <WinCoinMarket eventMarkets={eventMarkets} />
                 </div>
