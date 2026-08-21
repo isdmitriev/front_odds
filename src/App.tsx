@@ -10,7 +10,7 @@ import EventFeedOdds from "./components/eventFeed/EventFeedOdds";
 
 import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
-import KellyCalculator from "./components/calculators/KellyCalculator";
+
 import CalculatorsTab from "./components/calculators/СalculatorsTab";
 import FixtureMarketsView from "./components/sportsBook/odds/fixtureMarkets/FixtureMarketsView";
 

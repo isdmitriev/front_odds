@@ -2,7 +2,7 @@ import * as Tabs from '@radix-ui/react-tabs';
 import './RadixTabs.css'
 import OddsView from "./oddsView";
 import BestOddsView from "./bestOdds/bestOddsView";
-import FixturesView from "./odds/FixturesView";
+import IxturesView from "./odds/FixturesView";
 export function RadixTabs() {
     return (
         <Tabs.Root defaultValue="tab1" className="tabs">
@@ -20,7 +20,7 @@ export function RadixTabs() {
                 <BestOddsView />
             </Tabs.Content>
             <Tabs.Content value="tab3">
-                <FixturesView />
+                <IxturesView />
             </Tabs.Content>
         </Tabs.Root>
     );
