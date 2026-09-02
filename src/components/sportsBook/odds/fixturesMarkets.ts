@@ -7,6 +7,25 @@ interface TotalOdd {
     under?: number | null;
 }
 
+interface TeamTotalHomeOdd {
+    bet_provider: string;
+    interval_kind: string;
+    result_kind: string;
+    line: number;
+    over?: number | null;
+    under?: number | null;
+}
+
+interface TeamTotalAwayOdd {
+    bet_provider: string;
+    interval_kind: string;
+    result_kind: string;
+    line: number;
+    over?: number | null;
+    under?: number | null;
+}
+
+
 interface MoneyLineOdd {
     bet_provider: string;
     interval_kind: string;
@@ -40,6 +59,8 @@ export default interface EventMarkets {
     event_name: string;
     start_time: string; // datetime -> ISO string (или Date, если парсите)
     totals: TotalOdd[];
+    team_totals_home: TeamTotalHomeOdd[];
+    team_totals_away: TeamTotalAwayOdd[];
     money_lines: MoneyLineOdd[];
     tied_match_odds: TiedMatchOdd[];
     wincoin_odds: WinCoinOdd[];

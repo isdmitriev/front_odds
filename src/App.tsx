@@ -10,7 +10,7 @@ import EventFeedOdds from "./components/eventFeed/EventFeedOdds";
 
 import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
-
+import EventOddsPanel from "./components/evenOddsView/EventOddsPanel";
 import CalculatorsTab from "./components/calculators/СalculatorsTab";
 import FixtureMarketsView from "./components/sportsBook/odds/fixtureMarkets/FixtureMarketsView";
 
@@ -24,7 +24,7 @@ function App() {
                     <Routes>
                         <Route path="/" element={<Tournaments/>}/>
                         <Route path="/tournament/events/:tournament_id" element={<Events/>}/>
-                        <Route path="/odds/event-odds/:fixture_id" element={<EventFeedOdds/>}/>
+                        <Route path="/odds/event-odds/:fixture_id" element={<EventOddsPanel/>}/>
 
                         <Route
                             path="/positive-ev"

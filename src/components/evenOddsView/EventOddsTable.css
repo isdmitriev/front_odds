@@ -1,0 +1,350 @@
+/* Коэффициенты по событию. Светлая тема, единая с остальными экранами. */
+
+.eo {
+  --eo-border: #e2e8f0;
+  --eo-border-strong: #cbd5e1;
+  --eo-text: #0f172a;
+  --eo-muted: #64748b;
+  --eo-bg: #ffffff;
+  --eo-bg-alt: #f8fafc;
+  --eo-accent: #047857;
+  --eo-accent-bg: #ecfdf5;
+  --eo-accent-line: #a7f3d0;
+
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--eo-text);
+}
+
+.eo *,
+.eo *::before,
+.eo *::after {
+  box-sizing: inherit;
+}
+
+/* ─── шапка события ─── */
+
+.eo__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--eo-bg);
+  border: 1px solid var(--eo-border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.eo__head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.eo__breadcrumb {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--eo-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eo__time {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--eo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.eo__event {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.eo__updated {
+  font-size: 11px;
+  color: var(--eo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── фильтры ─── */
+
+.eo__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--eo-bg);
+  border: 1px solid var(--eo-border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.eo__search {
+  font: inherit;
+  font-size: 13px;
+  color: var(--eo-text);
+  background: var(--eo-bg);
+  border: 1px solid var(--eo-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  flex: 1 1 200px;
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.eo__search:focus-visible,
+.eo-market__more:focus-visible,
+.eo-bet:focus-visible {
+  outline: 2px solid var(--eo-text);
+  outline-offset: 2px;
+}
+
+.eo__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--eo-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── блок рынка ─── */
+
+.eo-market {
+  background: var(--eo-bg);
+  border: 1px solid var(--eo-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.eo-market__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--eo-bg-alt);
+  border-bottom: 1px solid var(--eo-border);
+}
+
+.eo-market__name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.eo-market__meta {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--eo-muted);
+}
+
+.eo-market__tag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--eo-accent);
+  background: var(--eo-accent-bg);
+  border: 1px solid var(--eo-accent-line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.eo-market__scroll {
+  overflow-x: auto;
+}
+
+/* ─── таблица ─── */
+
+.eo-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.eo-th {
+  padding: 9px 12px;
+  background: var(--eo-bg);
+  border-bottom: 1px solid var(--eo-border-strong);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--eo-muted);
+}
+
+.eo-th--num {
+  text-align: right;
+}
+
+.eo-th--best {
+  color: var(--eo-accent);
+  background: var(--eo-accent-bg);
+}
+
+.eo-th--outcome {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 160px;
+}
+
+.eo-tr {
+  border-bottom: 1px solid var(--eo-border);
+}
+
+.eo-tr:last-child {
+  border-bottom: 0;
+}
+
+.eo-tr:hover .eo-td {
+  background: var(--eo-bg-alt);
+}
+
+.eo-td {
+  padding: 8px 12px;
+  vertical-align: middle;
+  background: var(--eo-bg);
+}
+
+.eo-td--outcome {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  font-weight: 600;
+  border-right: 1px solid var(--eo-border);
+}
+
+.eo-td--num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.eo-td--muted {
+  color: var(--eo-muted);
+}
+
+.eo-td--best {
+  font-weight: 700;
+  color: var(--eo-accent);
+  background: var(--eo-accent-bg);
+}
+
+.eo-tr:hover .eo-td--best {
+  background: #d1fae5;
+}
+
+.eo-td--empty {
+  text-align: right;
+  color: var(--eo-border-strong);
+}
+
+/* ─── цена букмекера ─── */
+
+.eo-td--book {
+  text-align: right;
+  min-width: 92px;
+}
+
+.eo-price {
+  display: block;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.eo-td--top .eo-price {
+  color: var(--eo-accent);
+  font-weight: 700;
+}
+
+.eo-bet {
+  display: block;
+  margin-top: 4px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--eo-accent);
+  text-decoration: none;
+  background: var(--eo-accent-bg);
+  border: 1px solid var(--eo-accent-line);
+  border-radius: 5px;
+  padding: 3px 8px;
+  transition: background 0.15s ease;
+}
+
+.eo-bet:hover {
+  background: #d1fae5;
+}
+
+/* ─── прочее ─── */
+
+.eo-market__more {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--eo-muted);
+  background: var(--eo-bg-alt);
+  border: 0;
+  border-top: 1px solid var(--eo-border);
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.eo-market__more:hover {
+  color: var(--eo-text);
+}
+
+.eo__empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--eo-muted);
+  background: var(--eo-bg);
+  border: 1px solid var(--eo-border);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .eo__head,
+  .eo__filters,
+  .eo-market__head {
+    padding: 10px 12px;
+  }
+
+  .eo__count {
+    margin-left: 0;
+  }
+
+  .eo-th--outcome {
+    min-width: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eo-bet,
+  .eo-market__more {
+    transition: none;
+  }
+}
