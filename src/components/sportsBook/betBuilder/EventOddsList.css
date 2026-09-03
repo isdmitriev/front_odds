@@ -1,0 +1,366 @@
+/* Карточки коэффициентов по подобранным ставкам. Светлая тема, единая с остальными экранами. */
+
+.eol {
+  --eol-border: #e2e8f0;
+  --eol-border-strong: #cbd5e1;
+  --eol-text: #0f172a;
+  --eol-muted: #64748b;
+  --eol-bg: #ffffff;
+  --eol-bg-alt: #f8fafc;
+  --eol-accent: #047857;
+  --eol-accent-bg: #ecfdf5;
+  --eol-accent-line: #a7f3d0;
+
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--eol-text);
+}
+
+.eol *,
+.eol *::before,
+.eol *::after {
+  box-sizing: inherit;
+}
+
+/* ─── панель фильтров ─── */
+
+.eol__panel {
+  background: var(--eol-bg);
+  border: 1px solid var(--eol-border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.eol__markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--eol-bg-alt);
+  border-bottom: 1px solid var(--eol-border);
+}
+
+.eol-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--eol-muted);
+  background: var(--eol-bg);
+  border: 1px solid var(--eol-border);
+  border-radius: 8px;
+  padding: 7px 9px 7px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.eol-chip:hover {
+  color: var(--eol-text);
+  border-color: var(--eol-border-strong);
+}
+
+.eol-chip--active,
+.eol-chip--active:hover {
+  background: var(--eol-accent-bg);
+  border-color: var(--eol-accent-line);
+  color: var(--eol-accent);
+}
+
+.eol-chip__count {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--eol-muted);
+  background: var(--eol-bg-alt);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.eol-chip--active .eol-chip__count {
+  color: var(--eol-accent);
+  background: rgba(4, 120, 87, 0.1);
+}
+
+.eol__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.eol__search,
+.eol__select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--eol-text);
+  background: var(--eol-bg);
+  border: 1px solid var(--eol-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.eol__search {
+  flex: 1 1 200px;
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.eol__select {
+  cursor: pointer;
+  max-width: 240px;
+}
+
+.eol-chip:focus-visible,
+.eol__search:focus-visible,
+.eol__select:focus-visible {
+  outline: 2px solid var(--eol-text);
+  outline-offset: 2px;
+}
+
+.eol__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--eol-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── сетка карточек ─── */
+
+.eol__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.eol-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  background: var(--eol-bg);
+  border: 1px solid var(--eol-border);
+  border-radius: 10px;
+}
+
+.eol-card:hover {
+  border-color: var(--eol-border-strong);
+}
+
+.eol-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.eol-card__tournament {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--eol-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eol-card__time {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--eol-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.eol-card__event {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.eol-card__market {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.eol-card__selection {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--eol-accent);
+}
+
+.eol-card__line {
+  font-variant-numeric: tabular-nums;
+}
+
+.eol-card__config {
+  font-size: 12px;
+  color: var(--eol-muted);
+}
+
+/* ─── цена ─── */
+
+.eol-card__price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--eol-border);
+}
+
+.eol-card__price-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.eol-card__price-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--eol-muted);
+}
+
+.eol-card__price {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--eol-accent);
+  line-height: 1.1;
+}
+
+.eol-card__provider {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--eol-muted);
+  white-space: nowrap;
+}
+
+/* ─── ссылки на калькуляторы ─── */
+
+.eol-card__links {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.eol-card__link {
+  flex: 1 1 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--eol-accent);
+  text-decoration: none;
+  background: var(--eol-accent-bg);
+  border: 1px solid var(--eol-accent-line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.eol-card__link:hover {
+  background: #d1fae5;
+}
+
+/* ─── betslip ─── */
+
+.eol-card__betslip {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--eol-muted);
+  text-decoration: none;
+  border: 1px solid var(--eol-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.eol-card__betslip:hover {
+  color: var(--eol-text);
+  border-color: var(--eol-border-strong);
+}
+
+/* ─── bet ─── */
+
+.eol-card__bet {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--eol-accent);
+  border-radius: 6px;
+  padding: 9px 10px;
+  transition: background 0.15s ease;
+}
+
+.eol-card__bet:hover {
+  background: #036450;
+}
+
+.eol-card__link:focus-visible,
+.eol-card__betslip:focus-visible,
+.eol-card__bet:focus-visible {
+  outline: 2px solid var(--eol-text);
+  outline-offset: 2px;
+}
+
+.eol__empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--eol-muted);
+  background: var(--eol-bg);
+  border: 1px solid var(--eol-border);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .eol__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eol__markets,
+  .eol__filters {
+    padding: 10px 12px;
+  }
+
+  .eol__count {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eol-chip,
+  .eol-card__link,
+  .eol-card__betslip,
+  .eol-card__bet {
+    transition: none;
+  }
+}

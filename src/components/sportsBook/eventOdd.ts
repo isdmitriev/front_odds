@@ -11,6 +11,9 @@ export interface EventODD {
     result_kind: string;
     price: number;
     line: number;
+    outcome_id:string;
+    bet_slip?: string | null;
+    is_upcoming:boolean;
     selection_kind: string;
     is_player_market: boolean;
     player?: string | null;

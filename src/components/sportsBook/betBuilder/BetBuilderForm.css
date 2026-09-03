@@ -1,0 +1,180 @@
+/* Форма конструктора ставок. Светлая тема, единая с EventOddsTable. */
+
+.bb {
+  --bb-border: #e2e8f0;
+  --bb-border-strong: #cbd5e1;
+  --bb-text: #0f172a;
+  --bb-muted: #64748b;
+  --bb-bg: #ffffff;
+  --bb-bg-alt: #f8fafc;
+  --bb-accent: #047857;
+  --bb-accent-bg: #ecfdf5;
+  --bb-accent-line: #a7f3d0;
+  --bb-error: #b91c1c;
+  --bb-error-bg: #fef2f2;
+  --bb-error-line: #fecaca;
+
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--bb-text);
+}
+
+.bb *,
+.bb *::before,
+.bb *::after {
+  box-sizing: inherit;
+}
+
+/* ─── контейнер формы ─── */
+
+.bb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bb-bg);
+  border: 1px solid var(--bb-border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.bb-form__title {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.bb-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 12px;
+}
+
+/* ─── поле ─── */
+
+.bb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bb-field__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+}
+
+.bb-field__control,
+.bb-select,
+.bb-input {
+  font: inherit;
+  font-size: 13px;
+  color: var(--bb-text);
+  background: var(--bb-bg);
+  border: 1px solid var(--bb-border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.bb-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--bb-muted) 50%),
+    linear-gradient(135deg, var(--bb-muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 11px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 28px;
+}
+
+.bb-input:focus-visible,
+.bb-select:focus-visible {
+  outline: 2px solid var(--bb-text);
+  outline-offset: 1px;
+}
+
+.bb-input--error,
+.bb-select--error {
+  border-color: var(--bb-error-line);
+  background-color: var(--bb-error-bg);
+}
+
+.bb-field__error {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bb-error);
+}
+
+/* ─── действия формы ─── */
+
+.bb-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.bb-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bb-accent);
+  background: var(--bb-accent-bg);
+  border: 1px solid var(--bb-accent-line);
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.bb-submit:hover {
+  background: #d1fae5;
+}
+
+.bb-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background: var(--bb-bg-alt);
+  color: var(--bb-muted);
+  border-color: var(--bb-border);
+}
+
+.bb-form__status {
+  font-size: 12px;
+  color: var(--bb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-form__status--error {
+  color: var(--bb-error);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .bb-form {
+    padding: 10px 12px;
+  }
+
+  .bb-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-submit,
+  .bb-input,
+  .bb-select {
+    transition: none;
+  }
+}
