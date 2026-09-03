@@ -2,7 +2,7 @@ import TeamsResponse from "../../../common/TeamsResponse";
 import {Team} from "../../../common/TeamsResponse";
 import {useState, useEffect} from "react";
 import HttpClient from "../../../common/HttpClient";
-import BestOddsResponse from "../bestOdds/bestOdd";
+
 import TeamsList from "./TeamsList";
 
 export default function TeamsView() {

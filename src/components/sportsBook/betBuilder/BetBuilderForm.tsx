@@ -1,7 +1,7 @@
 import {useState, useEffect} from "react";
 import {useForm, SubmitHandler} from "react-hook-form";
 import {TournamentsList, Tournament} from "../../tournaments/TournamentList";
-import BetEventOdds from "../../evenOddsView/eventOdds";
+
 import {EventODD} from "../eventOdd";
 import OddsList from "../eventOdd";
 import "./BetBuilderForm.css";

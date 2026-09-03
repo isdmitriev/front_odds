@@ -1,5 +1,5 @@
 import {useState, useEffect} from "react";
-import {EventODD} from "../eventOdd";
+
 import type {BestODD} from "../bestOdds/bestOdd";
 import BestOddsResponse from "../bestOdds/bestOdd";
 import BestOddsList from "./BestOddsList";
@@ -28,6 +28,7 @@ export default function BestUpcomingBetsView() {
 
             }
         }
+
         getBestOdds();
 
 
