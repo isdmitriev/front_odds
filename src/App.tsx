@@ -7,12 +7,13 @@ import Placeholder from './Placeholder';
 import Tournaments from "./components/tournaments/Tournaments";
 import Events from "./components/events/Events";
 import EventFeedOdds from "./components/eventFeed/EventFeedOdds";
-
+import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
 import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
 import EventOddsPanel from "./components/evenOddsView/EventOddsPanel";
 import CalculatorsTab from "./components/calculators/СalculatorsTab";
 import FixtureMarketsView from "./components/sportsBook/odds/fixtureMarkets/FixtureMarketsView";
+import BestTeamOddsView from "./components/sportsBook/BestTeamOdds/BestTeamOddsView";
 
 function App() {
     return (
@@ -67,6 +68,19 @@ function App() {
                             path="/markets/:fixture_id"
                             element={
                                 <FixtureMarketsView/>
+                            }
+                        />
+
+                        <Route
+                            path="/bestTeamOdds/:teamId"
+                            element={
+                                <BestTeamOddsView/>
+                            }
+                        />
+                        <Route
+                            path="/teams/games/:teamId"
+                            element={
+                                <TeamGamesView/>
                             }
                         />
 
