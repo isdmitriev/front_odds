@@ -2,10 +2,12 @@ import * as Tabs from '@radix-ui/react-tabs';
 import './RadixTabs.css'
 import OddsView from "./oddsView";
 import BestOddsView from "./bestOdds/bestOddsView";
-import IxturesView from "./odds/FixturesView";
+
 import BetBuilderView from "./betBuilder/BetBuilderForm";
 import BestUpcomingBetsView from "./bestOddsUpcoming/BestUpcomingBetsView";
 import TeamsView from "./teams/TeamsView";
+import GamesView from "./games/GamesView";
+import BestPlayersBetsView from "./bestPlayersOdds/BestPlayersBetsView";
 
 export function RadixTabs() {
     return (
@@ -17,6 +19,7 @@ export function RadixTabs() {
                 <Tabs.Trigger className="tabs__trigger" value="tab4">bet builder</Tabs.Trigger>
                 <Tabs.Trigger className="tabs__trigger" value="tab5">best odds(upcoming)</Tabs.Trigger>
                 <Tabs.Trigger className="tabs__trigger" value="tab6">teams</Tabs.Trigger>
+                <Tabs.Trigger className="tabs__trigger" value="tab7">best odds(players)</Tabs.Trigger>
 
             </Tabs.List>
 
@@ -27,7 +30,7 @@ export function RadixTabs() {
                 <BestOddsView/>
             </Tabs.Content>
             <Tabs.Content value="tab3">
-                <IxturesView/>
+                <GamesView/>
             </Tabs.Content>
             <Tabs.Content value="tab4">
                 <BetBuilderView/>
@@ -37,6 +40,9 @@ export function RadixTabs() {
             </Tabs.Content>
             <Tabs.Content value="tab6">
                 <TeamsView/>
+            </Tabs.Content>
+            <Tabs.Content value="tab7">
+                <BestPlayersBetsView/>
             </Tabs.Content>
         </Tabs.Root>
     );

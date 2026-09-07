@@ -1,0 +1,384 @@
+/* Карточки лучших линий по игрокам. Светлая тема, единая с остальными экранами. */
+
+.bpl {
+  --bpl-border: #e2e8f0;
+  --bpl-border-strong: #cbd5e1;
+  --bpl-text: #0f172a;
+  --bpl-muted: #64748b;
+  --bpl-bg: #ffffff;
+  --bpl-bg-alt: #f8fafc;
+  --bpl-accent: #047857;
+  --bpl-accent-bg: #ecfdf5;
+  --bpl-accent-line: #a7f3d0;
+
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--bpl-text);
+}
+
+.bpl *,
+.bpl *::before,
+.bpl *::after {
+  box-sizing: inherit;
+}
+
+/* ─── панель фильтров ─── */
+
+.bpl__panel {
+  background: var(--bpl-bg);
+  border: 1px solid var(--bpl-border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.bpl__markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--bpl-bg-alt);
+  border-bottom: 1px solid var(--bpl-border);
+}
+
+.bpl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--bpl-muted);
+  background: var(--bpl-bg);
+  border: 1px solid var(--bpl-border);
+  border-radius: 8px;
+  padding: 7px 9px 7px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.bpl-chip:hover {
+  color: var(--bpl-text);
+  border-color: var(--bpl-border-strong);
+}
+
+.bpl-chip--active,
+.bpl-chip--active:hover {
+  background: var(--bpl-accent-bg);
+  border-color: var(--bpl-accent-line);
+  color: var(--bpl-accent);
+}
+
+.bpl-chip__count {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--bpl-muted);
+  background: var(--bpl-bg-alt);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.bpl-chip--active .bpl-chip__count {
+  color: var(--bpl-accent);
+  background: rgba(4, 120, 87, 0.1);
+}
+
+.bpl__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.bpl__search,
+.bpl__select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--bpl-text);
+  background: var(--bpl-bg);
+  border: 1px solid var(--bpl-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.bpl__search {
+  flex: 1 1 220px;
+  min-width: 190px;
+  max-width: 300px;
+}
+
+.bpl__select {
+  cursor: pointer;
+  max-width: 240px;
+}
+
+.bpl-chip:focus-visible,
+.bpl__search:focus-visible,
+.bpl__select:focus-visible {
+  outline: 2px solid var(--bpl-text);
+  outline-offset: 2px;
+}
+
+.bpl__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bpl-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── сетка карточек ─── */
+
+.bpl__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.bpl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  background: var(--bpl-bg);
+  border: 1px solid var(--bpl-border);
+  border-radius: 10px;
+}
+
+.bpl-card:hover {
+  border-color: var(--bpl-border-strong);
+}
+
+.bpl-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bpl-card__tournament {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bpl-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bpl-card__time {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--bpl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bpl-card__event {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* ─── игрок ─── */
+
+.bpl-card__player {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--bpl-text);
+  background: var(--bpl-bg-alt);
+  border: 1px solid var(--bpl-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bpl-card__market {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.bpl-card__selection {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bpl-accent);
+}
+
+.bpl-card__line {
+  font-variant-numeric: tabular-nums;
+}
+
+.bpl-card__config {
+  font-size: 12px;
+  color: var(--bpl-muted);
+}
+
+/* ─── цена ─── */
+
+.bpl-card__price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--bpl-border);
+}
+
+.bpl-card__price-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bpl-card__price-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--bpl-muted);
+}
+
+.bpl-card__price {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bpl-accent);
+  line-height: 1.1;
+}
+
+.bpl-card__provider {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--bpl-muted);
+  white-space: nowrap;
+}
+
+/* ─── ссылки на калькуляторы ─── */
+
+.bpl-card__links {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.bpl-card__link {
+  flex: 1 1 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bpl-accent);
+  text-decoration: none;
+  background: var(--bpl-accent-bg);
+  border: 1px solid var(--bpl-accent-line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.bpl-card__link:hover {
+  background: #d1fae5;
+}
+
+/* ─── betslip ─── */
+
+.bpl-card__betslip {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bpl-muted);
+  text-decoration: none;
+  border: 1px solid var(--bpl-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.bpl-card__betslip:hover {
+  color: var(--bpl-text);
+  border-color: var(--bpl-border-strong);
+}
+
+/* ─── bet ─── */
+
+.bpl-card__bet {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--bpl-accent);
+  border-radius: 6px;
+  padding: 9px 10px;
+  transition: background 0.15s ease;
+}
+
+.bpl-card__bet:hover {
+  background: #036450;
+}
+
+.bpl-card__link:focus-visible,
+.bpl-card__betslip:focus-visible,
+.bpl-card__bet:focus-visible {
+  outline: 2px solid var(--bpl-text);
+  outline-offset: 2px;
+}
+
+.bpl__empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--bpl-muted);
+  background: var(--bpl-bg);
+  border: 1px solid var(--bpl-border);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .bpl__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bpl__markets,
+  .bpl__filters {
+    padding: 10px 12px;
+  }
+
+  .bpl__count {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bpl-chip,
+  .bpl-card__link,
+  .bpl-card__betslip,
+  .bpl-card__bet {
+    transition: none;
+  }
+}

@@ -32,7 +32,7 @@ export default function CalculatorsTab() {
                     <Route path="kelly" element={<KellyCalculator/>}>
 
                     </Route>
-                    <Route path="expectedValue" element={<EVCalculator/>}>
+                    <Route path="expectedValue/:price?" element={<EVCalculator/>}>
 
                     </Route>
                     <Route path="noVig" element={<NoVigCalculator/>}>

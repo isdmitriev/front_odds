@@ -1,5 +1,6 @@
 import {useForm} from 'react-hook-form';
 import './EVCalculator.css';
+import {useParams} from "react-router-dom";
 
 interface EVFormValues {
     stake: number;
@@ -11,9 +12,13 @@ const toPercent = (value: number, digits = 2): string =>
     `${value.toFixed(digits)}%`;
 
 export default function EVCalculator() {
-    const { register, watch, formState: { errors } } = useForm<EVFormValues>({
-        defaultValues: { stake: 100, odds: 2, probability: 0.5 },
+    const {price} = useParams<{ price?: string }>();
+    const parsed = Number(price);
+    const initialOdds = Number.isFinite(parsed) && parsed > 1 ? parsed : 2;
+    const {register, watch, formState: {errors}} = useForm<EVFormValues>({
+        defaultValues: {stake: 100, odds:initialOdds, probability: 0.5},
     });
+
 
     const stake = watch('stake');
     const odds = watch('odds');
@@ -37,7 +42,7 @@ export default function EVCalculator() {
                         className={`ev__input${errors.stake ? ' ev__input--error' : ''}`}
                         type="number"
                         step="0.01"
-                        {...register('stake', { valueAsNumber: true, min: 0.01, required: true })}
+                        {...register('stake', {valueAsNumber: true, min: 0.01, required: true})}
                     />
                     {errors.stake && <span className="ev__error">Stake must be greater than 0</span>}
                 </div>
@@ -51,7 +56,7 @@ export default function EVCalculator() {
                         className={`ev__input${errors.odds ? ' ev__input--error' : ''}`}
                         type="number"
                         step="0.01"
-                        {...register('odds', { valueAsNumber: true, min: 1.01, required: true })}
+                        {...register('odds', {valueAsNumber: true, min: 1.01, required: true})}
                     />
                     {errors.odds && <span className="ev__error">Odds must be greater than 1</span>}
                 </div>

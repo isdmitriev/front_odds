@@ -10,7 +10,7 @@ import EventFeedOdds from "./components/eventFeed/EventFeedOdds";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
 import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
-import EventOddsPanel from "./components/evenOddsView/EventOddsPanel";
+import EventOddsPanel from "./components/eventOddsView/EventOddsPanel";
 import CalculatorsTab from "./components/calculators/СalculatorsTab";
 import FixtureMarketsView from "./components/sportsBook/odds/fixtureMarkets/FixtureMarketsView";
 import BestTeamOddsView from "./components/sportsBook/BestTeamOdds/BestTeamOddsView";

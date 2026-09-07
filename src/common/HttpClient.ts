@@ -1,6 +1,7 @@
 import TeamsResponse from "./TeamsResponse";
 import BestOddsResponse from "../components/sportsBook/bestOdds/bestOdd";
 import FixturesResponse from "./FixturesResponse";
+import BestPlayersOddsResponse from "./BestPlayersOddsResponse";
 
 export default class HttpClient {
     private readonly API_BASE_URL =
@@ -24,6 +25,28 @@ export default class HttpClient {
         }
 
         return response.json();
+    }
+
+    async getBestPlayersOdds(): Promise<BestPlayersOddsResponse> {
+        const response = await fetch(
+            `${this.API_BASE_URL}/odds/best-players-odds`,
+            {
+                headers: {
+                    "Content-Type": "application/json",
+                    "ngrok-skip-browser-warning": "true",
+                },
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                `HTTP error: ${response.status} ${response.statusText}`
+            );
+        }
+
+        return response.json();
+
+
     }
 
     async getTeamBestOdds(teamId: number): Promise<BestOddsResponse> {
@@ -71,6 +94,29 @@ export default class HttpClient {
 
         return response.json();
 
+
+    }
+
+    async getAllFixtures(): Promise<FixturesResponse> {
+        const url = new URL(`${this.API_BASE_URL}/fixtures/all-fixtures`);
+
+        const response = await fetch(
+            url,
+            {
+                headers: {
+                    "Content-Type": "application/json",
+                    "ngrok-skip-browser-warning": "true",
+                },
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                `HTTP error: ${response.status} ${response.statusText}`
+            );
+        }
+
+        return response.json();
 
     }
 }

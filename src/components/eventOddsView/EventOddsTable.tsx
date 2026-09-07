@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './EventOddsTable.css';
 import type BetEventOdds from './eventOdds';
 import type { MarketBlock, OutcomeRow, PriceCell } from './eventOdds';
@@ -78,6 +79,17 @@ const defaultBetHref = ({ fixtureId, outcomeId, bookmaker, price, betslip }: Bet
     return `/bet?${params.toString()}`;
 };
 
+/* ─────────────── ссылка на калькулятор Келли ─────────────── */
+
+/** Коэффициент исхода уезжает в калькулятор первым параметром маршрута. */
+const kellyHref = (price: number): string =>
+    `/calculators/kelly/${encodeURIComponent(price.toFixed(2))}`;
+
+/* ─────────────── ссылка на калькулятор EV ─────────────── */
+
+const evHref = (price: number): string =>
+    `/calculators/expectedValue/${encodeURIComponent(price.toFixed(2))}`;
+
 /* ─────────────── ячейка цены ─────────────── */
 
 interface PriceProps {
@@ -103,15 +115,43 @@ const PriceBox: React.FC<PriceProps> = ({ cell, fixtureId, outcomeId, showBet, b
     return (
         <td className={`eo-td eo-td--book${cell.is_best ? ' eo-td--top' : ''}`}>
             <span className="eo-price">{cell.price.toFixed(2)}</span>
-            {showBet && (
+            {showBet && external && (
                 <a
                     className="eo-bet"
                     href={href}
                     title={`${cell.bookmaker} · ${cell.price.toFixed(2)}`}
-                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    target="_blank"
+                    rel="noopener noreferrer"
                 >
                     Bet
                 </a>
+            )}
+            {showBet && !external && (
+                <Link
+                    className="eo-bet"
+                    to={href}
+                    title={`${cell.bookmaker} · ${cell.price.toFixed(2)}`}
+                >
+                    Bet
+                </Link>
+            )}
+            {showBet && (
+                <Link
+                    className="eo-bet"
+                    to={kellyHref(cell.price)}
+                    title={`Kelly · ${cell.price.toFixed(2)}`}
+                >
+                    Kelly
+                </Link>
+            )}
+            {showBet && (
+                <Link
+                    className="eo-bet"
+                    to={evHref(cell.price)}
+                    title={`EV · ${cell.price.toFixed(2)}`}
+                >
+                    EV
+                </Link>
             )}
         </td>
     );

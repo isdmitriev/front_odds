@@ -41,7 +41,7 @@ export default function BetBuilderView() {
 
         async function getTournaments() {
             try {
-                const response = await fetch(`${API_BASE_URL}/tournaments/get-all`, {
+                const response = await fetch(`${API_BASE_URL}/tournaments/v2/get-all`, {
                     headers: {
                         'Content-Type': 'application/json',
                         'ngrok-skip-browser-warning': 'true',
@@ -52,11 +52,11 @@ export default function BetBuilderView() {
                     throw new Error(`HTTP error: ${response.status}`);
                 }
 
-                const data: TournamentsList = await response.json();
+                const data= await response.json();
                 console.log("tournaments response:", data);
 
                 if (!cancelled) {
-                    setTournaments(data.tournaments ?? []);
+                    setTournaments(data.all_tournaments ?? []);
                 }
             } catch (error) {
                 console.error(error);
