@@ -20,8 +20,7 @@ const markets: string[] = ["1X2", "win-coin", "winner", "tied-match", "total", "
 export default function BetBuilderView() {
     const [tournaments, setTournaments] = useState<Tournament[]>([]);
     const [odds, setOdds] = useState<EventODD[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+
 
     const {
         register,
@@ -71,9 +70,8 @@ export default function BetBuilderView() {
     }, []);
 
     const onSubmit: SubmitHandler<BetConfig> = async (data) => {
-        console.log(data);
-        setIsLoading(true);
-        setError(null);
+
+
         try {
             const response = await fetch(`${API_BASE_URL}/odds/get-config-bets`, {
                 method: 'POST',
