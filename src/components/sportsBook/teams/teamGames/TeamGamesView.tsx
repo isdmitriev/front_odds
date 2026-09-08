@@ -12,9 +12,10 @@ export default function TeamGamesView() {
 
     useEffect(() => {
         let cancelled = false;
-        const teamIdNumber = Number(teamId);
+
 
         const fetchTeamFixtures = async () => {
+            const teamIdNumber = Number(teamId);
             const teamFixtures: FixturesResponse = await new HttpClient().getTeamFixtures(teamIdNumber);
             if (!cancelled) {
                 setFixtures(teamFixtures.all_fixtures);
