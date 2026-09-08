@@ -6,7 +6,7 @@ import NavBar from "./components/NavBar/NavBar";
 import Placeholder from './Placeholder';
 import Tournaments from "./components/tournaments/Tournaments";
 import Events from "./components/events/Events";
-import EventFeedOdds from "./components/eventFeed/EventFeedOdds";
+
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
 import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";

@@ -1,7 +1,7 @@
 import {useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import BetEventOdds from "./eventOdds";
-import BestOddsResponse from "../sportsBook/bestOdds/bestOdd";
+
 import EventOddsTable from "./EventOddsTable";
 
 let API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';

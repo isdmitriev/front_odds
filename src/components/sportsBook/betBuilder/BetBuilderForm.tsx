@@ -1,6 +1,6 @@
 import {useState, useEffect} from "react";
 import {useForm, SubmitHandler} from "react-hook-form";
-import {TournamentsList, Tournament} from "../../tournaments/TournamentList";
+import { Tournament} from "../../tournaments/TournamentList";
 
 import {EventODD} from "../eventOdd";
 import OddsList from "../eventOdd";

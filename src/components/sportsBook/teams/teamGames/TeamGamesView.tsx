@@ -8,10 +8,11 @@ import FixturesList from "./FixturesList";
 export default function TeamGamesView() {
     const [fixtures, setFixtures] = useState<Fixture[]>([]);
     const {teamId} = useParams<{ teamId: string }>();
-    const teamIdNumber = Number(teamId);
+
 
     useEffect(() => {
         let cancelled = false;
+        const teamIdNumber = Number(teamId);
 
         const fetchTeamFixtures = async () => {
             const teamFixtures: FixturesResponse = await new HttpClient().getTeamFixtures(teamIdNumber);
@@ -19,12 +20,14 @@ export default function TeamGamesView() {
                 setFixtures(teamFixtures.all_fixtures);
             }
         }
+        if (teamId) {
 
-        fetchTeamFixtures();
+            fetchTeamFixtures();
+        }
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [teamId]);
 
     return (<div>
             <FixturesList fixtures={fixtures}/>
