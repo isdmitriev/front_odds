@@ -7,12 +7,13 @@ import HttpClient from "../../../common/HttpClient";
 export default function BestTeamOddsView() {
 
     const {teamId} = useParams<{ teamId: string }>();
-    const teamIdNumber = Number(teamId);
+
     const [odds, setodds] = useState<BestODD[]>([]);
     useEffect(() => {
         let cancelled = false;
 
         const fetchTeamOdds = async () => {
+            const teamIdNumber = Number(teamId);
             const odds_response: BestOddsResponse = await new HttpClient().getTeamBestOdds(teamIdNumber);
             if (!cancelled) {
                 setodds(odds_response.odds_list);
@@ -24,7 +25,7 @@ export default function BestTeamOddsView() {
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [teamId]);
     return (<div><BestOddsList odds={odds}/></div>
     );
 
