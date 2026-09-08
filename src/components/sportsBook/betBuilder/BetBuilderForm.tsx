@@ -1,6 +1,6 @@
 import {useState, useEffect} from "react";
 import {useForm, SubmitHandler} from "react-hook-form";
-import { Tournament} from "../../tournaments/TournamentList";
+import {Tournament} from "../../tournaments/TournamentList";
 
 import {EventODD} from "../eventOdd";
 import OddsList from "../eventOdd";
@@ -52,7 +52,7 @@ export default function BetBuilderView() {
                     throw new Error(`HTTP error: ${response.status}`);
                 }
 
-                const data= await response.json();
+                const data = await response.json();
                 console.log("tournaments response:", data);
 
                 if (!cancelled) {
