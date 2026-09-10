@@ -1,7 +1,7 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, {useMemo, useState} from 'react';
+import {Link} from 'react-router-dom';
 import './ValueBets.css';
-import type { EventOddEV } from './valueOdds';
+import type {EventOddEV} from './valueOdds';
 
 /* ─────────────── helpers ─────────────── */
 
@@ -25,7 +25,7 @@ const EV_STEPS = [0, 0.01, 0.02, 0.03, 0.05, 0.1];
 
 /* ─────────────── card ─────────────── */
 
-const ValueBetCard: React.FC<{ bet: EventOddEV }> = ({ bet }) => (
+const ValueBetCard: React.FC<{ bet: EventOddEV }> = ({bet}) => (
     <article className="vb-card">
         <div className="vb-card__top">
             <span className="vb-card__provider">{bet.provider}</span>
@@ -57,14 +57,22 @@ const ValueBetCard: React.FC<{ bet: EventOddEV }> = ({ bet }) => (
                 <dt>True prob (1xBet)</dt>
                 <dd>{toPercent(bet.true_prob_1xbet)}</dd>
             </div>
+        </dl>
 
+        <div className="vb-card__actions">
             <Link
                 className="vb-card__calc"
                 to={`/calculators/kelly/${bet.price_other}/${bet.true_prob_1xbet}`}
             >
                 Kelly
             </Link>
-        </dl>
+            <Link
+                className="vb-card__calc"
+                to={`/betform/${bet.fixture_id}/${bet.outcome_id}/${bet.provider}/${bet.price_other}/${bet.ev}`}
+            >
+                Bet
+            </Link>
+        </div>
     </article>
 );
 
@@ -74,7 +82,7 @@ export interface ValueBetsProps {
     odds: EventOddEV[];
 }
 
-const ValueBets: React.FC<ValueBetsProps> = ({ odds }) => {
+const ValueBets: React.FC<ValueBetsProps> = ({odds}) => {
     const [minEv, setMinEv] = useState(0);
     const [descending, setDescending] = useState(true);
 

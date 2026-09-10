@@ -79,6 +79,12 @@ const BestOddCard: React.FC<{ odd: BestODD }> = ({ odd }) => (
             <Link className="bl-card__link" to={`/calculators/expectedValue/${odd.max_price}`}>
                 Expected value
             </Link>
+            <Link
+                className="bl-card__link"
+                to={`/betform/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}/${odd.max_price}`}
+            >
+                Bet
+            </Link>
         </div>
     </article>
 );

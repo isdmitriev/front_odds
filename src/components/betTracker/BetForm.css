@@ -1,0 +1,195 @@
+/* Форма ставки. Светлая тема, единая с остальными экранами. */
+
+.bf {
+  --bf-border: #e2e8f0;
+  --bf-border-strong: #cbd5e1;
+  --bf-text: #0f172a;
+  --bf-muted: #64748b;
+  --bf-bg: #ffffff;
+  --bf-bg-alt: #f8fafc;
+  --bf-accent: #047857;
+  --bf-accent-bg: #ecfdf5;
+  --bf-accent-line: #a7f3d0;
+  --bf-error: #b91c1c;
+  --bf-error-bg: #fef2f2;
+  --bf-error-line: #fca5a5;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  background: var(--bf-bg);
+  border: 1px solid var(--bf-border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--bf-text);
+}
+
+.bf *,
+.bf *::before,
+.bf *::after {
+  box-sizing: inherit;
+}
+
+.bf__empty {
+  margin: 0;
+  padding: 16px;
+  color: var(--bf-muted);
+}
+
+/* ─── шапка ─── */
+
+.bf__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bf-bg-alt);
+  border-bottom: 1px solid var(--bf-border);
+}
+
+.bf__bookmaker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bf-text);
+  text-transform: capitalize;
+}
+
+.bf__price {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--bf-accent);
+}
+
+/* ─── форма ─── */
+
+.bf__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+
+.bf__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 150px;
+  min-width: 130px;
+}
+
+.bf__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bf-muted);
+}
+
+.bf__input {
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--bf-text);
+  background: var(--bf-bg);
+  border: 1px solid var(--bf-border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  width: 100%;
+}
+
+.bf__input:hover {
+  border-color: var(--bf-border-strong);
+}
+
+.bf__input--error {
+  border-color: var(--bf-error-line);
+  background: var(--bf-error-bg);
+}
+
+.bf__input:focus-visible,
+.bf__submit:focus-visible {
+  outline: 2px solid var(--bf-text);
+  outline-offset: 2px;
+}
+
+.bf__error {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bf-error);
+}
+
+.bf__submit {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--bf-accent);
+  border: 1px solid var(--bf-accent);
+  border-radius: 6px;
+  padding: 8px 18px;
+  margin-top: 19px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.bf__submit:hover {
+  background: #065f46;
+}
+
+.bf__submit:disabled {
+  background: var(--bf-border-strong);
+  border-color: var(--bf-border-strong);
+  cursor: not-allowed;
+}
+
+/* ─── статус ─── */
+
+.bf__status {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-top: 1px solid var(--bf-accent-line);
+}
+
+.bf__status--success {
+  color: var(--bf-accent);
+  background: var(--bf-accent-bg);
+}
+
+.bf__status--error {
+  color: var(--bf-error);
+  background: var(--bf-error-bg);
+  border-top-color: var(--bf-error-line);
+}
+
+@media (max-width: 640px) {
+  .bf {
+    max-width: none;
+  }
+
+  .bf__form {
+    padding: 12px;
+  }
+
+  .bf__field {
+    flex: 1 1 100%;
+  }
+
+  .bf__submit {
+    margin-top: 4px;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf__submit {
+    transition: none;
+  }
+}

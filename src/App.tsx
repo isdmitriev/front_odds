@@ -6,7 +6,7 @@ import NavBar from "./components/NavBar/NavBar";
 import Placeholder from './Placeholder';
 import Tournaments from "./components/tournaments/Tournaments";
 import Events from "./components/events/Events";
-
+import {BetForm} from "./components/betTracker/BetForm";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
 import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
@@ -68,6 +68,12 @@ function App() {
                             path="/markets/:fixture_id"
                             element={
                                 <FixtureMarketsView/>
+                            }
+                        />
+                        <Route
+                            path="/betform/:fixture_id/:outcome_id/:bookmaker/:price/:ev?"
+                            element={
+                                <BetForm/>
                             }
                         />
 

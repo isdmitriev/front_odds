@@ -45,7 +45,7 @@ const defaultMarket = (markets: MarketOption[]): string => {
 
 /** Заглушка пути для кнопки Bet — заменить на реальный маршрут. */
 const buildBetPath = (odd: BestODD): string =>
-    `/bet-placeholder/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}/${odd.max_price}`;
+    `/betform/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}/${odd.max_price}`;
 
 /* ─────────────── card ─────────────── */
 

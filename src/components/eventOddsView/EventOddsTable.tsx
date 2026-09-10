@@ -70,13 +70,7 @@ export interface BetHrefArgs {
 /** Купон букмекера, если он пришёл; иначе внутренний маршрут. */
 const defaultBetHref = ({ fixtureId, outcomeId, bookmaker, price, betslip }: BetHrefArgs): string => {
     if (betslip) return betslip;
-    const params = new URLSearchParams({
-        fixture_id: fixtureId,
-        outcome_id: outcomeId,
-        bookmaker,
-        price: String(price),
-    });
-    return `/bet?${params.toString()}`;
+    return `/betform/${encodeURIComponent(fixtureId)}/${encodeURIComponent(outcomeId)}/${encodeURIComponent(bookmaker)}/${encodeURIComponent(price)}`;
 };
 
 /* ─────────────── ссылка на калькулятор Келли ─────────────── */

@@ -266,9 +266,14 @@
 }
 /* Дописать в конец ValueBets.css — ссылка на калькулятор в карточке. */
 
+.vb-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .vb-card__calc {
-  margin-left: auto;
-  align-self: center;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
