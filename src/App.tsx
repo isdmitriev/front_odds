@@ -14,6 +14,9 @@ import EventOddsPanel from "./components/eventOddsView/EventOddsPanel";
 import CalculatorsTab from "./components/calculators/СalculatorsTab";
 import FixtureMarketsView from "./components/sportsBook/odds/fixtureMarkets/FixtureMarketsView";
 import BestTeamOddsView from "./components/sportsBook/BestTeamOdds/BestTeamOddsView";
+import RegisterForm from "./components/auth/RegisterForm";
+import Login from "./components/auth/login/Login";
+import BetTrackerTab from "./components/betTracker/BetTrackerTab";
 
 function App() {
     return (
@@ -24,6 +27,9 @@ function App() {
                 <main className="app-content">
                     <Routes>
                         <Route path="/" element={<Tournaments/>}/>
+                        <Route path="/register" element={<RegisterForm/>}/>
+                        <Route path="/login" element={<Login/>}/>
+
                         <Route path="/tournament/events/:tournament_id" element={<Events/>}/>
                         <Route path="/odds/event-odds/:fixture_id" element={<EventOddsPanel/>}/>
 
@@ -45,10 +51,7 @@ function App() {
                         <Route
                             path="/bet-tracker"
                             element={
-                                <Placeholder
-                                    title="Bet tracker"
-                                    description="Your placed bets, settled results, and running profit."
-                                />
+                                <BetTrackerTab/>
                             }
                         />
                         <Route

@@ -4,6 +4,7 @@ import {useParams} from "react-router-dom";
 import {useForm, SubmitHandler} from "react-hook-form";
 import HttpClient from "../../common/HttpClient";
 import './BetForm.css';
+import {useNavigate} from "react-router-dom";
 
 interface BetSum {
     bet_sum: number;
@@ -14,6 +15,14 @@ type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 export function BetForm() {
     const {fixture_id, outcome_id, bookmaker, price, ev} = useParams();
     const [status, setStatus] = useState<SubmitStatus>('idle');
+    const navigate = useNavigate();
+
+    const token = localStorage.getItem('access_token');
+
+
+    if (!token || token === 'null' || token === 'undefined') {
+        navigate('/login', {replace: true});
+    }
 
     const {
         register,
@@ -48,7 +57,11 @@ export function BetForm() {
 
         setStatus('submitting');
         try {
-            await new HttpClient().postBet(bet);
+            const result = await new HttpClient().postBet(bet, token ?? "");
+            if (result === 401) {
+                alert('user unauthorized');
+                navigate('/login');
+            }
             setStatus('success');
         } catch (error) {
             setStatus('error');

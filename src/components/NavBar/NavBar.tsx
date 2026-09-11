@@ -1,6 +1,6 @@
 import React from 'react';
 import './NavBar.css';
-import { Link, useLocation } from 'react-router-dom';
+import {Link, useLocation} from 'react-router-dom';
 
 interface NavItem {
     label: string;
@@ -10,17 +10,18 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-    { label: 'Positive EV', to: '/positive-ev', match: ['/positive-ev'] },
+    {label: 'Register', to: '/register', match: ['/register']},
+    {label: 'Positive EV', to: '/positive-ev', match: ['/positive-ev']},
     {
         label: 'Tournaments',
         to: '/',
         // событие и коэффициенты — продолжение раздела турниров
         match: ['/', '/tournament', '/odds'],
     },
-    { label: 'Arbitrage', to: '/arbitrage', match: ['/arbitrage'] },
-    { label: 'Bet tracker', to: '/bet-tracker', match: ['/bet-tracker'] },
-    { label: 'Sportsbooks', to: '/sportsbooks', match: ['/sportsbooks'] },
-    { label: 'Calculators', to: '/calculators', match: ['/calculators'] }
+    {label: 'Arbitrage', to: '/arbitrage', match: ['/arbitrage']},
+    {label: 'Bet tracker', to: '/bet-tracker', match: ['/bet-tracker']},
+    {label: 'Sportsbooks', to: '/sportsbooks', match: ['/sportsbooks']},
+    {label: 'Calculators', to: '/calculators', match: ['/calculators']}
 
 ];
 
@@ -30,7 +31,7 @@ const isActive = (pathname: string, item: NavItem): boolean =>
     );
 
 const NavBar: React.FC = () => {
-    const { pathname } = useLocation();
+    const {pathname} = useLocation();
 
     return (
         <header className="nav">

@@ -3,16 +3,27 @@ import BestOddsResponse from "../components/sportsBook/bestOdds/bestOdd";
 import FixturesResponse from "./FixturesResponse";
 import BestPlayersOddsResponse from "./BestPlayersOddsResponse";
 import BetData from "./BetData";
+import User from "./User";
+import Login from "./Login";
+import UserBetsResponse from "./UserBetsResponse";
+
+export interface LoginResponse {
+    token: string;
+    status: number;
+}
+
 
 export default class HttpClient {
     private readonly API_BASE_URL =
         process.env.REACT_APP_API_URL || "http://127.0.0.1:8000";
 
-    async getTeams(): Promise<TeamsResponse> {
+    async getTeams(token: string): Promise<TeamsResponse> {
+
         const response = await fetch(
             `${this.API_BASE_URL}/feed/teams/get-all`,
             {
                 headers: {
+                    'Authorization': `Bearer ${token}`,
                     "Content-Type": "application/json",
                     "ngrok-skip-browser-warning": "true",
                 },
@@ -122,7 +133,7 @@ export default class HttpClient {
 
     }
 
-    async postBet(betdata: BetData): Promise<void> {
+    async postBet(betdata: BetData, token: string): Promise<number> {
         const url = new URL(`${this.API_BASE_URL}/bets/add-user-bet`);
 
         const response = await fetch(
@@ -132,18 +143,83 @@ export default class HttpClient {
                 method: "POST",
                 body: JSON.stringify(betdata),
                 headers: {
+                    'Authorization': `Bearer ${token}`,
+
                     "Content-Type": "application/json",
                     "ngrok-skip-browser-warning": "true",
                 },
             }
         );
-        if (!response.ok) {
-            throw new Error(`Ошибка запроса: ${response.status} ${response.statusText}`);
+        if (response.status === 200) {
+            return response.status;
+        } else {
+            return 401;
         }
-
-        const result = await response.json();
-        console.log(result);
 
 
     }
+
+    async Register(user: User): Promise<number> {
+        const url = new URL(`${this.API_BASE_URL}/auth/register`);
+        const response = await fetch(
+            url,
+
+            {
+                method: "POST",
+                body: JSON.stringify(user),
+                headers: {
+                    "Content-Type": "application/json",
+                    "ngrok-skip-browser-warning": "true",
+                },
+            }
+        );
+        return response.status;
+    }
+
+    async Login(login: Login): Promise<LoginResponse> {
+        const url = new URL(`${this.API_BASE_URL}/auth/login`);
+        const response = await fetch(url,
+
+            {
+                method: "POST",
+                body: JSON.stringify(login),
+                headers: {
+                    "Content-Type": "application/json",
+                    "ngrok-skip-browser-warning": "true",
+                },
+            });
+
+        if (response.status === 200) {
+            const data = await response.json();
+            return {status: 200, token: data.access_token};
+        } else {
+            return {status: 401, token: ''}
+        }
+    }
+    async getUserBetsResponse(token: string): Promise<UserBetsResponse|string> {
+        const url = new URL(`${this.API_BASE_URL}/bets/all-user-bets`);
+        const response = await fetch(url.toString(),
+            {
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                    "ngrok-skip-browser-warning": "true",
+                },
+            }
+        );
+        if(response.status === 200) {
+            const data = await response.json();
+            return data;
+        }
+        if(response.status === 401) {
+            return "user not found";
+        }
+        return response.statusText;
+
+
+
+    }
+
+
+
 }

@@ -1,0 +1,190 @@
+/* Форма регистрации. Светлая тема, единая с остальными экранами. */
+
+.rf {
+  --rf-border: #e2e8f0;
+  --rf-border-strong: #cbd5e1;
+  --rf-text: #0f172a;
+  --rf-muted: #64748b;
+  --rf-bg: #ffffff;
+  --rf-bg-alt: #f8fafc;
+  --rf-accent: #047857;
+  --rf-accent-bg: #ecfdf5;
+  --rf-accent-line: #a7f3d0;
+  --rf-error: #b91c1c;
+  --rf-error-bg: #fef2f2;
+  --rf-error-line: #fecaca;
+
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--rf-text);
+  display: flex;
+  justify-content: center;
+}
+
+.rf *,
+.rf *::before,
+.rf *::after {
+  box-sizing: inherit;
+}
+
+/* ─── контейнер формы ─── */
+
+.rf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 380px;
+  padding: 20px 22px;
+  background: var(--rf-bg);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+}
+
+.rf-form__title {
+  margin: 0 0 2px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* ─── поле ─── */
+
+.rf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rf-field__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rf-muted);
+}
+
+.rf-input {
+  font: inherit;
+  font-size: 13px;
+  color: var(--rf-text);
+  background: var(--rf-bg);
+  border: 1px solid var(--rf-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.rf-input:hover {
+  border-color: var(--rf-border-strong);
+}
+
+.rf-input:focus-visible {
+  outline: 2px solid var(--rf-text);
+  outline-offset: 1px;
+}
+
+.rf-input--error {
+  border-color: var(--rf-error-line);
+  background-color: var(--rf-error-bg);
+}
+
+.rf-field__error {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--rf-error);
+}
+
+.rf-form__error {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rf-error);
+  background: var(--rf-error-bg);
+  border: 1px solid var(--rf-error-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+/* ─── кнопки: одна под другой ─── */
+
+.rf-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.rf-submit {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #ffffff;
+  background: var(--rf-accent);
+  border: 1px solid var(--rf-accent);
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.rf-submit:hover {
+  background: #036450;
+}
+
+.rf-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  background: var(--rf-bg-alt);
+  color: var(--rf-muted);
+  border-color: var(--rf-border);
+}
+
+.rf-secondary {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--rf-accent);
+  text-decoration: none;
+  background: var(--rf-accent-bg);
+  border: 1px solid var(--rf-accent-line);
+  border-radius: 6px;
+  padding: 9px 12px;
+  transition: background 0.15s ease;
+}
+
+.rf-secondary:hover {
+  background: #d1fae5;
+}
+
+.rf-submit:focus-visible,
+.rf-secondary:focus-visible {
+  outline: 2px solid var(--rf-text);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .rf-form {
+    padding: 16px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-input,
+  .rf-submit,
+  .rf-secondary {
+    transition: none;
+  }
+}
