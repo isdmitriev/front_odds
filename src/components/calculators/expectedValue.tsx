@@ -1,6 +1,6 @@
 import {useForm} from 'react-hook-form';
 import './EVCalculator.css';
-import {useParams} from "react-router-dom";
+import {Link, useParams} from "react-router-dom";
 
 interface EVFormValues {
     stake: number;
@@ -12,7 +12,7 @@ const toPercent = (value: number, digits = 2): string =>
     `${value.toFixed(digits)}%`;
 
 export default function EVCalculator() {
-    const {price} = useParams<{ price?: string }>();
+    const {price,fixture_id,outcome_id,bookmaker} = useParams<{ price?: string,fixture_id:string,outcome_id:string,bookmaker:string}>();
     const parsed = Number(price);
     const initialOdds = Number.isFinite(parsed) && parsed > 1 ? parsed : 2;
     const {register, watch, formState: {errors}} = useForm<EVFormValues>({
@@ -29,6 +29,10 @@ export default function EVCalculator() {
     const evPercent = (probability * odds - 1) * 100;
 
     const noEdge = ev <= 0;
+    const betHref =
+        fixture_id && outcome_id && bookmaker && price
+            ? `/betform/${encodeURIComponent(fixture_id)}/${encodeURIComponent(outcome_id)}/${encodeURIComponent(bookmaker)}/${encodeURIComponent(price)}`
+            : null;
 
     return (
         <div className="ev">
@@ -81,6 +85,16 @@ export default function EVCalculator() {
                         <span className="ev__error">Probability must be between 0.01 and 0.99</span>
                     )}
                 </div>
+
+                <button className="ev__submit" type="button">
+                    Calculate
+                </button>
+
+                {betHref && (
+                    <Link className="ev__submit" to={betHref}>
+                        Bet
+                    </Link>
+                )}
             </form>
 
             <div className={`ev__result${noEdge ? ' ev__result--flat' : ''}`}>

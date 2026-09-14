@@ -6,7 +6,7 @@ import BetData from "./BetData";
 import User from "./User";
 import Login from "./Login";
 import UserBetsResponse from "./UserBetsResponse";
-
+import { NavigateFunction } from 'react-router-dom';
 export interface LoginResponse {
     token: string;
     status: number;
@@ -110,6 +110,22 @@ export default class HttpClient {
 
     }
 
+    async getFixturesByTournamentId(tournamentId: number): Promise<FixturesResponse> {
+        const url = new URL(`${this.API_BASE_URL}/fixtures/get-by-tournament-id`);
+        url.searchParams.append('tournament_id', String(tournamentId));
+        const response = await fetch(url.toString(), {
+            headers: {
+                "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true",
+            },
+
+        })
+        const data = await response.json();
+        return data as FixturesResponse;
+
+
+    }
+
     async getAllFixtures(): Promise<FixturesResponse> {
         const url = new URL(`${this.API_BASE_URL}/fixtures/all-fixtures`);
 
@@ -196,7 +212,8 @@ export default class HttpClient {
             return {status: 401, token: ''}
         }
     }
-    async getUserBetsResponse(token: string): Promise<UserBetsResponse|string> {
+
+    async getUserBetsResponse(token: string): Promise<UserBetsResponse | string> {
         const url = new URL(`${this.API_BASE_URL}/bets/all-user-bets`);
         const response = await fetch(url.toString(),
             {
@@ -207,19 +224,17 @@ export default class HttpClient {
                 },
             }
         );
-        if(response.status === 200) {
+        if (response.status === 200) {
             const data = await response.json();
             return data;
         }
-        if(response.status === 401) {
+        if (response.status === 401) {
             return "user not found";
         }
         return response.statusText;
 
 
-
     }
-
 
 
 }

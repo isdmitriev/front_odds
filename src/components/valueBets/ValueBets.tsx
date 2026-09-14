@@ -62,7 +62,7 @@ const ValueBetCard: React.FC<{ bet: EventOddEV }> = ({bet}) => (
         <div className="vb-card__actions">
             <Link
                 className="vb-card__calc"
-                to={`/calculators/kelly/${bet.price_other}/${bet.true_prob_1xbet}`}
+                to={`/calculators/kelly/${bet.price_other}/${bet.true_prob_1xbet}/${bet.fixture_id}/${bet.outcome_id}/${bet.provider}`}
             >
                 Kelly
             </Link>

@@ -11,6 +11,7 @@ export interface UserBets {
     bet_provider: string;
     event_start_date: string; // datetime.datetime
     fixture_id: string;
+    selection_kind: string;
     tournament_name: string;
     bet_config: string;
     line: number;

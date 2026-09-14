@@ -33,12 +33,20 @@ export default function CalculatorsTab() {
 
                     </Route>
                     <Route path="expectedValue/:price?" element={<EVCalculator/>}>
-
                     </Route>
+
+                    <Route path="expectedValue/:price/:fixture_id/:outcome_id/:bookmaker" element={<EVCalculator/>}>
+                    </Route>
+
+
+
+
                     <Route path="noVig" element={<NoVigCalculator/>}>
 
                     </Route>
                     <Route path="kelly/:price/:trueProb" element={<KellyCalculator/>}/>
+                    <Route path="kelly/:price/:fixture_id/:outcome_id/:bookmaker" element={<KellyCalculator/>}/>
+                    <Route path="kelly/:price/:trueProb/:fixture_id/:outcome_id/:bookmaker" element={<KellyCalculator/>}/>
                     <Route path="kelly/:price" element={<KellyCalculator/>}/>
                     <Route path="parlays/best" element={<BestParlaysView/>}/>
 

@@ -12,35 +12,35 @@ export interface Tournament {
 }
 
 export interface TournamentsList {
-    tournaments: Tournament[];
+    all_tournaments: Tournament[];
 }
 
 const ALL_CATEGORIES = 'all';
 
-const TournamentList: React.FC<TournamentsList> = ({tournaments}) => {
+const TournamentList: React.FC<TournamentsList> = ({all_tournaments}) => {
     const [category, setCategory] = useState<string>(ALL_CATEGORIES);
 
     /** Countries present in the feed, alphabetical. */
     const categories = useMemo(() => {
         const unique = new Set(
-            tournaments.map((t) => t.category_name).filter(Boolean),
+            all_tournaments.map((t) => t.category_name).filter(Boolean),
         );
         return Array.from(unique).sort((a, b) => a.localeCompare(b));
-    }, [tournaments]);
+    }, [all_tournaments]);
 
     /** Sorted by country, then by tournament name. */
     const visible = useMemo(() => {
         const filtered =
             category === ALL_CATEGORIES
-                ? tournaments
-                : tournaments.filter((t) => t.category_name === category);
+                ? all_tournaments
+                : all_tournaments.filter((t) => t.category_name === category);
 
         return [...filtered].sort(
             (a, b) =>
                 a.category_name.localeCompare(b.category_name) ||
                 a.tournament_name.localeCompare(b.tournament_name),
         );
-    }, [tournaments, category]);
+    }, [all_tournaments, category]);
 
     return (
         <div className="tournament-list">

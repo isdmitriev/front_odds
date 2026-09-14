@@ -1,0 +1,327 @@
+/* Карточки ставок пользователя. Светлая тема, единая с остальными экранами. */
+
+.ubl {
+  --ubl-border: #e2e8f0;
+  --ubl-border-strong: #cbd5e1;
+  --ubl-text: #0f172a;
+  --ubl-muted: #64748b;
+  --ubl-bg: #ffffff;
+  --ubl-bg-alt: #f8fafc;
+  --ubl-accent: #047857;
+  --ubl-accent-bg: #ecfdf5;
+  --ubl-accent-line: #a7f3d0;
+  --ubl-danger: #b91c1c;
+  --ubl-danger-bg: #fef2f2;
+  --ubl-danger-line: #fecaca;
+  --ubl-warn: #b45309;
+  --ubl-warn-bg: #fffbeb;
+  --ubl-warn-line: #fde68a;
+
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--ubl-text);
+}
+
+.ubl *,
+.ubl *::before,
+.ubl *::after {
+  box-sizing: inherit;
+}
+
+/* ─── панель фильтров ─── */
+
+.ubl__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--ubl-bg);
+  border: 1px solid var(--ubl-border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.ubl__select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ubl-text);
+  background: var(--ubl-bg);
+  border: 1px solid var(--ubl-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  max-width: 220px;
+}
+
+.ubl__select:focus-visible {
+  outline: 2px solid var(--ubl-text);
+  outline-offset: 2px;
+}
+
+.ubl__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ubl-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── сетка карточек ─── */
+
+.ubl__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.ubl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  background: var(--ubl-bg);
+  border: 1px solid var(--ubl-border);
+  border-radius: 10px;
+}
+
+.ubl-card:hover {
+  border-color: var(--ubl-border-strong);
+}
+
+.ubl-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ubl-card__tournament {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ubl-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── статус ─── */
+
+.ubl-card__status {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ubl-muted);
+  background: var(--ubl-bg-alt);
+  border: 1px solid var(--ubl-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.ubl-card__status--won,
+.ubl-card__status--win,
+.ubl-card__status--settled {
+  color: var(--ubl-accent);
+  background: var(--ubl-accent-bg);
+  border-color: var(--ubl-accent-line);
+}
+
+.ubl-card__status--lost,
+.ubl-card__status--lose,
+.ubl-card__status--cancelled,
+.ubl-card__status--canceled {
+  color: var(--ubl-danger);
+  background: var(--ubl-danger-bg);
+  border-color: var(--ubl-danger-line);
+}
+
+.ubl-card__status--pending,
+.ubl-card__status--open,
+.ubl-card__status--placed {
+  color: var(--ubl-warn);
+  background: var(--ubl-warn-bg);
+  border-color: var(--ubl-warn-line);
+}
+
+.ubl-card__event {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.ubl-card__player {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ubl-text);
+  background: var(--ubl-bg-alt);
+  border: 1px solid var(--ubl-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ubl-card__market {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.ubl-card__selection {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ubl-accent);
+}
+
+.ubl-card__line {
+  font-variant-numeric: tabular-nums;
+}
+
+.ubl-card__config {
+  font-size: 12px;
+  color: var(--ubl-muted);
+}
+
+/* ─── показатели ─── */
+
+.ubl-card__stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ubl-border);
+}
+
+.ubl-card__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ubl-card__stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ubl-muted);
+}
+
+.ubl-card__stat-value {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.ubl-card__stat-value--accent {
+  color: var(--ubl-accent);
+}
+
+/* ─── мета ─── */
+
+.ubl-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ubl-card__provider,
+.ubl-card__type {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ubl-muted);
+  white-space: nowrap;
+}
+
+.ubl-card__tag {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ubl-accent);
+  background: var(--ubl-accent-bg);
+  border: 1px solid var(--ubl-accent-line);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+/* ─── даты ─── */
+
+.ubl-card__dates {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--ubl-border);
+}
+
+.ubl-card__date {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+  color: var(--ubl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ubl-card__date:last-child {
+  text-align: right;
+}
+
+.ubl-card__date-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.ubl__empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--ubl-muted);
+  background: var(--ubl-bg);
+  border: 1px solid var(--ubl-border);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .ubl__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ubl__panel {
+    padding: 10px 12px;
+  }
+
+  .ubl__select {
+    flex: 1 1 140px;
+    max-width: none;
+  }
+
+  .ubl__count {
+    margin-left: 0;
+  }
+}

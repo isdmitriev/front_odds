@@ -75,14 +75,15 @@ const defaultBetHref = ({ fixtureId, outcomeId, bookmaker, price, betslip }: Bet
 
 /* ─────────────── ссылка на калькулятор Келли ─────────────── */
 
-/** Коэффициент исхода уезжает в калькулятор первым параметром маршрута. */
-const kellyHref = (price: number): string =>
-    `/calculators/kelly/${encodeURIComponent(price.toFixed(2))}`;
+/** Клик по Kelly ведёт в калькулятор с данными исхода: цена, матч, исход, букмекер. */
+const betKellyHref = ({ fixtureId, outcomeId, bookmaker, price }: BetHrefArgs): string =>
+    `/calculators/kelly/${encodeURIComponent(price.toFixed(2))}/${encodeURIComponent(fixtureId)}/${encodeURIComponent(outcomeId)}/${encodeURIComponent(bookmaker)}`;
 
 /* ─────────────── ссылка на калькулятор EV ─────────────── */
 
-const evHref = (price: number): string =>
-    `/calculators/expectedValue/${encodeURIComponent(price.toFixed(2))}`;
+/** Клик по EV ведёт в калькулятор с данными исхода: цена, матч, исход, букмекер. */
+const evHref = ({ fixtureId, outcomeId, bookmaker, price }: BetHrefArgs): string =>
+    `/calculators/expectedValue/${encodeURIComponent(price.toFixed(2))}/${encodeURIComponent(fixtureId)}/${encodeURIComponent(outcomeId)}/${encodeURIComponent(bookmaker)}`;
 
 /* ─────────────── ячейка цены ─────────────── */
 
@@ -132,7 +133,7 @@ const PriceBox: React.FC<PriceProps> = ({ cell, fixtureId, outcomeId, showBet, b
             {showBet && (
                 <Link
                     className="eo-bet"
-                    to={kellyHref(cell.price)}
+                    to={betKellyHref({ fixtureId, outcomeId, bookmaker: cell.bookmaker, price: cell.price })}
                     title={`Kelly · ${cell.price.toFixed(2)}`}
                 >
                     Kelly
@@ -141,7 +142,7 @@ const PriceBox: React.FC<PriceProps> = ({ cell, fixtureId, outcomeId, showBet, b
             {showBet && (
                 <Link
                     className="eo-bet"
-                    to={evHref(cell.price)}
+                    to={evHref({ fixtureId, outcomeId, bookmaker: cell.bookmaker, price: cell.price })}
                     title={`EV · ${cell.price.toFixed(2)}`}
                 >
                     EV

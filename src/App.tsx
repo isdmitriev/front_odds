@@ -1,7 +1,7 @@
 import React from 'react';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import './app.css';
-
+import ErrorView from "./components/errorPage/ErrorView";
 import NavBar from "./components/NavBar/NavBar";
 import Placeholder from './Placeholder';
 import Tournaments from "./components/tournaments/Tournaments";
@@ -27,6 +27,7 @@ function App() {
                 <main className="app-content">
                     <Routes>
                         <Route path="/" element={<Tournaments/>}/>
+                        <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
                         <Route path="/login" element={<Login/>}/>
 
@@ -49,7 +50,7 @@ function App() {
                             }
                         />
                         <Route
-                            path="/bet-tracker"
+                            path="/bet-tracker/*"
                             element={
                                 <BetTrackerTab/>
                             }

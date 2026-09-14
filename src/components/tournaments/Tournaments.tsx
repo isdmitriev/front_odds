@@ -1,7 +1,7 @@
 import React from 'react';
 import {useEffect, useState} from 'react';
 import TournamentList, {TournamentsList} from './TournamentList';
-
+import {Tournament} from "./tournament_model";
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
 
 // interface Tournament {
@@ -21,13 +21,13 @@ const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
 // }
 
 export default function Tournaments() {
-    const [tournaments, setTournaments] = useState<TournamentsList | null>(null);
+    const [tournaments, setTournaments] = useState<TournamentsList|null>(null);
     useEffect(() => {
         const controller = new AbortController();
 
         async function getTournaments() {
             try {
-                const response = await fetch(`${API_BASE_URL}/feed-data/get-all`, {
+                const response = await fetch(`${API_BASE_URL}/tournaments/v2/get-all`, {
                     signal: controller.signal,
                     headers: {
                         'Content-Type': 'application/json',
@@ -40,7 +40,7 @@ export default function Tournaments() {
                 }
                 const data = await response.json();
                 localStorage.setItem('feedData', JSON.stringify(data));
-                setTournaments(data.tournaments);
+                setTournaments(data);
 
             } catch (e) {
 
@@ -58,7 +58,7 @@ export default function Tournaments() {
             tournaments
         </h1>
         <div>
-            <TournamentList tournaments={tournaments?.tournaments ?? []}/>
+            <TournamentList all_tournaments={tournaments?.all_tournaments ?? []}/>
         </div>
     </div>);
 }

@@ -7,5 +7,5 @@ export interface Tournament{
     liveFixtures:number;
 }
 export interface TournamentsList{
-    tournaments:Tournament[];
+    all_tournaments:Tournament[];
 }

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {useForm, SubmitHandler} from 'react-hook-form';
 import './KellyCalculator.css';
-import {useParams} from 'react-router-dom';
+import {Link, useParams} from 'react-router-dom';
 
 interface KellyFormValues {
     odds: number;
@@ -24,7 +24,7 @@ const toPercent = (value: number, digits = 2): string =>
 
 export default function KellyCalculator() {
     const [result, setResult] = useState<KellyResult | null>(null);
-    const {price,trueProb} = useParams<{ price: string,trueProb:string }>();
+    const {price,trueProb,fixture_id,outcome_id,bookmaker} = useParams<{ price: string,trueProb:string,fixture_id:string,outcome_id:string,bookmaker:string}>();
     const parsed = Number(price);
     const trueProbParsed=Number(trueProb);
     const initialOdds = Number.isFinite(parsed) && parsed > 1 ? parsed : 2;
@@ -59,6 +59,10 @@ export default function KellyCalculator() {
     };
 
     const noEdge = result !== null && result.stake === 0;
+    const betHref =
+        fixture_id && outcome_id && bookmaker && price
+            ? `/betform/${encodeURIComponent(fixture_id)}/${encodeURIComponent(outcome_id)}/${encodeURIComponent(bookmaker)}/${encodeURIComponent(price)}`
+            : null;
 
     return (
 
@@ -122,6 +126,12 @@ export default function KellyCalculator() {
                 <button className="kelly__submit" type="submit">
                     Calculate
                 </button>
+
+                {betHref && (
+                    <Link className="kelly__submit" to={betHref}>
+                        Bet
+                    </Link>
+                )}
             </form>
 
             {result && (

@@ -1,0 +1,232 @@
+/* Таблица ставок пользователя. Светлая тема, единая с остальными экранами. */
+
+.ub {
+  --ub-border: #e2e8f0;
+  --ub-border-strong: #cbd5e1;
+  --ub-text: #0f172a;
+  --ub-muted: #64748b;
+  --ub-bg: #ffffff;
+  --ub-bg-alt: #f8fafc;
+  --ub-accent: #047857;
+  --ub-accent-bg: #ecfdf5;
+  --ub-accent-line: #a7f3d0;
+  --ub-danger: #b91c1c;
+  --ub-danger-bg: #fef2f2;
+  --ub-danger-line: #fecaca;
+  --ub-warn: #b45309;
+  --ub-warn-bg: #fffbeb;
+  --ub-warn-line: #fde68a;
+
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--ub-text);
+}
+
+.ub *,
+.ub *::before,
+.ub *::after {
+  box-sizing: inherit;
+}
+
+/* ─── фильтры ─── */
+
+.ub__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--ub-bg);
+  border: 1px solid var(--ub-border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.ub__select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ub-text);
+  background: var(--ub-bg);
+  border: 1px solid var(--ub-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  max-width: 220px;
+}
+
+.ub__select:focus-visible {
+  outline: 2px solid var(--ub-text);
+  outline-offset: 2px;
+}
+
+.ub__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ub-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── таблица ─── */
+
+.ub__scroll {
+  overflow-x: auto;
+  background: var(--ub-bg);
+  border: 1px solid var(--ub-border);
+  border-radius: 10px;
+}
+
+.ub-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.ub-th {
+  padding: 9px 12px;
+  background: var(--ub-bg-alt);
+  border-bottom: 1px solid var(--ub-border-strong);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ub-muted);
+}
+
+.ub-th--num {
+  text-align: right;
+}
+
+.ub-th--event {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 190px;
+}
+
+.ub-tr {
+  border-bottom: 1px solid var(--ub-border);
+}
+
+.ub-tr:last-child {
+  border-bottom: 0;
+}
+
+.ub-tr:hover .ub-td {
+  background: var(--ub-bg-alt);
+}
+
+.ub-td {
+  padding: 9px 12px;
+  vertical-align: middle;
+  background: var(--ub-bg);
+}
+
+.ub-td--event {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  font-weight: 600;
+  border-right: 1px solid var(--ub-border);
+}
+
+.ub-td--num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ub-td--muted {
+  color: var(--ub-muted);
+}
+
+.ub-td--price {
+  font-weight: 700;
+  color: var(--ub-accent);
+}
+
+/* ─── теги и статусы ─── */
+
+.ub-tag {
+  margin-left: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ub-accent);
+  background: var(--ub-accent-bg);
+  border: 1px solid var(--ub-accent-line);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.ub-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ub-muted);
+  background: var(--ub-bg-alt);
+  border: 1px solid var(--ub-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.ub-status--won,
+.ub-status--win,
+.ub-status--settled {
+  color: var(--ub-accent);
+  background: var(--ub-accent-bg);
+  border-color: var(--ub-accent-line);
+}
+
+.ub-status--lost,
+.ub-status--lose,
+.ub-status--cancelled,
+.ub-status--canceled {
+  color: var(--ub-danger);
+  background: var(--ub-danger-bg);
+  border-color: var(--ub-danger-line);
+}
+
+.ub-status--pending,
+.ub-status--open,
+.ub-status--placed {
+  color: var(--ub-warn);
+  background: var(--ub-warn-bg);
+  border-color: var(--ub-warn-line);
+}
+
+.ub__empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--ub-muted);
+  background: var(--ub-bg);
+  border: 1px solid var(--ub-border);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .ub__filters {
+    padding: 10px 12px;
+  }
+
+  .ub__count {
+    margin-left: 0;
+  }
+
+  .ub__select {
+    flex: 1 1 140px;
+    max-width: none;
+  }
+
+  .ub-th--event {
+    min-width: 150px;
+  }
+}
