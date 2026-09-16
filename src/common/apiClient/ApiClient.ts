@@ -72,7 +72,7 @@ export class ApiClient {
 
             if (response.status === 401) {
                 localStorage.removeItem('access_token');
-                navigator('/login', {replace: true});
+                navigator('/login');
                 return null;
             }
 

@@ -25,7 +25,7 @@ export default function ValueBetsView() {
                     },
                 });
                 if (response.status === 401) {
-                    alert('Invalid or expired token');
+
                     navigate('/login');
                 } else if (response.status === 200) {
 

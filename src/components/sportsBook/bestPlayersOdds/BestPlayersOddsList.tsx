@@ -74,15 +74,15 @@ const BestPlayerOddCard: React.FC<{ odd: BestPlayerODD }> = ({odd}) => (
             </div>
             <span className="bpl-card__provider">{odd.bet_provider}</span>
         </div>
-
         <div className="bpl-card__links">
-            <Link className="bpl-card__link" to={`/calculators/kelly/${odd.max_price}`}>
+            <Link className="bpl-card__link" to={`/calculators/kelly/${odd.max_price}/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}`}>
                 Kelly
             </Link>
-            <Link className="bpl-card__link" to={`/calculators/expectedValue/${odd.max_price}`}>
+            <Link className="bpl-card__link" to={`/calculators/expectedValue/${odd.max_price}/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}`}>
                 Expected value
             </Link>
         </div>
+
 
         {odd.bet_slip && (
             <a

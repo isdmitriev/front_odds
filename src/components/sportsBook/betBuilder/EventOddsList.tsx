@@ -45,7 +45,7 @@ const defaultMarket = (markets: MarketOption[]): string => {
 
 /** Заглушка пути для кнопки Bet — заменить на реальный маршрут. */
 const buildBetPath = (odd: EventODD): string =>
-    `/bet-placeholder/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}/${odd.price}`;
+    `/betform/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}/${odd.price}`;
 
 /* ─────────────── card ─────────────── */
 
@@ -77,10 +77,10 @@ const EventOddCard: React.FC<{ odd: EventODD }> = ({ odd }) => (
         </div>
 
         <div className="eol-card__links">
-            <Link className="eol-card__link" to={`/calculators/kelly/${odd.price}`}>
+            <Link className="eol-card__link" to={`/calculators/kelly/${odd.price}/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}`}>
                 Kelly
             </Link>
-            <Link className="eol-card__link" to={`/calculators/ev/${odd.price}`}>
+            <Link className="eol-card__link" to={`/calculators/expectedValue/${odd.price}/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}`}>
                 Expected value
             </Link>
         </div>

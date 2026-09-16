@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, {useMemo, useState} from 'react';
+import {Link} from 'react-router-dom';
 import './BestOddsList.css';
 import {BestODD} from "../bestOdds/bestOdd";
 
@@ -31,7 +31,7 @@ const collectMarkets = (rows: BestODD[]): MarketOption[] => {
         if (!row.market_config) continue;
         counts.set(row.market_config, (counts.get(row.market_config) ?? 0) + 1);
     }
-    return Array.from(counts, ([config, count]) => ({ config, count })).sort(
+    return Array.from(counts, ([config, count]) => ({config, count})).sort(
         (a, b) => b.count - a.count || a.config.localeCompare(b.config),
     );
 };
@@ -49,7 +49,7 @@ const buildBetPath = (odd: BestODD): string =>
 
 /* ─────────────── card ─────────────── */
 
-const BestOddCard: React.FC<{ odd: BestODD }> = ({ odd }) => (
+const BestOddCard: React.FC<{ odd: BestODD }> = ({odd}) => (
     <article className="bl-card">
         <div className="bl-card__top">
             <span className="bl-card__tournament">{odd.tournament_name}</span>
@@ -77,10 +77,12 @@ const BestOddCard: React.FC<{ odd: BestODD }> = ({ odd }) => (
         </div>
 
         <div className="bl-card__links">
-            <Link className="bl-card__link" to={`/calculators/kelly/${odd.max_price}`}>
+            <Link className="bl-card__link"
+                  to={`/calculators/kelly/${odd.max_price}/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}`}>
                 Kelly
             </Link>
-            <Link className="bl-card__link" to={`/calculators/ev/${odd.max_price}`}>
+            <Link className="bl-card__link"
+                  to={`/calculators/expectedValue/${odd.max_price}/${odd.fixture_id}/${odd.outcome_id}/${odd.bet_provider}`}>
                 Expected value
             </Link>
         </div>
@@ -108,7 +110,7 @@ export interface BestOddsListProps {
     odds: BestODD[];
 }
 
-const BestOddsList: React.FC<BestOddsListProps> = ({ odds }) => {
+const BestOddsList: React.FC<BestOddsListProps> = ({odds}) => {
     const markets = useMemo(() => collectMarkets(odds), [odds]);
 
     const [market, setMarket] = useState<string | null>(null);
@@ -204,7 +206,7 @@ const BestOddsList: React.FC<BestOddsListProps> = ({ odds }) => {
             ) : (
                 <div className="bl__grid">
                     {visible.map((odd) => (
-                        <BestOddCard key={odd.id} odd={odd} />
+                        <BestOddCard key={odd.id} odd={odd}/>
                     ))}
                 </div>
             )}

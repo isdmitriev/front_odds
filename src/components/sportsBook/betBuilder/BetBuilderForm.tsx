@@ -1,7 +1,7 @@
 import {useState, useEffect} from "react";
 import {useForm, SubmitHandler} from "react-hook-form";
 import {Tournament} from "../../tournaments/TournamentList";
-
+import {useNavigate} from "react-router-dom";
 import {EventODD} from "../eventOdd";
 import OddsList from "../eventOdd";
 import "./BetBuilderForm.css";
@@ -20,6 +20,7 @@ const markets: string[] = ["1X2", "win-coin", "winner", "tied-match", "total", "
 export default function BetBuilderView() {
     const [tournaments, setTournaments] = useState<Tournament[]>([]);
     const [odds, setOdds] = useState<EventODD[]>([]);
+    const navigate = useNavigate();
 
 
     const {
@@ -58,7 +59,7 @@ export default function BetBuilderView() {
                     setTournaments(data.all_tournaments ?? []);
                 }
             } catch (error) {
-                console.error(error);
+                navigate('/error');
             }
         }
 

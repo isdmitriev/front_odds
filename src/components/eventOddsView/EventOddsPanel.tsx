@@ -58,7 +58,7 @@ export default function EventOddsPanel() {
                 }
             } catch (e) {
                 if (!cancelled) {
-                    console.error("Failed to fetch odds:", e);
+
                     setStatus('error');
                 }
             }

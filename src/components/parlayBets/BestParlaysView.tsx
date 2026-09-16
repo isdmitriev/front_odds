@@ -15,7 +15,7 @@ export default function BestParlaysView() {
 
         async function loadBestParlays(): Promise<void> {
 
-            const response_data: ParlayBetResponse | null = await new ApiClient(navigate).getResponseData<ParlayBetResponse>("${API_BASE_URL}/odds/parlays/get-cupons", navigate)
+            const response_data: ParlayBetResponse | null = await new ApiClient(navigate).getResponseData<ParlayBetResponse>(`${API_BASE_URL}/odds/parlays/get-cupons`, navigate)
             if (!cancelled && response_data != null) {
                 setBestParlays(response_data);
             }
