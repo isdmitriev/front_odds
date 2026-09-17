@@ -47,7 +47,7 @@ export default function Tournaments() {
         getTournaments();
 
         return () => controller.abort();
-    }, []);
+    }, [navigate]);
     return (<div>
         <h1>
             tournaments
