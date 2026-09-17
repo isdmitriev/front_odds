@@ -6,7 +6,7 @@ import BetData from "./BetData";
 import User from "./User";
 import Login from "./Login";
 import UserBetsResponse from "./UserBetsResponse";
-import { NavigateFunction } from 'react-router-dom';
+
 export interface LoginResponse {
     token: string;
     status: number;
