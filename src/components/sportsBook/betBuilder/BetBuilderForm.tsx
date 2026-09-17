@@ -68,7 +68,7 @@ export default function BetBuilderView() {
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [useNavigate]);
 
     const onSubmit: SubmitHandler<BetConfig> = async (data) => {
 

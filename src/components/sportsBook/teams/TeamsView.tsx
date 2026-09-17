@@ -30,7 +30,7 @@ export default function TeamsView() {
             cancelled = true;
         };
 
-    }, []);
+    }, [navigate]);
     return (<div>
         <TeamsList teams={teams}/>
 

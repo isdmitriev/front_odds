@@ -26,7 +26,7 @@ export default function BestPlayersBetsView() {
             cancelled = true;
         };
 
-    }, [])
+    }, [navigate])
 
     return (<div>
         <BestPlayersOddsList odds={bestPlayersOdds}/>

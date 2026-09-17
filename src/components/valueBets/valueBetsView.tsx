@@ -50,7 +50,7 @@ export default function ValueBetsView() {
             cancelled = true;
         };
 
-    }, [])
+    }, [navigate,token])
     return (<div>
         <ValueBets odds={valueBets?.odds_list ?? []}/>
     </div>)

@@ -25,7 +25,7 @@ export default function UserBetscardView() {
         return () => {
             cancelled = true;
         };
-    },[]);
+    },[navigate]);
 
     return(<div><UserBetsList bets={bets}/>
 

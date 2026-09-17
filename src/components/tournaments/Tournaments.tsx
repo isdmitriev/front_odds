@@ -24,7 +24,7 @@ export default function Tournaments() {
                     }
                 });
 
-                if (response.status!=200) {
+                if (response.status!==200) {
                     navigate('/error');
 
                 }
