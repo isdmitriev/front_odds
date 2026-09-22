@@ -17,7 +17,7 @@ import BestTeamOddsView from "./components/sportsBook/BestTeamOdds/BestTeamOddsV
 import RegisterForm from "./components/auth/RegisterForm";
 import Login from "./components/auth/login/Login";
 import BetTrackerTab from "./components/betTracker/BetTrackerTab";
-
+import Landing from "./components/landing/Landing";
 function App() {
     return (
         <BrowserRouter>
@@ -27,6 +27,7 @@ function App() {
                 <main className="app-content">
                     <Routes>
                         <Route path="/" element={<Tournaments/>}/>
+                        <Route path="/landing" element={<Landing/>}/>
                         <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
                         <Route path="/login" element={<Login/>}/>

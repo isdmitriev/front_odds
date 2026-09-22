@@ -10,6 +10,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+    {label: 'Landing', to: '/landing', match: ['/register']},
     {label: 'Register', to: '/register', match: ['/register']},
     {label: 'Positive EV', to: '/positive-ev', match: ['/positive-ev']},
     {
