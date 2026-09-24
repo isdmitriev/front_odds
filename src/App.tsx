@@ -18,6 +18,7 @@ import RegisterForm from "./components/auth/RegisterForm";
 import Login from "./components/auth/login/Login";
 import BetTrackerTab from "./components/betTracker/BetTrackerTab";
 import Landing from "./components/landing/Landing";
+import LiveGamesView from "./components/livePanel/LiveGamesView";
 function App() {
     return (
         <BrowserRouter>
@@ -31,6 +32,7 @@ function App() {
                         <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
                         <Route path="/login" element={<Login/>}/>
+                        <Route path="/live" element={<LiveGamesView/>}/>
 
                         <Route path="/tournament/events/:tournament_id" element={<Events/>}/>
                         <Route path="/odds/event-odds/:fixture_id" element={<EventOddsPanel/>}/>

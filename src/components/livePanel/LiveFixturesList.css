@@ -1,0 +1,240 @@
+/* Карточки live-событий. Светлая тема, единая с остальными экранами. */
+
+.lfx {
+  --lfx-border: #e2e8f0;
+  --lfx-border-strong: #cbd5e1;
+  --lfx-text: #0f172a;
+  --lfx-muted: #64748b;
+  --lfx-bg: #ffffff;
+  --lfx-bg-alt: #f8fafc;
+  --lfx-accent: #047857;
+  --lfx-accent-bg: #ecfdf5;
+  --lfx-accent-line: #a7f3d0;
+  --lfx-live: #b91c1c;
+  --lfx-live-bg: #fef2f2;
+
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--lfx-text);
+}
+
+.lfx *,
+.lfx *::before,
+.lfx *::after {
+  box-sizing: inherit;
+}
+
+/* ─── панель фильтров ─── */
+
+.lfx__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--lfx-bg);
+  border: 1px solid var(--lfx-border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.lfx__search,
+.lfx__select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--lfx-text);
+  background: var(--lfx-bg);
+  border: 1px solid var(--lfx-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.lfx__search {
+  flex: 1 1 200px;
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.lfx__select {
+  cursor: pointer;
+  max-width: 240px;
+}
+
+.lfx__search:focus-visible,
+.lfx__select:focus-visible {
+  outline: 2px solid var(--lfx-text);
+  outline-offset: 2px;
+}
+
+.lfx__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lfx-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── сетка карточек ─── */
+
+.lfx__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.lfx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  background: var(--lfx-bg);
+  border: 1px solid var(--lfx-border);
+  border-radius: 10px;
+}
+
+.lfx-card:hover {
+  border-color: var(--lfx-border-strong);
+}
+
+.lfx-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lfx-card__tournament {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lfx-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lfx-card__time {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--lfx-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lfx-card__name {
+  font-size: 12px;
+  color: var(--lfx-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── матч ─── */
+
+.lfx-card__matchup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.lfx-card__participant {
+  flex: 1 1 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lfx-card__vs {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lfx-muted);
+}
+
+/* ─── низ карточки ─── */
+
+.lfx-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--lfx-border);
+}
+
+.lfx-card__status {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--lfx-live);
+  background: var(--lfx-live-bg);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.lfx-card__link {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--lfx-accent);
+  text-decoration: none;
+  background: var(--lfx-accent-bg);
+  border: 1px solid var(--lfx-accent-line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.lfx-card__link:hover {
+  background: #d1fae5;
+}
+
+.lfx-card__link:focus-visible {
+  outline: 2px solid var(--lfx-text);
+  outline-offset: 2px;
+}
+
+.lfx__empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--lfx-muted);
+  background: var(--lfx-bg);
+  border: 1px solid var(--lfx-border);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .lfx__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lfx__panel {
+    padding: 10px 12px;
+  }
+
+  .lfx__count {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lfx-card__link {
+    transition: none;
+  }
+}
