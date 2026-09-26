@@ -1,0 +1,49 @@
+/* Дополнения к EventOddsTable.css для лайв-коэффициентов. */
+
+.lo-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lo-live {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.lo-live__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dc2626;
+  animation: lo-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes lo-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lo-live__dot { animation: none; }
+}
+
+/* Кнопка Link без betslip: выглядит как .eo-bet, но это <button>. */
+.lo-link-btn {
+  width: 100%;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}

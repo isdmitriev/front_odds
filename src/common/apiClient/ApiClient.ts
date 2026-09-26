@@ -86,5 +86,41 @@ export class ApiClient {
         }
     }
 
+    public async getResponse<T>(url: string,): Promise<T | null> {
+
+        // Очищаем локальное хранилище, если токена нет или он был записан как строка "null"/"undefined"
+
+
+        const options: RequestInit = {
+            headers: {
+
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true',
+            },
+        };
+
+        try {
+            const response = await fetch(url, options);
+
+            if (response.ok) { // Покрывает весь диапазон статусов 200–299
+                const data: T = await response.json();
+                return data;
+            }
+
+            if (response.status === 401) {
+
+                return null;
+            }
+
+            // Явная обработка остальных HTTP-ошибок (403, 404, 500 и т.д.)
+
+            return null;
+        } catch (error) {
+            // Сюда попадем при сетевой ошибке или сбое парсинга JSON
+
+            return null;
+        }
+    }
+
 
 }

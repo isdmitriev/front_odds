@@ -40,7 +40,7 @@ const LiveFixtureCard: React.FC<{ fixture: Fixture }> = ({ fixture }) => (
 
         <div className="lfx-card__bottom">
             <span className="lfx-card__status">{fixture.status}</span>
-            <Link className="lfx-card__link" to={`/odds/event-odds/${fixture.fixture_id}`}>
+            <Link className="lfx-card__link" to={`/odds/live-event-odds/${fixture.fixture_id}`}>
                 View odds
             </Link>
         </div>
