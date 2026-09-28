@@ -18,6 +18,7 @@ export interface BestODD {
     selection_kind: string;
 
     outcome_id: string;
+    all_providers: string[];
 }
 
 export default interface BestOddsResponse {

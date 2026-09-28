@@ -4,7 +4,7 @@ import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import './app.css';
 import ErrorView from "./components/errorPage/ErrorView";
 import NavBar from "./components/NavBar/NavBar";
-import Placeholder from './Placeholder';
+
 import Tournaments from "./components/tournaments/Tournaments";
 import Events from "./components/events/Events";
 import {BetForm} from "./components/betTracker/BetForm";
@@ -19,9 +19,10 @@ import RegisterForm from "./components/auth/RegisterForm";
 import Login from "./components/auth/login/Login";
 import BetTrackerTab from "./components/betTracker/BetTrackerTab";
 import Landing from "./components/landing/Landing";
-import LiveGamesView from "./components/livePanel/LiveGamesView";
+import BestOddLiveView from "./components/livePanel/bestOddsLive/BestOddLiveView";
 import LiveEventsView from "./components/livePanel/LiveEventsView";
 import LiveOddsPanel from "./components/livePanel/liveOdds/LiveOddsPanel";
+import ArbitrageView from "./components/arbitrages/ArbitragesView";
 
 function App() {
 
@@ -38,6 +39,8 @@ function App() {
                         <Route path="/register" element={<RegisterForm/>}/>
                         <Route path="/login" element={<Login/>}/>
                         <Route path="/live" element={<LiveEventsView/>}/>
+                        <Route path="/live-best" element={<BestOddLiveView/>}/>
+
 
                         <Route path="/tournament/events/:tournament_id" element={<Events/>}/>
                         <Route path="/odds/event-odds/:fixture_id" element={<EventOddsPanel/>}/>
@@ -51,12 +54,9 @@ function App() {
                         />
                         <Route
                             path="/arbitrage"
-                            element={
-                                <Placeholder
-                                    title="Arbitrage"
-                                    description="Outcome pairs where the combined prices across bookmakers guarantee a return."
-                                />
-                            }
+                            element={<ArbitrageView/>}
+
+
                         />
                         <Route
                             path="/bet-tracker/*"
