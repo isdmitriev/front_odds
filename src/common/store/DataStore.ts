@@ -8,7 +8,7 @@ import {BestODD} from './BestOddsResponse'
 import BestOddsResponse from "./BestOddsResponse";
 
 let API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
-
+let SOCKET_API_URL = process.env.REACT_APP_SOCKET_URL || 'ws://127.0.0.1:8000/ws';
 
 export class LivefixturesStore {
     live_fixtures: Fixture[] = [];
@@ -23,7 +23,7 @@ export class LivefixturesStore {
     }
 
     connect() {
-        this.ws = new WebSocket("ws://127.0.0.1:8000/ws");
+        this.ws = new WebSocket(SOCKET_API_URL);
         this.ws.onmessage = this.handleMessage;
     }
 
