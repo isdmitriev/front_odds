@@ -8,7 +8,7 @@ import {BestODD} from './BestOddsResponse'
 import BestOddsResponse from "./BestOddsResponse";
 
 let API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
-let SOCKET_API_URL = process.env.APP_SOCKET_URL || 'ws://127.0.0.1:8000/ws';
+let SOCKET_API_URL = process.env.REACT_APP_SOCKET_URL || 'ws://127.0.0.1:8000/ws';
 
 export class LivefixturesStore {
     live_fixtures: Fixture[] = [];
