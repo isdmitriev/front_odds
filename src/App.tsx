@@ -23,7 +23,8 @@ import BestOddLiveView from "./components/livePanel/bestOddsLive/BestOddLiveView
 import LiveEventsView from "./components/livePanel/LiveEventsView";
 import LiveOddsPanel from "./components/livePanel/liveOdds/LiveOddsPanel";
 import ArbitrageView from "./components/arbitrages/ArbitragesView";
-
+import CricketTournaments from "./components/sharpApi/TournamentsView/CricketTournaments";
+import CricketEvents from "./components/sharpApi/EventsView/CricketEvents";
 function App() {
 
     return (
@@ -33,7 +34,7 @@ function App() {
 
                 <main className="app-content">
                     <Routes>
-                        <Route path="/" element={<Tournaments/>}/>
+                        <Route path="/" element={<CricketTournaments/>}/>
                         <Route path="/landing" element={<Landing/>}/>
                         <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
@@ -42,9 +43,10 @@ function App() {
                         <Route path="/live-best" element={<BestOddLiveView/>}/>
 
 
-                        <Route path="/tournament/events/:tournament_id" element={<Events/>}/>
+                        {/*<Route path="/tournament/events/:tournament_id" element={<Events/>}/>*/}
+                        <Route path="/tournament/events/:tournament_name" element={<CricketEvents/>}/>
                         <Route path="/odds/event-odds/:fixture_id" element={<EventOddsPanel/>}/>
-                        <Route path="/odds/live-event-odds/:fixture_id" element={<LiveOddsPanel/>}/>
+                        <Route path="/odds/live-event-odds" element={<LiveOddsPanel/>}/>
 
                         <Route
                             path="/positive-ev"

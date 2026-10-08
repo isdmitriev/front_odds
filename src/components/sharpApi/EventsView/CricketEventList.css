@@ -1,0 +1,159 @@
+/* Список событий. Светлая тема, единая с карточкой коэффициентов. */
+
+.event-list {
+  --ev-border: #e2e8f0;
+  --ev-text: #0f172a;
+  --ev-muted: #64748b;
+  --ev-bg: #ffffff;
+  --ev-bg-hover: #f8fafc;
+  --ev-accent: #047857;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--ev-bg);
+  border: 1px solid var(--ev-border);
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16px;
+  row-gap: 3px;
+  padding: 12px 20px;
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--ev-border);
+}
+
+.event-row:first-child {
+  border-top: 0;
+}
+
+.event-row:hover {
+  background: var(--ev-bg-hover);
+}
+
+.event-row__top {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.event-row__tournament {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ev-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-row__time {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ev-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.event-row__time::before {
+  content: '·';
+  margin-right: 8px;
+}
+
+.event-row__participants {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ev-text);
+  min-width: 0;
+}
+
+.event-row__vs {
+  font-weight: 400;
+  color: var(--ev-muted);
+}
+
+.event-row__link {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ev-accent);
+  text-decoration: none;
+  padding: 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.event-row__link:hover {
+  color: #065f46;
+  text-decoration: underline;
+}
+
+.event-row__link:focus-visible {
+  outline: 2px solid var(--ev-text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.event-row__link.is-disabled {
+  color: #cbd5e1;
+  cursor: default;
+  pointer-events: none;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .event-row {
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .event-row__link {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-row__link {
+    transition: none;
+  }
+}
+
+/* статус матча — в том же стиле, что и время */
+.event-row__status {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ev-muted);
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.event-row__status::before {
+  content: '·';
+  margin-right: 8px;
+}

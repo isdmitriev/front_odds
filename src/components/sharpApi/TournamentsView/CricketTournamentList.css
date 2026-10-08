@@ -1,0 +1,207 @@
+/* Список турниров. Светлая тема, единая с карточкой коэффициентов. */
+
+.tournament-list {
+  --tl-border: #e2e8f0;
+  --tl-text: #0f172a;
+  --tl-muted: #64748b;
+  --tl-bg: #ffffff;
+  --tl-bg-hover: #f8fafc;
+  --tl-accent: #047857;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--tl-bg);
+  border: 1px solid var(--tl-border);
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.tournament-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--tl-border);
+}
+
+.tournament-row:first-child {
+  border-top: 0;
+}
+
+.tournament-row:hover {
+  background: var(--tl-bg-hover);
+}
+
+.tournament-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tournament-row__category {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tl-muted);
+}
+
+.tournament-row__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tl-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tournament-row__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid var(--tl-border);
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.badge--live {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.tournament-row__link {
+  align-self: center;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--tl-accent);
+  text-decoration: none;
+  padding: 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.tournament-row__link:hover {
+  color: #065f46;
+  text-decoration: underline;
+}
+
+.tournament-row__link:focus-visible {
+  outline: 2px solid var(--tl-text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .tournament-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .tournament-row__link {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tournament-row__link {
+    transition: none;
+  }
+}
+
+/* ─── фильтр по стране ─── */
+
+.tournament-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--tl-bg-hover);
+  border-bottom: 1px solid var(--tl-border);
+}
+
+.tournament-filter__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tl-muted);
+}
+
+.tournament-filter__select {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tl-text);
+  background: var(--tl-bg);
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-width: 180px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.tournament-filter__select:hover {
+  border-color: #cbd5e1;
+}
+
+.tournament-filter__select:focus-visible {
+  outline: 2px solid var(--tl-text);
+  outline-offset: 2px;
+}
+
+.tournament-filter__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tl-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tournament-empty {
+  margin: 0;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--tl-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .tournament-filter {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .tournament-filter__select {
+    min-width: 140px;
+  }
+}
