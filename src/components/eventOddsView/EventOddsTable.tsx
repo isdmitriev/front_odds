@@ -148,6 +148,28 @@ const PriceBox: React.FC<PriceProps> = ({ cell, fixtureId, outcomeId, showBet, b
                     EV
                 </Link>
             )}
+            {/* Link: купон исхода у букмекера; без betslip — просто кнопка. */}
+            {showBet && cell.betslip && (
+                <a
+                    className="eo-bet"
+                    href={cell.betslip}
+                    title={`Betslip · ${cell.bookmaker}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Link
+                </a>
+            )}
+            {showBet && !cell.betslip && (
+                <button
+                    type="button"
+                    className="eo-bet"
+                    title="No betslip"
+                    style={{ width: '100%', fontFamily: 'inherit', lineHeight: 'inherit', cursor: 'pointer' }}
+                >
+                    Link
+                </button>
+            )}
         </td>
     );
 };

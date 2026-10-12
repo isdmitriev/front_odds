@@ -1,0 +1,229 @@
+/* Список команд. Светлая тема, единая со списком турниров и событий. */
+
+.team-list {
+  --tm-border: #e2e8f0;
+  --tm-text: #0f172a;
+  --tm-muted: #64748b;
+  --tm-bg: #ffffff;
+  --tm-bg-hover: #f8fafc;
+  --tm-accent: #047857;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--tm-bg);
+  border: 1px solid var(--tm-border);
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── поиск по названию ─── */
+
+.team-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--tm-bg-hover);
+  border-bottom: 1px solid var(--tm-border);
+}
+
+.team-filter__search {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tm-text);
+  background: var(--tm-bg);
+  border: 1px solid var(--tm-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  flex: 1 1 200px;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.team-filter__search::placeholder {
+  color: #94a3b8;
+}
+
+.team-filter__search:hover {
+  border-color: #cbd5e1;
+}
+
+.team-filter__search:focus-visible {
+  outline: 2px solid var(--tm-text);
+  outline-offset: 2px;
+}
+
+.team-filter__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tm-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.team-empty {
+  margin: 0;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--tm-muted);
+  font-size: 14px;
+}
+
+/* ─── строка команды ─── */
+
+.team-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: transparent;
+  border-top: 1px solid var(--tm-border);
+}
+
+.team-filter + .team-row {
+  border-top: 0;
+}
+
+.team-row:hover {
+  background: var(--tm-bg-hover);
+}
+
+.team-row__logo {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #f1f5f9;
+  border: 1px solid var(--tm-border);
+}
+
+.team-row__logo--fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #475569;
+}
+
+.team-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.team-row__code {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tm-muted);
+}
+
+.team-row__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tm-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-row__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.team-row__badges .badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid var(--tm-border);
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.team-row__link {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--tm-accent);
+  text-decoration: none;
+  padding: 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.team-row__link:hover {
+  color: #065f46;
+  text-decoration: underline;
+}
+
+.team-row__link:focus-visible {
+  outline: 2px solid var(--tm-text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.team-row__link.is-disabled {
+  color: #cbd5e1;
+  cursor: default;
+  pointer-events: none;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .team-filter {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .team-filter__search {
+    max-width: none;
+  }
+
+  .team-row {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 12px 14px;
+  }
+
+  .team-row__main {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .team-row__badges {
+    margin-left: 48px;
+  }
+
+  .team-row__link {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-row__link {
+    transition: none;
+  }
+}

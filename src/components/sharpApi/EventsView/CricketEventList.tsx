@@ -45,7 +45,7 @@ const CricketEventList: React.FC<CricketEventsList> = ({fixtures}) => {
 
                     <Link
                         className="event-row__link"
-                        to={`/odds/event-odds/${encodeURIComponent(fixture.fixture_id.replaceAll('/', '~'))}`}
+                        to={`/odds/event-odds/${encodeURIComponent(fixture.fixture_id)}`}
                     >
                         View odds
                     </Link>

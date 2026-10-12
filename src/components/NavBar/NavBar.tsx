@@ -11,6 +11,8 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
     {label: 'Landing', to: '/landing', match: ['/register']},
+    {label: 'Teams', to: '/cricket/teams', match: ['/teams']},
+
     {label: 'Register', to: '/register', match: ['/register']},
     {label: 'Positive EV', to: '/positive-ev', match: ['/positive-ev']},
     {
@@ -24,7 +26,7 @@ const NAV_ITEMS: NavItem[] = [
     {label: 'Sportsbooks', to: '/sportsbooks', match: ['/sportsbooks']},
     {label: 'Calculators', to: '/calculators', match: ['/calculators']},
     {label: 'Live', to: '/live', match: ['/live']},
-    {label: 'Best Live', to: '/live-best', match: ['/live']}
+    // {label: 'Best Live', to: '/live-best', match: ['/live']}
 
 ];
 

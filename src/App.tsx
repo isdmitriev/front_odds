@@ -5,8 +5,7 @@ import './app.css';
 import ErrorView from "./components/errorPage/ErrorView";
 import NavBar from "./components/NavBar/NavBar";
 
-import Tournaments from "./components/tournaments/Tournaments";
-import Events from "./components/events/Events";
+
 import {BetForm} from "./components/betTracker/BetForm";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
 import ValueBetsView from "./components/valueBets/valueBetsView";
@@ -25,6 +24,9 @@ import LiveOddsPanel from "./components/livePanel/liveOdds/LiveOddsPanel";
 import ArbitrageView from "./components/arbitrages/ArbitragesView";
 import CricketTournaments from "./components/sharpApi/TournamentsView/CricketTournaments";
 import CricketEvents from "./components/sharpApi/EventsView/CricketEvents";
+import CricketTeamsView from "./components/sportmonks/CricketTeamsView";
+import CricketTeamPlayersView from "./components/sportmonks/CricketTeamPlayersView";
+
 function App() {
 
     return (
@@ -46,7 +48,9 @@ function App() {
                         {/*<Route path="/tournament/events/:tournament_id" element={<Events/>}/>*/}
                         <Route path="/tournament/events/:tournament_name" element={<CricketEvents/>}/>
                         <Route path="/odds/event-odds/:fixture_id" element={<EventOddsPanel/>}/>
-                        <Route path="/odds/live-event-odds" element={<LiveOddsPanel/>}/>
+                        <Route path="/odds/live-event-odds/:fixture_id" element={<LiveOddsPanel/>}/>
+                        <Route path="/cricket/teams" element={<CricketTeamsView/>}/>
+                        <Route path="/cricket/teams/:team_id/players" element={<CricketTeamPlayersView/>}/>
 
                         <Route
                             path="/positive-ev"

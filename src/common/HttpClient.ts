@@ -6,7 +6,7 @@ import BetData from "./BetData";
 import User from "./User";
 import Login from "./Login";
 import UserBetsResponse from "./UserBetsResponse";
-
+import CricketTeamsResponse from "./sportmonks/CricketTeamsResponse";
 export interface LoginResponse {
     token: string;
     status: number;
@@ -146,6 +146,34 @@ export default class HttpClient {
         }
 
         return response.json();
+
+    }
+    async getCricketTeams(): Promise<CricketTeamsResponse|null>{
+        const url = new URL(`${this.API_BASE_URL}/sportmonks/teams/get-all`);
+        try{
+            const response = await fetch(
+                url,
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "ngrok-skip-browser-warning": "true",
+                    },
+                }
+            );
+            if (response.status === 200) {
+                const data:CricketTeamsResponse=await response.json();
+                return data as CricketTeamsResponse;
+            }
+            else{
+                return null;
+            }
+
+
+        }
+        catch(error){
+            return null;
+
+        }
 
     }
 
