@@ -253,7 +253,7 @@ export default class HttpClient {
             }
         );
         if (response.status === 200) {
-            const data = await response.json();
+            const data:UserBetsResponse = await response.json();
             return data;
         }
         if (response.status === 401) {
