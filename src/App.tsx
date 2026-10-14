@@ -19,7 +19,7 @@ import Login from "./components/auth/login/Login";
 import BetTrackerTab from "./components/betTracker/BetTrackerTab";
 import Landing from "./components/landing/Landing";
 import BestOddLiveView from "./components/livePanel/bestOddsLive/BestOddLiveView";
-import LiveEventsView from "./components/livePanel/LiveEventsView";
+
 import LiveOddsPanel from "./components/livePanel/liveOdds/LiveOddsPanel";
 import ArbitrageView from "./components/arbitrages/ArbitragesView";
 import CricketTournaments from "./components/sharpApi/TournamentsView/CricketTournaments";
