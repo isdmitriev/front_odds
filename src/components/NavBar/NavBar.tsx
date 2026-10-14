@@ -25,7 +25,7 @@ const NAV_ITEMS: NavItem[] = [
     {label: 'Bet tracker', to: '/bet-tracker', match: ['/bet-tracker']},
     {label: 'Sportsbooks', to: '/sportsbooks', match: ['/sportsbooks']},
     {label: 'Calculators', to: '/calculators', match: ['/calculators']},
-    {label: 'Live', to: '/live', match: ['/live']},
+    {label: 'Live', to: '/live-tab', match: ['/live']},
     // {label: 'Best Live', to: '/live-best', match: ['/live']}
 
 ];

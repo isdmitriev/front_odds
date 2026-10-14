@@ -4,7 +4,7 @@ import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import './app.css';
 import ErrorView from "./components/errorPage/ErrorView";
 import NavBar from "./components/NavBar/NavBar";
-
+import LiveTab from "./components/livePanel/LiveTab";
 
 import {BetForm} from "./components/betTracker/BetForm";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
@@ -41,7 +41,7 @@ function App() {
                         <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
                         <Route path="/login" element={<Login/>}/>
-                        <Route path="/live" element={<LiveEventsView/>}/>
+                        <Route path="/live-tab/*" element={<LiveTab/>}/>
                         <Route path="/live-best" element={<BestOddLiveView/>}/>
 
 

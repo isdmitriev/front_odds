@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { observer } from 'mobx-react-lite';
 import './LiveFixturesList.css';
 import type { Fixture } from './LiveFixtures';
 
@@ -21,7 +22,7 @@ const ALL_TOURNAMENTS = '';
 
 /* ─────────────── card ─────────────── */
 
-const LiveFixtureCard: React.FC<{ fixture: Fixture }> = ({ fixture }) => (
+const LiveFixtureCard: React.FC<{ fixture: Fixture }> = observer(({ fixture }) => (
     <article className="lfx-card">
         <div className="lfx-card__top">
             <span className="lfx-card__tournament">{fixture.tournament_name}</span>
@@ -45,7 +46,7 @@ const LiveFixtureCard: React.FC<{ fixture: Fixture }> = ({ fixture }) => (
             </Link>
         </div>
     </article>
-);
+));
 
 /* ─────────────── list ─────────────── */
 
@@ -53,7 +54,7 @@ export interface LiveFixturesListProps {
     fixtures: Fixture[];
 }
 
-const LiveFixturesList: React.FC<LiveFixturesListProps> = ({ fixtures }) => {
+const LiveFixturesList: React.FC<LiveFixturesListProps> = observer(({ fixtures }) => {
     const [tournament, setTournament] = useState(ALL_TOURNAMENTS);
     const [search, setSearch] = useState('');
 
@@ -126,6 +127,6 @@ const LiveFixturesList: React.FC<LiveFixturesListProps> = ({ fixtures }) => {
             )}
         </div>
     );
-};
+});
 
 export default LiveFixturesList;
