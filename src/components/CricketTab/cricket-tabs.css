@@ -1,0 +1,52 @@
+.cricket {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    background: #000;
+    color: #fff;
+}
+
+.cricket__title {
+    margin: 0 0 20px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.cricket__content {
+    margin-top: 32px;
+}
+
+.cricket-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+
+.cricket-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.cricket-tabs__link {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 1px solid #3a4250;
+    border-radius: 999px;
+    color: #e6e9ee;
+    font-size: 13px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cricket-tabs__link:hover {
+    border-color: #5a6475;
+}
+
+.cricket-tabs__link--active {
+    background: #2c3a4a;
+    border-color: #6b7a8d;
+}

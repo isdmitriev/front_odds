@@ -1,0 +1,137 @@
+.tournaments {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.tournaments__empty {
+    padding: 16px;
+    color: #8b95a5;
+    font-size: 14px;
+    text-align: center;
+}
+
+.tournament {
+    background: #15202e;
+    border: 1px solid #2f3b4b;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* ---------- Заголовок ---------- */
+
+.tournament__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 68px;
+    padding: 14px 24px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.tournament__header:hover {
+    background: #1a2636;
+}
+
+.tournament__header:focus-visible {
+    outline: 2px solid #8fb4ff;
+    outline-offset: -2px;
+}
+
+.tournament__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tournament__count {
+    flex-shrink: 0;
+    min-width: 24px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #253142;
+    color: #c9d1dc;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.tournament__chevron {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #5d6878;
+    border-radius: 50%;
+    color: #e6e9ee;
+    transition: transform 0.2s ease;
+}
+
+.tournament--open .tournament__chevron {
+    transform: rotate(180deg);
+}
+
+/* ---------- Панель с матчами (анимация высоты через grid) ---------- */
+
+.tournament__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+}
+
+.tournament--open .tournament__panel {
+    grid-template-rows: 1fr;
+}
+
+/* visibility убирает свёрнутые ссылки из Tab-навигации, но после окончания анимации закрытия */
+.tournament__panel-inner {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 0.25s;
+}
+
+.tournament--open .tournament__panel-inner {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.tournament__games {
+    padding: 4px 16px 16px;
+}
+
+/* карточки матчей внутри турнира — чуть темнее фона турнира */
+.tournament__games .game-card {
+    background: #101925;
+}
+
+@media (max-width: 560px) {
+    .tournament__header {
+        min-height: 56px;
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+
+    .tournament__chevron {
+        width: 28px;
+        height: 28px;
+    }
+
+    .tournament__games {
+        padding: 4px 8px 8px;
+    }
+}

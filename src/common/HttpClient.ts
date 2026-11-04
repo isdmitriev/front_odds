@@ -7,6 +7,8 @@ import User from "./User";
 import Login from "./Login";
 import UserBetsResponse from "./UserBetsResponse";
 import CricketTeamsResponse from "./sportmonks/CricketTeamsResponse";
+import TournamentGameResponse, {GamesResponse} from "./TournamentGameResponse";
+
 export interface LoginResponse {
     token: string;
     status: number;
@@ -148,9 +150,10 @@ export default class HttpClient {
         return response.json();
 
     }
-    async getCricketTeams(): Promise<CricketTeamsResponse|null>{
+
+    async getCricketTeams(): Promise<CricketTeamsResponse | null> {
         const url = new URL(`${this.API_BASE_URL}/sportmonks/teams/get-all`);
-        try{
+        try {
             const response = await fetch(
                 url,
                 {
@@ -161,21 +164,74 @@ export default class HttpClient {
                 }
             );
             if (response.status === 200) {
-                const data:CricketTeamsResponse=await response.json();
+                const data: CricketTeamsResponse = await response.json();
                 return data as CricketTeamsResponse;
-            }
-            else{
+            } else {
                 return null;
             }
 
 
-        }
-        catch(error){
+        } catch (error) {
             return null;
 
         }
 
     }
+
+    async getGamesResponse(): Promise<GamesResponse | null> {
+        const url = new URL(`${this.API_BASE_URL}/feed/games-odds`);
+        try {
+            const response = await fetch(
+                url,
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "ngrok-skip-browser-warning": "true",
+                    },
+                }
+            );
+            if (response.status === 200) {
+                const data: GamesResponse = await response.json();
+                return data as GamesResponse;
+            } else {
+                return null;
+            }
+
+
+        } catch (error) {
+            return null;
+
+        }
+
+    }
+
+    async getTournamentGamesResponse(): Promise<TournamentGameResponse | null> {
+        const url = new URL(`${this.API_BASE_URL}/feed/tournament-odds`);
+        try {
+            const response = await fetch(
+                url,
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "ngrok-skip-browser-warning": "true",
+                    },
+                }
+            );
+            if (response.status === 200) {
+                const data: TournamentGameResponse = await response.json();
+                return data as TournamentGameResponse;
+            } else {
+                return null;
+            }
+
+
+        } catch (error) {
+            return null;
+
+        }
+
+    }
+
 
     async postBet(betdata: BetData, token: string): Promise<number> {
         const url = new URL(`${this.API_BASE_URL}/bets/add-user-bet`);
@@ -253,7 +309,7 @@ export default class HttpClient {
             }
         );
         if (response.status === 200) {
-            const data:UserBetsResponse = await response.json();
+            const data: UserBetsResponse = await response.json();
             return data;
         }
         if (response.status === 401) {

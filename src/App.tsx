@@ -26,7 +26,7 @@ import CricketTournaments from "./components/sharpApi/TournamentsView/CricketTou
 import CricketEvents from "./components/sharpApi/EventsView/CricketEvents";
 import CricketTeamsView from "./components/sportmonks/CricketTeamsView";
 import CricketTeamPlayersView from "./components/sportmonks/CricketTeamPlayersView";
-
+import CricketTab from "./components/CricketTab/CricketTab";
 function App() {
 
     return (
@@ -36,7 +36,8 @@ function App() {
 
                 <main className="app-content">
                     <Routes>
-                        <Route path="/" element={<CricketTournaments/>}/>
+                        {/*<Route path="/" element={<CricketTournaments/>}/>*/}
+                        <Route path="cricket/*" element={<CricketTab/>}/>
                         <Route path="/landing" element={<Landing/>}/>
                         <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
