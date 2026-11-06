@@ -1,68 +1,101 @@
-/* Переключатель калькуляторов. Светлая тема, единая с остальными экранами. */
+/* Панель калькуляторов: тёмная тема, как на макете.
+   Цвета — переменные на .calc-page, при желании легко поменять. */
 
-.calc-tabs {
-  --ct-border: #e2e8f0;
-  --ct-text: #0f172a;
-  --ct-muted: #64748b;
-  --ct-bg: #ffffff;
-  --ct-bg-alt: #f8fafc;
-  --ct-accent: #047857;
+.calc-page {
+    --calc-bg: #000;
+    --calc-border: #3a4250;
+    --calc-border-hover: #5a6475;
+    --calc-active-bg: #2c3a4a;
+    --calc-active-border: #6b7a8d;
+    --calc-text: #fff;
+    --calc-text-soft: #e6e9ee;
+    --calc-focus: #8fb4ff;
 
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  margin-bottom: 14px;
-  background: var(--ct-bg-alt);
-  border: 1px solid var(--ct-border);
-  border-radius: 8px;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    background: var(--calc-bg);
+    color: var(--calc-text);
 }
 
-.calc-tabs__link {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--ct-muted);
-  text-decoration: none;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  padding: 7px 14px;
-  white-space: nowrap;
-  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+.calc-page__title {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
 }
 
-.calc-tabs__link:hover {
-  color: var(--ct-text);
+.calc-page__content {
+    margin-top: 32px;
 }
 
-.calc-tabs__link.active {
-  color: var(--ct-accent);
-  background: var(--ct-bg);
-  border-color: var(--ct-border);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
+/* ---------- Табы-пилюли ---------- */
 
-.calc-tabs__link:focus-visible {
-  outline: 2px solid var(--ct-text);
-  outline-offset: 2px;
-}
-
-@media (max-width: 640px) {
-  .calc-tabs {
+.calc-page .calc-nav {
     display: flex;
-    width: 100%;
-  }
+    flex-wrap: wrap;
+    gap: 8px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
 
-  .calc-tabs__link {
-    flex: 1 1 0;
-    padding: 7px 8px;
-    text-align: center;
-  }
+.calc-page .calc-nav__link {
+    flex: 0 0 auto;
+    background: transparent;
+    box-shadow: none;
+    font-weight: 400;
+    text-align: left;
+    padding: 9px 12px;
+    border: 1px solid var(--calc-border);
+    border-radius: 999px;
+    color: var(--calc-text-soft);
+    font-size: 13px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.calc-page .calc-nav__link:hover {
+    border-color: var(--calc-border-hover);
+}
+
+.calc-page .calc-nav__link--active {
+    color: var(--calc-text);
+    background: var(--calc-active-bg);
+    border-color: var(--calc-active-border);
+}
+
+.calc-page .calc-nav__link:focus-visible {
+    outline: 2px solid var(--calc-focus);
+    outline-offset: 2px;
+}
+
+/* На телефоне табы в одну строку с горизонтальной прокруткой */
+@media (max-width: 560px) {
+    .calc-page__title {
+        font-size: 20px;
+    }
+
+    .calc-page .calc-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .calc-page .calc-nav::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .calc-tabs__link {
-    transition: none;
-  }
+    .calc-page .calc-nav__link {
+        transition: none;
+    }
 }

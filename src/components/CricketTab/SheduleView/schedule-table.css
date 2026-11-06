@@ -1,0 +1,253 @@
+.schedule {
+    width: 100%;
+    color: #fff;
+}
+
+/* ---------- Верх: заголовок + фильтр ---------- */
+
+.schedule__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.schedule__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.schedule__filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.schedule__filter-label {
+    color: #8b95a5;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.schedule__select {
+    min-width: 200px;
+    max-width: 320px;
+    padding: 8px 32px 8px 12px;
+    border: 1px solid #3a4250;
+    border-radius: 999px;
+    background: #15202e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 5l4 4 4-4' stroke='%23e6e9ee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    color: #e6e9ee;
+    font: inherit;
+    font-size: 13px;
+    appearance: none;
+    cursor: pointer;
+}
+
+.schedule__select:hover {
+    border-color: #5a6475;
+}
+
+.schedule__select:focus-visible {
+    outline: 2px solid #8fb4ff;
+    outline-offset: 2px;
+}
+
+/* ---------- Таблица ---------- */
+
+.schedule__table {
+    background: #15202e;
+    border: 1px solid #2f3b4b;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.schedule__row {
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.4fr) minmax(0, 1.6fr) 64px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    min-height: 52px;
+    padding: 8px 20px;
+    border-top: 1px solid #2a3544;
+    color: inherit;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.schedule__row--head {
+    min-height: 46px;
+    border-top: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.schedule__row:not(.schedule__row--head):hover {
+    background: #22303f;
+}
+
+.schedule__row--link:focus-visible {
+    outline: 2px solid #8fb4ff;
+    outline-offset: -2px;
+}
+
+.schedule__cell {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.schedule__muted {
+    color: #c9d1dc;
+}
+
+/* ---------- Matchup ---------- */
+
+.schedule__matchup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    white-space: normal;
+}
+
+.schedule__team {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.schedule__team-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* «vs» скрыт визуально (команды друг под другом), но читается скринридером */
+.schedule__vs {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.schedule__team {
+    max-width: 100%;
+}
+
+.schedule__logo {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.schedule__logo--fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #2c3a4a;
+    color: #c9d1dc;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.schedule__format {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid #3a4250;
+    border-radius: 6px;
+    background: #1d2a3a;
+    color: #c9d1dc;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ---------- Статусы ---------- */
+
+.schedule__status {
+    padding: 16px 20px;
+    border-top: 1px solid #2a3544;
+    color: #8b95a5;
+    font-size: 14px;
+    text-align: center;
+}
+
+.schedule__status--error {
+    color: #ff8a80;
+}
+
+.schedule__retry {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #8fb4ff;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.schedule__sentinel {
+    height: 1px;
+}
+
+/* ---------- Мобильные: строки превращаются в карточки ---------- */
+
+@media (max-width: 640px) {
+    .schedule__top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .schedule__select {
+        min-width: 0;
+        width: 100%;
+        max-width: none;
+    }
+
+    .schedule__filter {
+        flex: 1;
+    }
+
+    .schedule__row--head {
+        display: none;
+    }
+
+    .schedule__row {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 12px;
+        padding: 12px 14px;
+    }
+
+    .schedule__row:nth-child(2) {
+        border-top: 0;
+    }
+
+    .schedule__matchup {
+        grid-column: 1 / -1;
+        font-weight: 600;
+    }
+
+    .schedule__cell[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: #8b95a5;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .schedule__cell[data-label] {
+        font-size: 13px;
+    }
+}

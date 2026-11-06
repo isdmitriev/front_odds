@@ -1,0 +1,178 @@
+/* Верхняя навигация. Чёрная полоса на всю ширину, содержимое по центру. */
+
+.nav {
+  --nav-max: 1200px;          /* ширина контента; поменяй под свою вёрстку */
+  --nav-bg: #0b0e13;
+  --nav-border: #1f2630;
+  --nav-text: #ffffff;
+  --nav-muted: #9aa4b2;
+  --nav-hover-bg: #161c25;
+  --nav-menu-bg: #121821;
+  --nav-accent: #ffffff;
+  --nav-focus: #8fb4ff;
+
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.nav__inner {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  max-width: var(--nav-max);
+  margin: 0 auto;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.nav__scroll {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Пункт ---------- */
+
+.nav__link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--nav-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav__icon {
+  flex-shrink: 0;
+}
+
+.nav__link:hover {
+  color: var(--nav-text);
+  background: var(--nav-hover-bg);
+}
+
+.nav__link--active,
+.nav__link--active:hover {
+  color: var(--nav-text);
+  border-bottom-color: var(--nav-accent);
+}
+
+.nav__link:focus-visible,
+.nav__menu-link:focus-visible {
+  outline: 2px solid var(--nav-focus);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+/* ---------- More Tools ---------- */
+
+.nav__more {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.nav__chevron {
+  transition: transform 0.15s ease;
+}
+
+.nav__more-btn--open {
+  color: var(--nav-text);
+}
+
+.nav__more-btn--open .nav__chevron {
+  transform: rotate(180deg);
+}
+
+.nav__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--nav-menu-bg);
+  border: 1px solid var(--nav-border);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.nav__menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: var(--nav-muted);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav__menu-link:hover {
+  color: var(--nav-text);
+  background: var(--nav-hover-bg);
+}
+
+.nav__menu-link--active {
+  color: var(--nav-text);
+  background: #1d2632;
+}
+
+/* ---------- Узкие экраны ---------- */
+
+@media (max-width: 1024px) {
+  .nav__inner {
+    justify-content: flex-start;
+    padding: 0 8px;
+  }
+
+  .nav__link {
+    gap: 6px;
+    padding: 12px 10px 10px;
+    font-size: 13px;
+  }
+
+  /* тень справа: видно, что пункты прокручиваются */
+  .nav__scroll {
+    flex: 1;
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav__more-btn span {
+    display: none;   /* на телефоне у More Tools только иконка и стрелка */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__link,
+  .nav__menu-link,
+  .nav__chevron {
+    transition: none;
+  }
+}

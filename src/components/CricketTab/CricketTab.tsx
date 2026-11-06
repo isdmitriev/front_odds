@@ -2,6 +2,8 @@ import { NavLink, Routes, Route, Navigate } from 'react-router-dom';
 import './cricket-tabs.css';
 import CricketGamesView from "./GamesView/CricketGamesView";
 import TournamentGamesView from "./TournamentGamesView/TournamentGamesView";
+import CricketTeamsView from "./CricketTeamsView/CricketTeamsView";
+import SheduleView from "./SheduleView/Sheduleview";
 // Заглушки — потом заменишь на свои компоненты
 const CricketOverview = () => <div>Overview</div>;
 const CricketGames = () => <div>Games</div>;
@@ -25,7 +27,7 @@ export default function CricketTab() {
                 <NavLink className={linkClass} to={'/cricket'} end>Overview</NavLink>
                 <NavLink className={linkClass} to={'/cricket/games'}>Games</NavLink>
                 <NavLink className={linkClass} to={'/cricket/futures'}>Futures</NavLink>
-                <NavLink className={linkClass} to={'/cricket/teams'}>Teams</NavLink>
+                <NavLink className={linkClass} to={'/cricket/teams-view'}>Teams</NavLink>
                 <NavLink className={linkClass} to={'/cricket/schedule'}>Schedule</NavLink>
                 <NavLink className={linkClass} to={'/cricket/injuries'}>Injuries</NavLink>
             </div>
@@ -35,8 +37,8 @@ export default function CricketTab() {
                     <Route index element={<TournamentGamesView/>}/>
                     <Route path="games" element={<CricketGamesView/>}/>
                     <Route path="futures" element={<CricketFutures/>}/>
-                    <Route path="teams" element={<CricketTeams/>}/>
-                    <Route path="schedule" element={<CricketSchedule/>}/>
+                    <Route path="teams-view" element={<CricketTeamsView/>}/>
+                    <Route path="schedule" element={<SheduleView/>}/>
                     <Route path="injuries" element={<CricketInjuries/>}/>
                     {/* неизвестный подпуть → на Overview */}
                     <Route path="*" element={<Navigate to="/cricket" replace/>}/>

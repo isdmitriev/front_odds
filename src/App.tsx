@@ -3,15 +3,15 @@ import React from 'react';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import './app.css';
 import ErrorView from "./components/errorPage/ErrorView";
-import NavBar from "./components/NavBar/NavBar";
+// import NavBar from "./components/NavBar/NavBar";
 import LiveTab from "./components/livePanel/LiveTab";
-
+import  NavBar  from "./components/MainMenu/NavBar";
 import {BetForm} from "./components/betTracker/BetForm";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
 import ValueBetsView from "./components/valueBets/valueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
 import EventOddsPanel from "./components/eventOddsView/EventOddsPanel";
-import CalculatorsTab from "./components/calculators/СalculatorsTab";
+import CalculatorsTab from "./components/calculators/CalculatorsTab";
 import FixtureMarketsView from "./components/sportsBook/odds/fixtureMarkets/FixtureMarketsView";
 import BestTeamOddsView from "./components/sportsBook/BestTeamOdds/BestTeamOddsView";
 import RegisterForm from "./components/auth/RegisterForm";
@@ -27,6 +27,7 @@ import CricketEvents from "./components/sharpApi/EventsView/CricketEvents";
 import CricketTeamsView from "./components/sportmonks/CricketTeamsView";
 import CricketTeamPlayersView from "./components/sportmonks/CricketTeamPlayersView";
 import CricketTab from "./components/CricketTab/CricketTab";
+import TeamPlayersView from "./components/CricketTab/TeamPlayers/TeamPlayersView";
 function App() {
 
     return (
@@ -36,7 +37,7 @@ function App() {
 
                 <main className="app-content">
                     <Routes>
-                        {/*<Route path="/" element={<CricketTournaments/>}/>*/}
+                        <Route path="/" element={<CricketTab/>}/>
                         <Route path="cricket/*" element={<CricketTab/>}/>
                         <Route path="/landing" element={<Landing/>}/>
                         <Route path="/error" element={<ErrorView/>}/>
@@ -44,6 +45,7 @@ function App() {
                         <Route path="/login" element={<Login/>}/>
                         <Route path="/live-tab/*" element={<LiveTab/>}/>
                         <Route path="/live-best" element={<BestOddLiveView/>}/>
+                        <Route path="/players/team-players/:team_id" element={<TeamPlayersView/>}/>
 
 
                         {/*<Route path="/tournament/events/:tournament_id" element={<Events/>}/>*/}

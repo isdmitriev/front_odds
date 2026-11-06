@@ -50,3 +50,15 @@
     background: #2c3a4a;
     border-color: #6b7a8d;
 }
+
+/* Растягиваем cricket tab на всю высоту окна (только на этой странице) */
+.app-content:has(> .cricket) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+}
+
+.app-content > .cricket {
+    flex: 1 0 auto;
+    width: 100%;
+}

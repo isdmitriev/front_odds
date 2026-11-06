@@ -1,11 +1,19 @@
-/* Глобальный каркас: светлый фон, контент по центру под навигацией. */
+/* Глобальный каркас: тёмный фон, контент по центру под навигацией. */
+
+:root {
+  color-scheme: dark; /* тёмные скроллбары, автозаполнение, нативные контролы */
+}
 
 body {
   margin: 0;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #000;
+  color: #e6e9ee;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #8fb4ff;
 }
 
 .app-container {
@@ -17,7 +25,7 @@ body {
 .app-content {
   flex: 1 1 auto;
   width: 100%;
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
   padding: 20px 12px 40px;
   box-sizing: border-box;
@@ -25,6 +33,7 @@ body {
 
 .app-page-title {
   margin: 0 0 14px;
+  color: #fff;
   font-size: 20px;
   font-weight: 650;
   letter-spacing: -0.01em;

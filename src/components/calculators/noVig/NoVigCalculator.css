@@ -1,24 +1,28 @@
-/* Калькулятор No-Vig. Светлая тема, единая с остальными экранами. */
+/* Калькулятор No-Vig — тёмная тема в стиле панели калькуляторов.
+   Классы те же, что и раньше: NoVigCalculator (tsx) менять не нужно. */
 
 .nv {
-  --nv-border: #e2e8f0;
-  --nv-border-strong: #cbd5e1;
-  --nv-text: #0f172a;
-  --nv-muted: #64748b;
-  --nv-bg: #ffffff;
-  --nv-bg-alt: #f8fafc;
-  --nv-accent: #047857;
-  --nv-accent-bg: #ecfdf5;
-  --nv-accent-line: #a7f3d0;
-  --nv-error: #b91c1c;
+  --nv-border: #2f3b4b;
+  --nv-border-strong: #5a6475;
+  --nv-text: #ffffff;
+  --nv-text-soft: #e6e9ee;
+  --nv-muted: #8b95a5;
+  --nv-bg: #15202e;          /* карточка */
+  --nv-input: #1d2a3a;       /* поля */
+  --nv-accent: #7cc47f;
+  --nv-accent-bg: rgba(124, 196, 127, 0.08);
+  --nv-accent-line: rgba(124, 196, 127, 0.35);
+  --nv-focus: #8fb4ff;
+  --nv-error: #ff8a80;
 
   box-sizing: border-box;
   width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
   background: var(--nv-bg);
   border: 1px solid var(--nv-border);
-  border-radius: 10px;
+  border-radius: 6px;
   overflow: hidden;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 13px;
   color: var(--nv-text);
 }
@@ -29,57 +33,68 @@
   box-sizing: inherit;
 }
 
-/* ─── форма ─── */
+/* ─── форма: подпись слева, поле справа ─── */
 
 .nv__form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  max-width: 320px;
+  gap: 14px;
+  padding: 20px 16px;
 }
 
 .nv__field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
 }
 
 .nv__label {
-  font-size: 11px;
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--nv-text-soft);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--nv-muted);
+  text-align: right;
 }
 
 .nv__input {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
   font: inherit;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
-  color: var(--nv-text);
-  background: var(--nv-bg);
+  color: var(--nv-text-soft);
+  background: var(--nv-input);
   border: 1px solid var(--nv-border);
-  border-radius: 6px;
-  padding: 7px 10px;
-  width: 100%;
+  border-radius: 4px;
+  transition: border-color 0.15s ease;
+}
+
+.nv__input::placeholder {
+  color: var(--nv-muted);
 }
 
 .nv__input:hover {
   border-color: var(--nv-border-strong);
 }
 
-.nv__input--error {
-  border-color: #fca5a5;
-  background: #fef2f2;
+.nv__input:focus {
+  outline: none;
+  border-color: var(--nv-focus);
 }
 
-.nv__input:focus-visible {
-  outline: 2px solid var(--nv-text);
-  outline-offset: 2px;
+.nv__input--error {
+  border-color: var(--nv-error);
+  background: rgba(255, 138, 128, 0.08);
 }
 
 .nv__error {
+  grid-column: 2;
   font-size: 11px;
   font-weight: 600;
   color: var(--nv-error);
@@ -91,7 +106,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 16px;
   background: var(--nv-accent-bg);
   border-top: 1px solid var(--nv-accent-line);
 }
@@ -105,22 +120,20 @@
 .nv__outcome {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   flex: 1 1 120px;
 }
 
 .nv__outcome-title {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--nv-muted);
+  font-size: 14px;
 }
 
 .nv__detail {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
+  margin: 0; /* если .nv__detail — это <dl>, у него браузерный отступ */
 }
 
 .nv__detail dt {
@@ -137,23 +150,22 @@
   font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--nv-text);
+  color: var(--nv-text-soft);
 }
 
 .nv__vig {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 4px 10px;
   padding-top: 12px;
-  border-top: 1px solid var(--nv-accent-line);
+  border-top: 1px solid var(--nv-border);
 }
 
 .nv__vig-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  flex-basis: 100%;
   color: var(--nv-muted);
+  font-size: 14px;
 }
 
 .nv__vig-value {
@@ -164,13 +176,26 @@
   color: var(--nv-accent);
 }
 
-@media (max-width: 640px) {
-  .nv__form {
-    padding: 12px;
+@media (max-width: 560px) {
+  .nv {
     max-width: none;
+  }
+
+  .nv__form {
+    padding: 16px 12px;
+  }
+
+  .nv__field {
+    grid-template-columns: 112px minmax(0, 1fr);
   }
 
   .nv__result {
     padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv__input {
+    transition: none;
   }
 }

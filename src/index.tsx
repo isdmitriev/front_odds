@@ -4,8 +4,10 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import {livefixturesStore} from "./common/store/DataStore";
+import{sheduleStore} from "./common/store/SheduleStore";
 
-livefixturesStore.connect()
+livefixturesStore.connect();
+sheduleStore.fetchSheduleFeed();
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement

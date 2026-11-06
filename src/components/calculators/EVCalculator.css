@@ -1,24 +1,31 @@
-/* Калькулятор Expected Value. Светлая тема, единая с остальными экранами. */
+/* Калькулятор Expected Value — тёмная тема в стиле панели калькуляторов.
+   Классы те же, что и раньше: EVCalculator (tsx) менять не нужно. */
 
 .ev {
-  --ev-border: #e2e8f0;
-  --ev-border-strong: #cbd5e1;
-  --ev-text: #0f172a;
-  --ev-muted: #64748b;
-  --ev-bg: #ffffff;
-  --ev-bg-alt: #f8fafc;
-  --ev-accent: #047857;
-  --ev-accent-bg: #ecfdf5;
-  --ev-accent-line: #a7f3d0;
-  --ev-error: #b91c1c;
+  --ev-border: #2f3b4b;
+  --ev-border-strong: #5a6475;
+  --ev-text: #ffffff;
+  --ev-text-soft: #e6e9ee;
+  --ev-muted: #8b95a5;
+  --ev-bg: #15202e;          /* карточка */
+  --ev-bg-alt: #101925;      /* блок результата */
+  --ev-input: #1d2a3a;       /* поля */
+  --ev-accent: #7cc47f;      /* положительный результат */
+  --ev-accent-bg: rgba(124, 196, 127, 0.08);
+  --ev-accent-line: rgba(124, 196, 127, 0.35);
+  --ev-button: #2c3a4a;
+  --ev-button-hover: #3a4a5c;
+  --ev-focus: #8fb4ff;
+  --ev-error: #ff8a80;
 
   box-sizing: border-box;
   width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
   background: var(--ev-bg);
   border: 1px solid var(--ev-border);
-  border-radius: 10px;
+  border-radius: 6px;
   overflow: hidden;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 13px;
   color: var(--ev-text);
 }
@@ -29,59 +36,80 @@
   box-sizing: inherit;
 }
 
-/* ─── форма ─── */
+/* ─── форма: подпись слева, поле справа ─── */
 
 .ev__form {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 16px;
 }
 
 .ev__field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1 1 150px;
-  min-width: 130px;
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
 }
 
 .ev__label {
-  font-size: 11px;
+  color: var(--ev-text-soft);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ev-muted);
+  text-align: right;
 }
 
 .ev__input {
+  grid-column: 2;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
   font: inherit;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
-  color: var(--ev-text);
-  background: var(--ev-bg);
+  color: var(--ev-text-soft);
+  background: var(--ev-input);
   border: 1px solid var(--ev-border);
-  border-radius: 6px;
-  padding: 7px 10px;
-  width: 100%;
+  border-radius: 4px;
+  transition: border-color 0.15s ease;
+}
+
+/* подпись в той же строке, что и поле */
+.ev__label {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ev__input {
+  grid-row: 1;
+}
+
+.ev__input::placeholder {
+  color: var(--ev-muted);
 }
 
 .ev__input:hover {
   border-color: var(--ev-border-strong);
 }
 
-.ev__input--error {
-  border-color: #fca5a5;
-  background: #fef2f2;
+.ev__input:focus {
+  outline: none;
+  border-color: var(--ev-focus);
 }
 
-.ev__input:focus-visible {
-  outline: 2px solid var(--ev-text);
+.ev__input--error {
+  border-color: var(--ev-error);
+  background: rgba(255, 138, 128, 0.08);
+}
+
+.ev__submit:focus-visible {
+  outline: 2px solid var(--ev-focus);
   outline-offset: 2px;
 }
 
 .ev__error {
+  grid-column: 2;
   font-size: 11px;
   font-weight: 600;
   color: var(--ev-error);
@@ -90,33 +118,35 @@
 .ev__submit {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  align-self: flex-end;
+  width: calc(100% - 142px); /* ровно под полями: 130px подпись + 12px отступ */
+  margin-top: 2px;
+  padding: 10px 18px;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
-  color: #ffffff;
-  background: var(--ev-accent);
-  border: 1px solid var(--ev-accent);
-  border-radius: 6px;
-  padding: 8px 18px;
-  margin-top: 19px;
-  text-decoration: none;
-  white-space: nowrap;
+  color: var(--ev-text);
+  background: var(--ev-button);
+  border: 1px solid #6b7a8d;
+  border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.15s ease;
 }
 
 .ev__submit:hover {
-  background: #065f46;
+  background: var(--ev-button-hover);
 }
 
 /* ─── результат ─── */
 
 .ev__result {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px;
-  padding: 14px 16px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
   background: var(--ev-accent-bg);
   border-top: 1px solid var(--ev-accent-line);
 }
@@ -128,16 +158,15 @@
 
 .ev__stake {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 4px 10px;
 }
 
 .ev__stake-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  flex-basis: 100%;
   color: var(--ev-muted);
+  font-size: 14px;
 }
 
 .ev__stake-value {
@@ -159,15 +188,17 @@
 
 .ev__details {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   margin: 0;
-  margin-left: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ev-border);
 }
 
 .ev__detail {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .ev__detail dt {
@@ -183,30 +214,40 @@
   font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  color: var(--ev-text-soft);
 }
 
 .ev__note {
-  flex: 1 1 100%;
   margin: 0;
   font-size: 12px;
   color: var(--ev-muted);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 560px) {
+  .ev {
+    max-width: none;
+  }
+
   .ev__form {
-    padding: 12px;
+    padding: 16px 12px;
   }
 
   .ev__field {
-    flex: 1 1 100%;
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .ev__submit {
+    width: calc(100% - 124px);
   }
 
   .ev__result {
-    gap: 14px;
     padding: 12px;
   }
+}
 
-  .ev__details {
-    margin-left: 0;
+@media (prefers-reduced-motion: reduce) {
+  .ev__submit,
+  .ev__input {
+    transition: none;
   }
 }

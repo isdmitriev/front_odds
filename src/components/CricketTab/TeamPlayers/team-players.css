@@ -1,0 +1,155 @@
+.team-players {
+    width: 100%;
+    color: #fff;
+}
+
+/* ---------- Шапка команды ---------- */
+
+.team-players__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.team-players__team-logo {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
+.team-players__team-logo.team-players__fallback {
+    font-size: 22px;
+}
+
+.team-players__team-info {
+    min-width: 0;
+}
+
+.team-players__team-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.team-players__abbr {
+    padding: 2px 8px;
+    border: 1px solid #3a4250;
+    border-radius: 6px;
+    background: #1d2a3a;
+    color: #c9d1dc;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.team-players__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: #8b95a5;
+    font-size: 14px;
+}
+
+/* ---------- Таблица ---------- */
+
+.team-players__table {
+    background: #15202e;
+    border: 1px solid #2f3b4b;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.team-players__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px 140px;
+    align-items: center;
+    column-gap: 16px;
+    min-height: 52px;
+    padding: 8px 20px;
+    border-top: 1px solid #2a3544;
+    font-size: 14px;
+}
+
+.team-players__row--head {
+    min-height: 46px;
+    border-top: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.team-players__row:not(.team-players__row--head):hover {
+    background: #22303f;
+}
+
+.team-players__cell {
+    min-width: 0;
+}
+
+.team-players__muted {
+    color: #c9d1dc;
+}
+
+.team-players__player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.team-players__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.team-players__logo {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.team-players__fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #2c3a4a;
+    color: #c9d1dc;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.team-players__empty {
+    padding: 16px 20px;
+    border-top: 1px solid #2a3544;
+    color: #8b95a5;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- Мобильные ---------- */
+
+@media (max-width: 560px) {
+    .team-players__team-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .team-players__team-name {
+        font-size: 18px;
+    }
+
+    .team-players__row {
+        grid-template-columns: minmax(0, 1fr) 44px 64px;
+        column-gap: 10px;
+        padding: 8px 12px;
+    }
+}
