@@ -50,5 +50,6 @@ export const MORE_TOOLS: NavGroupItem = {
         // { label: 'Название', to: '/путь', icon: IconSomething },
         { label: 'Tournaments', to: '/', match: ['/', '/tournament', '/odds'], icon: IconTournament },
         { label: 'Landing', to: '/landing', icon: IconHome },
+        { label: 'Best Odds', to: '/best-odds-view', icon: IconHome },
     ],
 };

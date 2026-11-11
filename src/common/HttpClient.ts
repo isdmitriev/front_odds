@@ -8,6 +8,8 @@ import Login from "./Login";
 import UserBetsResponse from "./UserBetsResponse";
 import CricketTeamsResponse from "./sportmonks/CricketTeamsResponse";
 import TournamentGameResponse, {GamesResponse} from "./TournamentGameResponse";
+import {MarketConfig} from "../components/SportsBookScreen/SportsBookScreenView";
+import OddsDataResponse from "./odds/OddsDataResponse";
 
 export interface LoginResponse {
     token: string;
@@ -257,6 +259,37 @@ export default class HttpClient {
         }
 
 
+    }
+
+    async getOddsByConfig(market_config: MarketConfig): Promise<OddsDataResponse | null> {
+        try {
+            const url = new URL(`${this.API_BASE_URL}/odds/get-odds-by-config`);
+            const response = await fetch(
+                url,
+
+                {
+                    method: "POST",
+                    body: JSON.stringify(market_config),
+                    headers: {
+
+
+                        "Content-Type": "application/json",
+                        "ngrok-skip-browser-warning": "true",
+                    },
+                }
+            );
+            if (response.status === 200) {
+                const data: OddsDataResponse = await response.json();
+                return data as OddsDataResponse;
+            } else {
+                return null;
+            }
+
+
+        } catch (error) {
+            return null;
+
+        }
     }
 
     async Register(user: User): Promise<number> {

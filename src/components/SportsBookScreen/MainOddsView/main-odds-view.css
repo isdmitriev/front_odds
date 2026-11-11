@@ -1,0 +1,267 @@
+/* Список матчей с лучшими и средними коэффициентами.
+   Цвета сняты со скрина: шапка #09131e, матчи чередуются #25394d / #142230,
+   разделители #374a5c. */
+
+.mo {
+  --mo-head: #09131e;
+  --mo-row-a: #25394d;
+  --mo-row-b: #142230;
+  --mo-line: #374a5c;
+  --mo-badge: #374a5c;
+  --mo-text: #ffffff;
+  --mo-muted: #9aa5b1;
+  --mo-dim: #8799ab;
+  --mo-focus: #8fb4ff;
+
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--mo-line);
+  border-radius: 4px;
+  color: var(--mo-text);
+}
+
+.mo__scroll {
+  overflow-x: auto;
+  scrollbar-color: var(--mo-line) transparent;
+}
+
+.mo__table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--mo-text);  /* явно: таблицы не всегда наследуют цвет и шрифт */
+  font: inherit;
+}
+
+.mo__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- шапка ---------- */
+
+.mo__th {
+  height: 40px;
+  padding: 8px 10px;
+  background: var(--mo-head);
+  border-left: 1px solid var(--mo-line);
+  color: var(--mo-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mo__th:first-child {
+  border-left: 0;
+}
+
+.mo__th--date  { width: 128px; }
+.mo__th--num   { width: 64px; }
+.mo__th--odds  { width: 116px; }
+.mo__th--odds:last-child { width: 108px; }
+
+/* ---------- строки ---------- */
+
+.mo__tr--a .mo__td { background: var(--mo-row-a); }
+.mo__tr--b .mo__td { background: var(--mo-row-b); }
+
+/* линия между матчами */
+.mo__tr--first .mo__td {
+  border-top: 1px solid var(--mo-line);
+}
+
+.mo__td {
+  padding: 3px 10px;
+  border-left: 1px solid var(--mo-line);
+  font-size: 14px;
+  line-height: 20px;
+  vertical-align: middle;
+}
+
+/* ячейки на две строки (дата, #) — явная правая граница,
+   иначе при rowspan линия у второй строки может пропасть */
+.mo__td[rowspan] {
+  border-right: 1px solid var(--mo-line);
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.mo__td:first-child {
+  border-left: 0;
+}
+
+/* первая и вторая строка матча — немного воздуха сверху и снизу */
+.mo__tr--first .mo__td:not([rowspan]) {
+  padding-top: 5px;
+}
+
+.mo__tr:not(.mo__tr--first) .mo__td {
+  padding-bottom: 5px;
+}
+
+/* ---------- дата ---------- */
+
+.mo__td--date {
+  text-align: center;
+}
+
+.mo__date {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid #8799ab;
+  border-radius: 999px;
+  background: var(--mo-badge);
+  color: var(--mo-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.mo__actions {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.mo__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #e5e8ec;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mo__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* ---------- # ---------- */
+
+.mo__td--num {
+  color: var(--mo-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- команда ---------- */
+
+.mo__td--team {
+  overflow: hidden;
+}
+
+.mo__team {
+  display: block;
+  overflow: hidden;
+  color: var(--mo-text);
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mo__team:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- коэффициенты ---------- */
+
+.mo__td--odds {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mo__price {
+  font-variant-numeric: tabular-nums;
+}
+
+.mo__price--muted {
+  color: var(--mo-muted);
+  font-weight: 500;
+}
+
+.mo__price--strong {
+  font-weight: 700;
+}
+
+.mo__dash {
+  color: var(--mo-dim);
+}
+
+.mo__best {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 100%;
+}
+
+/* название букмекера — маленький бейдж вместо логотипа */
+.mo__book {
+  max-width: 62px;
+  overflow: hidden;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d1dc;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mo__book--link {
+  background: #578830;
+  color: #fff;
+  transition: background-color 0.15s ease;
+}
+
+.mo__book--link:hover {
+  background: #63993a;
+}
+
+/* ---------- фокус ---------- */
+
+.mo__team:focus-visible,
+.mo__book--link:focus-visible,
+.mo__icon-btn:focus-visible {
+  outline: 2px solid var(--mo-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.mo__empty {
+  padding: 24px 16px;
+  border: 1px solid #374a5c;
+  border-radius: 4px;
+  background: #142230;
+  color: #9aa5b1;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo__icon-btn,
+  .mo__book--link {
+    transition: none;
+  }
+}

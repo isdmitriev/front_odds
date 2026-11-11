@@ -1,322 +1,415 @@
-/* Карточки лучших линий. Светлая тема, единая с остальными экранами. */
+/* Карточки лучших линий — тёмная тема в общей палитре:
+   карточки #142230 с рамкой #374a5c (как карточки матчей и турниров),
+   шапка панели #09131e (как шапка MainOddsView), чипы-пилюли как табы,
+   время — бейджем как в MainOddsView, лучшая цена — зелёная.
+   Классы прежние: BestOddsList.tsx не меняется.
+   Селекторы усилены (.bl .bl-…, .bl.bl), чтобы эти стили побеждали
+   старый светлый CSS с теми же классами, если он ещё где-то подключён. */
 
-.bl {
-  --bl-border: #e2e8f0;
-  --bl-border-strong: #cbd5e1;
-  --bl-text: #0f172a;
-  --bl-muted: #64748b;
-  --bl-bg: #ffffff;
-  --bl-bg-alt: #f8fafc;
-  --bl-accent: #047857;
-  --bl-accent-bg: #ecfdf5;
-  --bl-accent-line: #a7f3d0;
+.bl.bl {
+  --bl-bg: #142230;            /* карточки и панели */
+  --bl-bg-head: #09131e;       /* шапка панели */
+  --bl-cell: #1d2f41;          /* поля, кнопки */
+  --bl-cell-hover: #25394d;
+  --bl-border: #25394d;        /* внутренние разделители */
+  --bl-border-strong: #374a5c; /* рамки карточек */
+  --bl-badge: #374a5c;         /* бейдж времени */
+  --bl-pill-active: #25394d;   /* активный чип рынка */
+  --bl-text: #ffffff;
+  --bl-text-soft: #e6e9ee;
+  --bl-muted: #8b95a5;
+  --bl-best: #578830;          /* лучшая цена */
+  --bl-best-line: #7cc245;
+  --bl-bet: #324e1c;           /* кнопка Bet */
+  --bl-bet-hover: #3e6123;
+  --bl-bet-text: #b5e08c;
+  --bl-focus: #8fb4ff;
 
   box-sizing: border-box;
   width: 100%;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   font-size: 13px;
-  color: var(--bl-text);
+  color: var(--bl-text-soft);
 }
 
-.bl *,
-.bl *::before,
-.bl *::after {
+.bl.bl *,
+.bl.bl *::before,
+.bl.bl *::after {
   box-sizing: inherit;
 }
 
 /* ─── панель фильтров ─── */
 
-.bl__panel {
-  background: var(--bl-bg);
-  border: 1px solid var(--bl-border);
-  border-radius: 10px;
+.bl .bl__panel {
   margin-bottom: 14px;
   overflow: hidden;
+  background: var(--bl-bg);
+  border: 1px solid var(--bl-border-strong);
+  border-radius: 6px;
 }
 
-.bl__markets {
+.bl .bl__markets {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 14px 16px;
-  background: var(--bl-bg-alt);
-  border-bottom: 1px solid var(--bl-border);
+  padding: 14px 18px;
+  background: var(--bl-bg-head);
+  border-bottom: 1px solid var(--bl-border-strong);
 }
 
-.bl-chip {
+.bl .bl-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  height: 32px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--bl-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: #e6e9ee;
   font: inherit;
   font-size: 12px;
   font-weight: 600;
-  line-height: 1.2;
-  color: var(--bl-muted);
-  background: var(--bl-bg);
-  border: 1px solid var(--bl-border);
-  border-radius: 8px;
-  padding: 7px 9px 7px 11px;
-  cursor: pointer;
+  line-height: 1;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.bl-chip:hover {
+.bl .bl-chip:hover {
+  border-color: #5a6475;
   color: var(--bl-text);
-  border-color: var(--bl-border-strong);
 }
 
-.bl-chip--active,
-.bl-chip--active:hover {
-  background: var(--bl-accent-bg);
-  border-color: var(--bl-accent-line);
-  color: var(--bl-accent);
+.bl .bl-chip--active,
+.bl .bl-chip--active:hover {
+  background: var(--bl-pill-active);
+  border-color: #6b7a8d;
+  box-shadow: none;
+  color: var(--bl-text);
 }
 
-.bl-chip__count {
+.bl .bl-chip__count {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bl-cell);
+  color: var(--bl-muted);
   font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--bl-muted);
-  background: var(--bl-bg-alt);
-  border-radius: 999px;
-  padding: 1px 7px;
 }
 
-.bl-chip--active .bl-chip__count {
-  color: var(--bl-accent);
-  background: rgba(4, 120, 87, 0.1);
+.bl .bl-chip--active .bl-chip__count {
+  background: var(--bl-badge);
+  color: var(--bl-text);
 }
 
-.bl__filters {
+.bl .bl__filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 10px 18px;
 }
 
-.bl__search,
-.bl__select {
+.bl .bl__search,
+.bl .bl__select {
+  height: 36px;
+  border: 1px solid var(--bl-border);
+  color: var(--bl-text-soft);
   font: inherit;
   font-size: 13px;
-  color: var(--bl-text);
-  background: var(--bl-bg);
-  border: 1px solid var(--bl-border);
-  border-radius: 6px;
-  padding: 6px 10px;
+  transition: border-color 0.15s ease;
 }
 
-.bl__search {
+/* поиск — как в EventOddsTable */
+.bl .bl__search {
   flex: 1 1 200px;
   min-width: 180px;
-  max-width: 280px;
+  max-width: 300px;
+  padding: 0 12px 0 34px;
+  border-radius: 999px;
+  background: var(--bl-cell)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b95a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m21 21-6-6'/%3E%3C/svg%3E")
+    no-repeat 12px center;
 }
 
-.bl__select {
-  cursor: pointer;
+.bl .bl__search::placeholder {
+  color: var(--bl-muted);
+}
+
+.bl .bl__search::-webkit-search-cancel-button {
+  filter: invert(0.7);
+}
+
+.bl .bl__select {
   max-width: 240px;
+  padding: 0 32px 0 12px;
+  border-radius: 6px;
+  background: var(--bl-cell)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b95a5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  appearance: none;
+  cursor: pointer;
 }
 
-.bl-chip:focus-visible,
-.bl__search:focus-visible,
-.bl__select:focus-visible {
-  outline: 2px solid var(--bl-text);
+.bl .bl__select option {
+  background: var(--bl-bg-head);
+  color: var(--bl-text-soft);
+}
+
+.bl .bl__search:hover,
+.bl .bl__select:hover {
+  border-color: var(--bl-border-strong);
+}
+
+.bl .bl__search:focus,
+.bl .bl__select:focus {
+  outline: none;
+  border-color: var(--bl-focus);
+}
+
+.bl .bl-chip:focus-visible,
+.bl .bl-card__link:focus-visible {
+  outline: 2px solid var(--bl-focus);
   outline-offset: 2px;
 }
 
-.bl__count {
+.bl .bl__count {
   margin-left: auto;
+  color: var(--bl-muted);
   font-size: 12px;
   font-weight: 600;
-  color: var(--bl-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 /* ─── сетка карточек ─── */
 
-.bl__grid {
+.bl .bl__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 12px;
 }
 
-.bl-card {
+.bl .bl-card {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 14px 16px 12px;
+  padding: 16px 18px 14px;
   background: var(--bl-bg);
-  border: 1px solid var(--bl-border);
-  border-radius: 10px;
+  border: 1px solid var(--bl-border-strong);
+  border-radius: 6px;
+  transition: border-color 0.15s ease;
 }
 
-.bl-card:hover {
-  border-color: var(--bl-border-strong);
+.bl .bl-card:hover {
+  border-color: #5a6475;
 }
 
-.bl-card__top {
+.bl .bl-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
-.bl-card__tournament {
+.bl .bl-card__tournament {
+  overflow: hidden;
+  color: #9aa5b1;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--bl-muted);
-  overflow: hidden;
   text-overflow: ellipsis;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.bl-card__time {
+/* время — бейджем-пилюлей, как дата в MainOddsView */
+.bl .bl-card__time {
   flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid #8799ab;
+  border-radius: 999px;
+  background: var(--bl-badge);
+  color: var(--bl-text);
   font-size: 12px;
-  color: var(--bl-muted);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.bl-card__event {
-  margin: 0;
+.bl .bl-card__event {
+  margin: 2px 0 0;
+  color: var(--bl-text);
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
 
-.bl-card__market {
+.bl .bl-card__market {
   display: flex;
   flex-direction: column;
   gap: 2px;
   padding-top: 2px;
 }
 
-.bl-card__selection {
+.bl .bl-card__selection {
+  color: var(--bl-best-line);
   font-size: 13px;
-  font-weight: 600;
-  color: var(--bl-accent);
+  font-weight: 700;
 }
 
-.bl-card__line {
+.bl .bl-card__line {
   font-variant-numeric: tabular-nums;
 }
 
-.bl-card__config {
-  font-size: 12px;
+.bl .bl-card__config {
   color: var(--bl-muted);
+  font-size: 12px;
 }
 
 /* ─── цена ─── */
 
-.bl-card__price-row {
+.bl .bl-card__price-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-top: 6px;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--bl-border);
 }
 
-.bl-card__price-box {
+/* плитка лучшей цены — как .eo-td--best */
+.bl .bl-card__price-box {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
+  min-width: 96px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--bl-best);
+  box-shadow: inset 0 0 0 1px var(--bl-best-line);
 }
 
-.bl-card__price-label {
+.bl .bl-card__price-label {
+  color: #d4f2b6;
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--bl-muted);
 }
 
-.bl-card__price {
+.bl .bl-card__price {
+  color: var(--bl-text);
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--bl-accent);
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
-.bl-card__provider {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+.bl .bl-card__provider {
+  max-width: 50%;
+  overflow: hidden;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bl-cell);
+  box-shadow: inset 0 0 0 1px var(--bl-border-strong);
+  text-overflow: ellipsis;
+  color: var(--bl-text-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--bl-muted);
   white-space: nowrap;
 }
 
-/* ─── ссылки на калькуляторы ─── */
+/* ─── ссылки на калькуляторы — как .eo-bet ─── */
 
-.bl-card__links {
+.bl .bl-card__links {
   display: flex;
   gap: 6px;
   margin-top: 8px;
 }
 
-.bl-card__link {
+.bl .bl-card__link {
+  display: inline-flex;
   flex: 1 1 0;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--bl-accent);
-  text-decoration: none;
-  background: var(--bl-accent-bg);
-  border: 1px solid var(--bl-accent-line);
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 8px;
   border-radius: 6px;
-  padding: 7px 10px;
+  background: var(--bl-cell);
+  box-shadow: inset 0 0 0 1px var(--bl-border);
+  color: #c9d1dc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
-  transition: background 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.bl-card__link:hover {
-  background: #d1fae5;
+.bl .bl-card__link:hover {
+  background: var(--bl-cell-hover);
+  color: var(--bl-text);
 }
 
-.bl-card__link:focus-visible {
-  outline: 2px solid var(--bl-text);
-  outline-offset: 2px;
+/* Bet — последняя ссылка, зелёная */
+.bl .bl-card__link:last-child {
+  background: var(--bl-bet);
+  box-shadow: none;
+  color: var(--bl-bet-text);
 }
 
-.bl__empty {
+.bl .bl-card__link:last-child:hover {
+  background: var(--bl-bet-hover);
+  color: #d4f2b6;
+}
+
+.bl .bl__empty {
   margin: 0;
   padding: 32px 16px;
-  text-align: center;
-  color: var(--bl-muted);
   background: var(--bl-bg);
-  border: 1px solid var(--bl-border);
-  border-radius: 10px;
+  border: 1px solid var(--bl-border-strong);
+  border-radius: 6px;
+  color: var(--bl-muted);
+  text-align: center;
 }
 
 @media (max-width: 640px) {
-  .bl__grid {
+  .bl .bl__grid {
     grid-template-columns: 1fr;
   }
 
-  .bl__markets,
-  .bl__filters {
+  .bl .bl__markets,
+  .bl .bl__filters {
     padding: 10px 12px;
   }
 
-  .bl__count {
+  .bl .bl__search,
+  .bl .bl__select {
+    max-width: none;
+  }
+
+  .bl .bl__count {
     margin-left: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bl-chip,
-  .bl-card__link {
+  .bl .bl-chip,
+  .bl .bl-card,
+  .bl .bl-card__link,
+  .bl .bl__search,
+  .bl .bl__select {
     transition: none;
   }
 }

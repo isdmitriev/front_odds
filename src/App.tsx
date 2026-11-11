@@ -8,7 +8,7 @@ import LiveTab from "./components/livePanel/LiveTab";
 import  NavBar  from "./components/MainMenu/NavBar";
 import {BetForm} from "./components/betTracker/BetForm";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
-import ValueBetsView from "./components/valueBets/valueBetsView";
+import ValueBetsView from "./components/ValueBetsScreen/ValueBetsView";
 import {RadixTabs} from "./components/sportsBook/sportsBookTab";
 import EventOddsPanel from "./components/eventOddsView/EventOddsPanel";
 import CalculatorsTab from "./components/calculators/CalculatorsTab";
@@ -19,7 +19,7 @@ import Login from "./components/auth/login/Login";
 import BetTrackerTab from "./components/betTracker/BetTrackerTab";
 import Landing from "./components/landing/Landing";
 import BestOddLiveView from "./components/livePanel/bestOddsLive/BestOddLiveView";
-
+import SportsBookScreenView from "./components/SportsBookScreen/SportsBookScreenView";
 import LiveOddsPanel from "./components/livePanel/liveOdds/LiveOddsPanel";
 import ArbitrageView from "./components/arbitrages/ArbitragesView";
 import CricketTournaments from "./components/sharpApi/TournamentsView/CricketTournaments";
@@ -28,6 +28,7 @@ import CricketTeamsView from "./components/sportmonks/CricketTeamsView";
 import CricketTeamPlayersView from "./components/sportmonks/CricketTeamPlayersView";
 import CricketTab from "./components/CricketTab/CricketTab";
 import TeamPlayersView from "./components/CricketTab/TeamPlayers/TeamPlayersView";
+import BestOddsView from "./components/sportsBook/bestOdds/bestOddsView";
 function App() {
 
     return (
@@ -42,6 +43,7 @@ function App() {
                         <Route path="/landing" element={<Landing/>}/>
                         <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
+                        <Route path="/best-odds-view" element={<BestOddsView/>}/>
                         <Route path="/login" element={<Login/>}/>
                         <Route path="/live-tab/*" element={<LiveTab/>}/>
                         <Route path="/live-best" element={<BestOddLiveView/>}/>
@@ -75,7 +77,7 @@ function App() {
                         />
                         <Route
                             path="/sportsbooks"
-                            element={<RadixTabs/>
+                            element={<SportsBookScreenView/>
 
                             }
                         />

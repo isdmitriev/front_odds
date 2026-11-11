@@ -1,21 +1,32 @@
-/* Коэффициенты по событию. Светлая тема, единая с остальными экранами. */
+/* Коэффициенты по событию — тёмная тема.
+   Цвета сняты со скрина (фон #0f181f, ячейки #1d2f41, лучшая цена — зелёная),
+   отступы и элементы — как у остальных компонентов (карточки, калькуляторы, навбар).
+   Классы прежние: EventOddsTable.tsx не меняется. */
 
 .eo {
-  --eo-border: #e2e8f0;
-  --eo-border-strong: #cbd5e1;
-  --eo-text: #0f172a;
-  --eo-muted: #64748b;
-  --eo-bg: #ffffff;
-  --eo-bg-alt: #f8fafc;
-  --eo-accent: #047857;
-  --eo-accent-bg: #ecfdf5;
-  --eo-accent-line: #a7f3d0;
+  --eo-bg: #0f181f;            /* карточки блоков */
+  --eo-bg-head: #121d26;       /* шапка рынка */
+  --eo-cell: #1d2f41;          /* ячейка с ценой */
+  --eo-cell-hover: #243a50;
+  --eo-border: #25394d;        /* рамки и разделители */
+  --eo-border-strong: #374a5c;
+  --eo-text: #ffffff;
+  --eo-text-soft: #e6e9ee;
+  --eo-head: #c3c5c7;          /* заголовки колонок */
+  --eo-muted: #8b95a5;
+  --eo-best: #578830;          /* лучшая цена */
+  --eo-best-line: #7cc245;
+  --eo-best-hover: #63993a;
+  --eo-bet: #324e1c;           /* кнопка Bet */
+  --eo-bet-hover: #3e6123;
+  --eo-bet-text: #b5e08c;
+  --eo-tag: #0697cc;           /* бейдж Players */
+  --eo-focus: #8fb4ff;
 
   box-sizing: border-box;
   width: 100%;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 13px;
-  color: var(--eo-text);
+  color: var(--eo-text-soft);
 }
 
 .eo *,
@@ -30,11 +41,11 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px 16px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
   background: var(--eo-bg);
   border: 1px solid var(--eo-border);
-  border-radius: 10px;
-  margin-bottom: 12px;
+  border-radius: 6px;
 }
 
 .eo__head-top {
@@ -45,34 +56,41 @@
 }
 
 .eo__breadcrumb {
+  overflow: hidden;
+  color: var(--eo-muted);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--eo-muted);
-  overflow: hidden;
   text-overflow: ellipsis;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
+/* время — как бейдж времени в карточках матчей */
 .eo__time {
   flex: 0 0 auto;
+  padding: 3px 8px;
+  border: 1px solid var(--eo-border-strong);
+  border-radius: 6px;
+  background: var(--eo-cell);
+  color: var(--eo-text-soft);
   font-size: 12px;
-  color: var(--eo-muted);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .eo__event {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 650;
+  margin: 2px 0 0;
+  color: var(--eo-text);
+  font-size: 20px;
+  font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
 
 .eo__updated {
-  font-size: 11px;
   color: var(--eo-muted);
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -83,38 +101,59 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  background: var(--eo-bg);
-  border: 1px solid var(--eo-border);
-  border-radius: 10px;
+  padding: 10px 18px;
   margin-bottom: 12px;
-}
-
-.eo__search {
-  font: inherit;
-  font-size: 13px;
-  color: var(--eo-text);
   background: var(--eo-bg);
   border: 1px solid var(--eo-border);
   border-radius: 6px;
-  padding: 6px 10px;
-  flex: 1 1 200px;
-  min-width: 180px;
-  max-width: 280px;
 }
 
-.eo__search:focus-visible,
+/* поле поиска — как поля в калькуляторах */
+.eo__search {
+  flex: 1 1 200px;
+  min-width: 180px;
+  max-width: 300px;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border: 1px solid var(--eo-border);
+  border-radius: 999px;
+  background: var(--eo-cell)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b95a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m21 21-6-6'/%3E%3C/svg%3E")
+    no-repeat 12px center;
+  color: var(--eo-text-soft);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.15s ease;
+}
+
+.eo__search::placeholder {
+  color: var(--eo-muted);
+}
+
+.eo__search:hover {
+  border-color: var(--eo-border-strong);
+}
+
+.eo__search:focus {
+  outline: none;
+  border-color: var(--eo-focus);
+}
+
+.eo__search::-webkit-search-cancel-button {
+  filter: invert(0.7);
+}
+
 .eo-market__more:focus-visible,
 .eo-bet:focus-visible {
-  outline: 2px solid var(--eo-text);
+  outline: 2px solid var(--eo-focus);
   outline-offset: 2px;
 }
 
 .eo__count {
   margin-left: auto;
+  color: var(--eo-muted);
   font-size: 12px;
   font-weight: 600;
-  color: var(--eo-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -122,51 +161,54 @@
 /* ─── блок рынка ─── */
 
 .eo-market {
+  margin-bottom: 12px;
+  overflow: hidden;
   background: var(--eo-bg);
   border: 1px solid var(--eo-border);
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 12px;
+  border-radius: 6px;
 }
 
 .eo-market__head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  padding: 12px 16px;
-  background: var(--eo-bg-alt);
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--eo-bg-head);
   border-bottom: 1px solid var(--eo-border);
 }
 
 .eo-market__name {
   margin: 0;
-  font-size: 14px;
-  font-weight: 650;
+  color: var(--eo-text);
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .eo-market__meta {
+  color: var(--eo-muted);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--eo-muted);
 }
 
+/* бейдж — в цвет бейджа над Kalshi */
 .eo-market__tag {
   margin-left: auto;
+  padding: 1px 8px;
+  border: 1px solid var(--eo-tag);
+  border-radius: 999px;
+  background: rgba(6, 151, 204, 0.14);
+  color: #8fd8f5;
   font-size: 11px;
   font-weight: 700;
-  color: var(--eo-accent);
-  background: var(--eo-accent-bg);
-  border: 1px solid var(--eo-accent-line);
-  border-radius: 999px;
-  padding: 1px 8px;
   white-space: nowrap;
 }
 
 .eo-market__scroll {
   overflow-x: auto;
+  scrollbar-color: var(--eo-border-strong) transparent;
 }
 
 /* ─── таблица ─── */
@@ -178,121 +220,218 @@
 }
 
 .eo-th {
-  padding: 9px 12px;
+  padding: 12px 8px 10px;
   background: var(--eo-bg);
-  border-bottom: 1px solid var(--eo-border-strong);
-  text-align: left;
+  border-bottom: 1px solid var(--eo-border);
+  color: var(--eo-head);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
+  text-align: left;
   text-transform: uppercase;
-  color: var(--eo-muted);
+  vertical-align: bottom;
 }
 
 .eo-th--num {
-  text-align: right;
+  text-align: center;
 }
 
 .eo-th--best {
-  color: var(--eo-accent);
-  background: var(--eo-accent-bg);
+  color: var(--eo-best-line);
 }
 
 .eo-th--outcome {
   position: sticky;
   left: 0;
-  z-index: 1;
-  min-width: 160px;
+  z-index: 2;
+  min-width: 170px;
+  padding-left: 18px;
 }
 
+/* --eo-gap — отступ плитки от верха ячейки; у первой строки больше */
 .eo-tr {
-  border-bottom: 1px solid var(--eo-border);
+  --eo-gap: 4px;
 }
 
-.eo-tr:last-child {
-  border-bottom: 0;
+.eo-tr:first-child {
+  --eo-gap: 10px;
 }
 
-.eo-tr:hover .eo-td {
-  background: var(--eo-bg-alt);
+.eo-tr:last-child .eo-td {
+  padding-bottom: 10px;
 }
 
 .eo-td {
-  padding: 8px 12px;
-  vertical-align: middle;
+  padding: var(--eo-gap) 4px 4px;
+  vertical-align: top;
   background: var(--eo-bg);
 }
 
+/* название исхода — по центру плитки с ценой */
 .eo-td--outcome {
   position: sticky;
   left: 0;
   z-index: 1;
+  min-width: 170px;
+  padding: calc(var(--eo-gap) + 11px) 12px 4px 18px;
+  color: var(--eo-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
   text-align: left;
-  font-weight: 600;
-  border-right: 1px solid var(--eo-border);
+  white-space: normal;
+  /* тень у закреплённой колонки при горизонтальной прокрутке */
+  box-shadow: 8px 0 8px -8px rgba(0, 0, 0, 0.6);
 }
 
+/* Best и Avg: плитка рисуется псевдоэлементом высотой 40px,
+   чтобы не растягиваться на всю высоту строки с кнопками */
 .eo-td--num {
-  text-align: right;
+  position: relative;
+  isolation: isolate;
+  min-width: 76px;
+  padding: calc(var(--eo-gap) + 12px) 14px 4px;
+  background: var(--eo-bg);
+  color: var(--eo-text);
+  font-size: 14px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
+}
+
+.eo-td--num::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: var(--eo-gap);
+  left: 4px;
+  right: 4px;
+  height: 40px;
+  border-radius: 6px;
+  background: var(--eo-cell);
+  box-shadow: inset 0 0 0 1px var(--eo-border);
+  transition: background-color 0.15s ease;
+}
+
+.eo-tr:hover .eo-td--num::before {
+  background: var(--eo-cell-hover);
 }
 
 .eo-td--muted {
-  color: var(--eo-muted);
+  color: var(--eo-text-soft);
 }
 
 .eo-td--best {
   font-weight: 700;
-  color: var(--eo-accent);
-  background: var(--eo-accent-bg);
 }
 
-.eo-tr:hover .eo-td--best {
-  background: #d1fae5;
+.eo-td--best::before,
+.eo-tr:hover .eo-td--best::before {
+  background: var(--eo-best);
+  box-shadow: inset 0 0 0 1px var(--eo-best-line);
 }
 
 .eo-td--empty {
-  text-align: right;
+  padding-top: calc(var(--eo-gap) + 12px);
   color: var(--eo-border-strong);
+  line-height: 16px;
+  text-align: center;
 }
 
 /* ─── цена букмекера ─── */
 
 .eo-td--book {
-  text-align: right;
-  min-width: 92px;
+  min-width: 132px;
+  white-space: normal; /* чтобы кнопки переносились в сетку 2×2 */
 }
 
 .eo-price {
   display: block;
+  padding: 12px 10px;
+  border-radius: 6px;
+  background: var(--eo-cell);
+  box-shadow: inset 0 0 0 1px var(--eo-border);
+  color: var(--eo-text);
+  font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
+  transition: background-color 0.15s ease;
 }
 
-.eo-td--top .eo-price {
-  color: var(--eo-accent);
+.eo-tr:hover .eo-price {
+  background: var(--eo-cell-hover);
+}
+
+.eo-td--top .eo-price,
+.eo-tr:hover .eo-td--top .eo-price {
+  background: var(--eo-best);
+  box-shadow: inset 0 0 0 1px var(--eo-best-line);
   font-weight: 700;
 }
 
+/* кнопки под ценой — сеткой 2×2: Bet | Kelly, EV | Link */
 .eo-bet {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(50% - 2px);
+  height: 26px;
   margin-top: 4px;
-  text-align: center;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--eo-cell);
+  box-shadow: inset 0 0 0 1px var(--eo-border);
+  color: #c9d1dc;
+  font: inherit;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--eo-accent);
+  line-height: 1;
   text-decoration: none;
-  background: var(--eo-accent-bg);
-  border: 1px solid var(--eo-accent-line);
-  border-radius: 5px;
-  padding: 3px 8px;
-  transition: background 0.15s ease;
+  text-transform: uppercase;
+  vertical-align: top;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .eo-bet:hover {
-  background: #d1fae5;
+  background: var(--eo-cell-hover);
+  color: var(--eo-text);
+}
+
+/* левая колонка сетки (порядок: цена, Bet, Kelly, EV, Link) */
+.eo-td--book > .eo-bet:nth-child(even) {
+  margin-right: 4px;
+}
+
+/* Bet — зелёная, как кнопки BET на скрине */
+.eo-td--book > .eo-bet:nth-child(2) {
+  background: var(--eo-bet);
+  box-shadow: none;
+  color: var(--eo-bet-text);
+}
+
+.eo-td--book > .eo-bet:nth-child(2):hover {
+  background: var(--eo-bet-hover);
+  color: #d4f2b6;
+}
+
+/* Link без купона — неактивный вид */
+.eo-td--book > button.eo-bet {
+  width: calc(50% - 2px) !important;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--eo-border);
+  color: var(--eo-muted);
+  opacity: 0.55;
+  cursor: default !important;
+}
+
+.eo-td--book > button.eo-bet:hover {
+  background: transparent;
+  color: var(--eo-muted);
 }
 
 /* ─── прочее ─── */
@@ -300,30 +439,31 @@
 .eo-market__more {
   display: block;
   width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-top: 1px solid var(--eo-border);
+  background: var(--eo-bg-head);
+  color: var(--eo-muted);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
-  color: var(--eo-muted);
-  background: var(--eo-bg-alt);
-  border: 0;
-  border-top: 1px solid var(--eo-border);
-  padding: 9px 12px;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .eo-market__more:hover {
+  background: var(--eo-cell);
   color: var(--eo-text);
 }
 
 .eo__empty {
   margin: 0;
   padding: 32px 16px;
-  text-align: center;
-  color: var(--eo-muted);
   background: var(--eo-bg);
   border: 1px solid var(--eo-border);
-  border-radius: 10px;
+  border-radius: 6px;
+  color: var(--eo-muted);
+  text-align: center;
 }
 
 @media (max-width: 640px) {
@@ -333,18 +473,39 @@
     padding: 10px 12px;
   }
 
+  .eo__event {
+    font-size: 17px;
+  }
+
+  .eo__search {
+    max-width: none;
+  }
+
   .eo__count {
     margin-left: 0;
   }
 
-  .eo-th--outcome {
-    min-width: 130px;
+  .eo-th--outcome,
+  .eo-td--outcome {
+    min-width: 120px;
+    padding-left: 12px;
+  }
+
+  .eo-td--outcome {
+    font-size: 13px;
+  }
+
+  .eo-td--book {
+    min-width: 116px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .eo-bet,
-  .eo-market__more {
+  .eo-price,
+  .eo-td--num::before,
+  .eo-market__more,
+  .eo__search {
     transition: none;
   }
 }
