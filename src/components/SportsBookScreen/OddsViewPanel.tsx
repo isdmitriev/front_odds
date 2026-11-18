@@ -1,6 +1,6 @@
 import OddsDataResponse from "../../common/odds/OddsDataResponse";
 import MainOddsView from "./MainOddsView/MainOddsView";
-
+import TotalsOddsView from "./TotalOddsView/TotalsOddsView";
 
 interface Props {
     odds: OddsDataResponse | null; // Разрешаем null, если данных еще нет
@@ -18,6 +18,13 @@ export default function OddsViewPanel({ odds }: Props) {
                 <MainOddsView games={odds.main_odds ?? []} />
             </div>
         );
+        
+    }
+    if (odds.market_type === "totals") {
+        return(<div>
+            <TotalsOddsView games={odds.totals ??[]}/>
+        </div>);
+        
     }
 
     // Вместо рекурсии возвращаем null или другой компонент для иных типов рынков

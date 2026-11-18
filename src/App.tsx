@@ -5,7 +5,7 @@ import './app.css';
 import ErrorView from "./components/errorPage/ErrorView";
 // import NavBar from "./components/NavBar/NavBar";
 import LiveTab from "./components/livePanel/LiveTab";
-import  NavBar  from "./components/MainMenu/NavBar";
+import NavBar from "./components/MainMenu/NavBar";
 import {BetForm} from "./components/betTracker/BetForm";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
 import ValueBetsView from "./components/ValueBetsScreen/ValueBetsView";
@@ -21,7 +21,7 @@ import Landing from "./components/landing/Landing";
 import BestOddLiveView from "./components/livePanel/bestOddsLive/BestOddLiveView";
 import SportsBookScreenView from "./components/SportsBookScreen/SportsBookScreenView";
 import LiveOddsPanel from "./components/livePanel/liveOdds/LiveOddsPanel";
-import ArbitrageView from "./components/arbitrages/ArbitragesView";
+import ValueBetLinesView from "./components/ValueBetsScreen/ValueBetLinesScreen/ValubetLinesView";
 import CricketTournaments from "./components/sharpApi/TournamentsView/CricketTournaments";
 import CricketEvents from "./components/sharpApi/EventsView/CricketEvents";
 import CricketTeamsView from "./components/sportmonks/CricketTeamsView";
@@ -29,6 +29,10 @@ import CricketTeamPlayersView from "./components/sportmonks/CricketTeamPlayersVi
 import CricketTab from "./components/CricketTab/CricketTab";
 import TeamPlayersView from "./components/CricketTab/TeamPlayers/TeamPlayersView";
 import BestOddsView from "./components/sportsBook/bestOdds/bestOddsView";
+import ArbitragesViewPanel from "./components/ArbitragesScreen/ArbitragesViewPanel";
+import ArbitrageBetViewPanel from "./components/ArbitragesScreen/ArbitragebetVievPanel/ArbitrageBetViewPanel";
+import ArbitrageBetCalculator from "./components/calculators/ArbitrageBet/ArbitrageBetCalculator";
+
 function App() {
 
     return (
@@ -44,6 +48,7 @@ function App() {
                         <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
                         <Route path="/best-odds-view" element={<BestOddsView/>}/>
+                        <Route path="/value-bet-lines/:fixture_id/:selection_config" element={<ValueBetLinesView/>}/>
                         <Route path="/login" element={<Login/>}/>
                         <Route path="/live-tab/*" element={<LiveTab/>}/>
                         <Route path="/live-best" element={<BestOddLiveView/>}/>
@@ -65,7 +70,19 @@ function App() {
                         />
                         <Route
                             path="/arbitrage"
-                            element={<ArbitrageView/>}
+                            element={<ArbitragesViewPanel/>}
+
+
+                        />
+                        <Route
+                            path="/arbitrage/bet-view/:selection_config"
+                            element={<ArbitrageBetViewPanel/>}
+
+
+                        />
+                        <Route
+                            path="/calculators/arbitrage-bet/:arbitrage_id"
+                            element={<ArbitrageBetCalculator/>}
 
 
                         />

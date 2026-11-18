@@ -10,7 +10,7 @@ import CricketTeamsResponse from "./sportmonks/CricketTeamsResponse";
 import TournamentGameResponse, {GamesResponse} from "./TournamentGameResponse";
 import {MarketConfig} from "../components/SportsBookScreen/SportsBookScreenView";
 import OddsDataResponse from "./odds/OddsDataResponse";
-
+import ValueBetOddsLinesResponse from "./ValueBetLines";
 export interface LoginResponse {
     token: string;
     status: number;
@@ -351,6 +351,33 @@ export default class HttpClient {
         return response.statusText;
 
 
+    }
+    async getValueBetLinesResponse(selectionConfig:string):Promise<ValueBetOddsLinesResponse|null>{
+        try{
+            const url = new URL(`${this.API_BASE_URL}/odds/value-bet-odds-lines`);
+            url.searchParams.append('bet_selection_config', String(selectionConfig));
+            const response = await fetch(
+                url.toString(),
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "ngrok-skip-browser-warning": "true",
+                    },
+                }
+            );
+            if (response.status === 200) {
+                const data: ValueBetOddsLinesResponse = await response.json();
+                return data as ValueBetOddsLinesResponse;
+            }
+            return null;
+
+
+
+        }
+        catch (error) {
+            return null;
+
+        }
     }
 
 

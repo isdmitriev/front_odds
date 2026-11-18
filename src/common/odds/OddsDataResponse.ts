@@ -17,7 +17,34 @@ export interface MainOddsData {
     polymarket_away_price?: number | null;
 }
 
+export interface TotalOddData {
+    line: number;
+    best_over_price: number;
+    best_under_price: number;
+    avg_over_price: number;
+    avg_under_price: number;
+    best_over_book: string;
+    best_under_book: string;
+    best_over_book_link: string | null; // в Python нет значения по умолчанию, поле обязательное, но может быть null
+    best_under_book_link: string | null;
+
+    polymarket_over_price?: number | null;
+    polymarket_under_price?: number | null;
+}
+
+export interface TotalOddsData {
+    fixture_id: string;
+    home_team: string;
+    away_team: string;
+    event_name: string;
+    start_time: string; // ISO 8601
+
+    totals?: TotalOddData[]; // в Python по умолчанию []
+}
+
 export default interface OddsDataResponse {
     market_type: string;
     main_odds?: MainOddsData[] | null;
+    totals: TotalOddsData[]|null;
+
 }

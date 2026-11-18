@@ -17,6 +17,7 @@ const TABS: CalcTab[] = [
     { label: 'Kelly Calculator', path: '/calculators/kelly', title: 'Kelly Criterion Calculator for Sports Betting' },
     { label: 'Expected Value Calculator', path: '/calculators/expectedValue', title: 'Expected Value (EV) Calculator for Sports Betting' },
     { label: 'No-Vig Fair Odds Calculator', path: '/calculators/noVig', title: 'No-Vig Fair Odds Calculator' },
+    { label: 'Arbitrage Calculator', path: '/calculators/arbitrage', title: 'Arbitrage Calculator' },
     { label: 'Parlay Calculator', path: '/calculators/parlays', title: 'Parlay Calculator', end: true },
     { label: 'Best Parlays', path: '/calculators/parlays/best', title: 'Best Parlays' },
 ];

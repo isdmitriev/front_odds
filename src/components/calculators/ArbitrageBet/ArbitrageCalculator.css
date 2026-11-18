@@ -1,0 +1,291 @@
+/* ===== Калькулятор вилки — дополняет ValueBets.css и ArbitrageLines.css ===== */
+
+.arc-page {
+    padding-bottom: 24px;
+}
+
+.arc-card {
+    padding: 24px;
+}
+
+/* ---------- Header ---------- */
+
+.arc-head {
+    margin-bottom: 24px;
+}
+
+.arc-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.arc-sub {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    color: var(--vb-muted);
+    font-size: 14px;
+}
+
+/* ---------- Grid ---------- */
+
+.arc-grid {
+    display: grid;
+    align-items: center;
+    gap: 14px 16px;
+}
+
+.arc-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.arc-book {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.arc-book .vb-book__logo {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.arc-book__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.arc-book__selection {
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.arc-book__name {
+    color: var(--vb-muted);
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- Inputs ---------- */
+
+.arc-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    background: #1c2833;
+    border: 1px solid #2c3a47;
+    border-radius: 6px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s;
+    cursor: text;
+}
+
+.arc-input:focus-within {
+    border-color: var(--vb-blue);
+}
+
+.arc-input--error {
+    border-color: rgba(229, 72, 77, 0.6);
+}
+
+.arc-input input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--vb-text);
+    font: inherit;
+}
+
+.arc-input__cur {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #8a939b;
+    color: #1c2833;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.arc-input--readonly {
+    background: #18222b;
+    color: var(--vb-dim);
+    cursor: default;
+}
+
+.arc-input--readonly .arc-input__cur {
+    background: #5b656e;
+}
+
+.arc-profit {
+    padding-left: 2px;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.arc-profit__pct {
+    color: var(--vb-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.arc-pos {
+    color: var(--vb-green);
+}
+
+.arc-neg {
+    color: #e5484d;
+}
+
+/* ---------- Footer ---------- */
+
+.arc-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--vb-border);
+}
+
+.arc-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--vb-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.arc-switch__track {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: #2c3a47;
+    transition: background 0.15s;
+}
+
+.arc-switch__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.15s;
+}
+
+.arc-switch--on {
+    color: var(--vb-text);
+}
+
+.arc-switch--on .arc-switch__track {
+    background: var(--vb-blue);
+}
+
+.arc-switch--on .arc-switch__thumb {
+    transform: translateX(16px);
+}
+
+.arc-totals {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+}
+
+.arc-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.arc-stat__label {
+    color: var(--vb-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.arc-stat__value {
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.arc-divider {
+    align-self: stretch;
+    width: 1px;
+    background: var(--vb-border);
+}
+
+/* ---------- Actions ---------- */
+
+.arc-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.arc-btn {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.arc-btn--ghost {
+    background: transparent;
+    border: 1px solid var(--vb-border);
+    color: var(--vb-muted);
+}
+
+.arc-btn--ghost:hover {
+    border-color: var(--vb-border-strong);
+    color: var(--vb-text);
+}
+
+.arc-btn--primary {
+    background: #18a3e0;
+    border: 1px solid #18a3e0;
+    color: #fff;
+}
+
+.arc-btn--primary:hover:not(:disabled) {
+    background: #2bb2ec;
+}
+
+.arc-btn--primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

@@ -7,12 +7,14 @@ export type EventOddEV = ValueBetsResponse["odds_list"][number];
 /*  Настройки                                                         */
 /* ------------------------------------------------------------------ */
 
-/** ev и true_prob_1xbet приходят долей (0.3555 → 35.55%). Если бэкенд отдаёт проценты — поставьте false. */
-export const VALUES_ARE_FRACTIONS =false;
+/** ev приходит долей (0.3555 → 35.55%)? Если бэкенд отдаёт уже проценты (35.55) — false. */
+export const EV_IS_FRACTION = false;
+/** true_prob_1xbet приходит долей (0.48 → 48%)? Если уже проценты (48) — false. */
+export const PROB_IS_FRACTION = true;
 
 /** Путь для ссылки на event_name. TODO: пропишите реальный путь selection_config. */
 export function getEventPath(bet: EventOddEV): string {
-    return `/selection_config/${encodeURIComponent(bet.fixture_id)}`;
+    return `/value-bet-lines/${bet.fixture_id}/${bet.selection_config??""}`;
 }
 
 /** market_kind, у которых линию не показываем. Пусто — линия показывается всегда, когда она не null. */
@@ -20,11 +22,11 @@ export const NO_LINE_MARKETS = new Set<string>([]);
 
 /* ------------------------------------------------------------------ */
 
-const toPercent = (v: number) => (VALUES_ARE_FRACTIONS ? v * 100 : v);
+const evPercent = (v: number) => (EV_IS_FRACTION ? v * 100 : v);
 
-export const formatEv = (ev: number) => `${toPercent(ev).toFixed(2)}%`;
-export const probPercent = (p: number) => toPercent(p);
-export const formatProb = (p: number) => `${Math.round(toPercent(p))}%`;
+export const formatEv = (ev: number) => `${evPercent(ev).toFixed(2)}%`;
+export const probPercent = (p: number) => (PROB_IS_FRACTION ? p * 100 : p);
+export const formatProb = (p: number) => `${Math.round(probPercent(p))}%`;
 export const formatOdds = (price: number) => price.toFixed(2);
 
 export function hasLine(bet: EventOddEV): boolean {

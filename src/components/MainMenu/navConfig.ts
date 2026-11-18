@@ -10,6 +10,7 @@ import {
     IconTools,
     IconTournament,
     IconHome,
+    IconReceipt2,
 } from '@tabler/icons-react';
 
 export type NavIcon = ComponentType<{ size?: number | string; stroke?: number | string; className?: string }>;
@@ -35,6 +36,7 @@ export type NavItem = NavLinkItem | NavGroupItem;
 export const NAV_ITEMS: NavLinkItem[] = [
     { label: 'Positive EV', to: '/positive-ev', icon: IconDice },
     { label: 'Arbitrage', to: '/arbitrage', icon: IconZoomMoney },
+    { label: 'Parlay Builder', to: '/parlay-builder', icon: IconReceipt2 },
     { label: 'Sportsbook Screen', to: '/sportsbooks', icon: IconTable },
     { label: 'Cricket', to: '/cricket', icon: IconCricket },
     { label: 'Calculators', to: '/calculators', icon: IconCalculator },

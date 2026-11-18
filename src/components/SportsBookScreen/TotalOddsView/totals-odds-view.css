@@ -1,0 +1,285 @@
+/* Тоталы по матчам. Цвета сняты со скрина:
+   шапка и пустые ячейки #09131e, главный блок #25394d,
+   блоки линий чередуются #25394d / #142230, разделители #374a5c.
+   Оформление — как у MainOddsView. */
+
+.tov {
+  --tov-head: #09131e;
+  --tov-blank: #09131e;
+  --tov-main: #25394d;
+  --tov-a: #25394d;
+  --tov-b: #142230;
+  --tov-line: #374a5c;
+  --tov-badge: #374a5c;
+  --tov-text: #ffffff;
+  --tov-muted: #9aa5b1;
+  --tov-dim: #8799ab;
+  --tov-focus: #8fb4ff;
+
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--tov-line);
+  border-radius: 4px;
+  color: var(--tov-text);
+}
+
+.tov__scroll {
+  overflow-x: auto;
+  scrollbar-color: var(--tov-line) transparent;
+}
+
+.tov__table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--tov-text);  /* таблицы не всегда наследуют цвет и шрифт */
+  font: inherit;
+}
+
+.tov__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- шапка ---------- */
+
+.tov__th {
+  height: 40px;
+  padding: 8px 10px;
+  background: var(--tov-head);
+  border-left: 1px solid var(--tov-line);
+  color: var(--tov-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tov__th:first-child {
+  border-left: 0;
+}
+
+.tov__th--date { width: 128px; }
+.tov__th--num  { width: 64px; }
+.tov__th--best { width: 190px; }
+.tov__th--avg  { width: 128px; }
+.tov__th--poly { width: 104px; }
+
+/* ---------- строки ---------- */
+
+.tov__td {
+  padding: 3px 10px;
+  border-left: 1px solid var(--tov-line);
+  font-size: 14px;
+  line-height: 20px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.tov__td:first-child {
+  border-left: 0;
+}
+
+.tov__tr--main .tov__td { background: var(--tov-main); }
+.tov__tr--a .tov__td    { background: var(--tov-a); }
+.tov__tr--b .tov__td    { background: var(--tov-b); }
+
+/* пустые ячейки под датой/#/командой у дополнительных линий */
+.tov__tr .tov__td--blank {
+  background: var(--tov-blank);
+}
+
+/* ячейки на две строки — явная правая граница, чтобы линия не пропадала */
+.tov__td[rowspan] {
+  border-right: 1px solid var(--tov-line);
+}
+
+/* линия между блоками линий */
+.tov__tr--over .tov__td {
+  border-top: 1px solid var(--tov-line);
+  padding-top: 5px;
+}
+
+.tov__tr--under .tov__td {
+  padding-bottom: 5px;
+}
+
+/* более заметная линия между матчами */
+.tov__game + .tov__game .tov__tr--first .tov__td {
+  border-top: 2px solid var(--tov-line);
+}
+
+/* ---------- дата ---------- */
+
+.tov__td--date {
+  text-align: center;
+}
+
+.tov__date {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--tov-dim);
+  border-radius: 999px;
+  background: var(--tov-badge);
+  color: var(--tov-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.tov__actions {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tov__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #e5e8ec;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tov__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* ---------- # и команда ---------- */
+
+.tov__td--num {
+  color: var(--tov-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.tov__td--team {
+  overflow: hidden;
+}
+
+.tov__team {
+  display: block;
+  overflow: hidden;
+  color: var(--tov-text);
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+.tov__team:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- коэффициенты ---------- */
+
+.tov__best,
+.tov__avg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tov__avg {
+  justify-content: space-between;
+}
+
+.tov__line {
+  color: var(--tov-text);
+  font-weight: 700;
+}
+
+.tov__slash {
+  color: var(--tov-muted);
+}
+
+.tov__price {
+  color: var(--tov-muted);
+}
+
+.tov__price--strong {
+  color: var(--tov-text);
+  font-weight: 700;
+}
+
+.tov__td--poly {
+  text-align: right;
+}
+
+.tov__dash {
+  color: var(--tov-dim);
+}
+
+td.tov__dash {
+  text-align: center;
+}
+
+/* бейдж букмекера — как в MainOddsView */
+.tov__book {
+  max-width: 64px;
+  margin-left: auto;
+  overflow: hidden;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d1dc;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tov__book--link {
+  background: #578830;
+  color: #fff;
+  transition: background-color 0.15s ease;
+}
+
+.tov__book--link:hover {
+  background: #63993a;
+}
+
+/* ---------- фокус и прочее ---------- */
+
+.tov__team:focus-visible,
+.tov__book--link:focus-visible,
+.tov__icon-btn:focus-visible {
+  outline: 2px solid var(--tov-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.tov__empty {
+  padding: 24px 16px;
+  border: 1px solid #374a5c;
+  border-radius: 4px;
+  background: #142230;
+  color: #9aa5b1;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tov__icon-btn,
+  .tov__book--link {
+    transition: none;
+  }
+}
