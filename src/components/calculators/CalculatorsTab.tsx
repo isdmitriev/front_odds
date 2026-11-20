@@ -3,6 +3,7 @@ import KellyCalculator from './KellyCalculator';
 import BestParlaysView from '../parlayBets/BestParlaysView';
 import EVCalculator from './expectedValue';
 import NoVigCalculator from './noVig/noVigCalculator';
+import LowHoldCalculator from "./LowHold/LowHoldCalculator";
 import './CalculatorTabs.css';
 
 type CalcTab = {
@@ -18,6 +19,7 @@ const TABS: CalcTab[] = [
     { label: 'Expected Value Calculator', path: '/calculators/expectedValue', title: 'Expected Value (EV) Calculator for Sports Betting' },
     { label: 'No-Vig Fair Odds Calculator', path: '/calculators/noVig', title: 'No-Vig Fair Odds Calculator' },
     { label: 'Arbitrage Calculator', path: '/calculators/arbitrage', title: 'Arbitrage Calculator' },
+    {label:'Low Hold Calculator', path: '/calculators/low-hold-calculator', title: 'Low Hold Calculator' },
     { label: 'Parlay Calculator', path: '/calculators/parlays', title: 'Parlay Calculator', end: true },
     { label: 'Best Parlays', path: '/calculators/parlays/best', title: 'Best Parlays' },
 ];
@@ -60,6 +62,7 @@ export default function CalculatorsTab() {
                     <Route path='kelly/:price/:fixture_id/:outcome_id/:bookmaker' element={<KellyCalculator/>}/>
                     <Route path='kelly/:price/:trueProb/:fixture_id/:outcome_id/:bookmaker' element={<KellyCalculator/>}/>
 
+                    <Route path='low-hold-calculator/:hold_id?' element={<LowHoldCalculator/>}/>
                     <Route path='expectedValue/:price?' element={<EVCalculator/>}/>
                     <Route path='expectedValue/:price/:fixture_id/:outcome_id/:bookmaker' element={<EVCalculator/>}/>
 

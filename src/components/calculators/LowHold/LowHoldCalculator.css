@@ -1,0 +1,409 @@
+/* ===== Калькулятор low hold — дополняет ValueBets.css (переменные берутся оттуда) ===== */
+
+.lhc-page {
+    padding-bottom: 24px;
+}
+
+.lhc-card {
+    padding: 24px;
+    background: var(--vb-surface);
+    border: 1px solid var(--vb-border);
+    border-radius: 10px;
+}
+
+.lhc-pos {
+    color: var(--vb-green);
+}
+
+.lhc-neg {
+    color: #e5484d;
+}
+
+/* ---------- Top bar ---------- */
+
+.lhc-topbar {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+}
+
+.lhc-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    padding: 0 12px 0 8px;
+    background: transparent;
+    border: 1px solid var(--vb-border);
+    border-radius: 8px;
+    color: var(--vb-muted);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.lhc-back:hover {
+    border-color: var(--vb-border-strong);
+    color: var(--vb-text);
+}
+
+/* ---------- Header ---------- */
+
+.lhc-head {
+    margin-bottom: 24px;
+}
+
+.lhc-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.lhc-sub {
+    margin-top: 4px;
+    color: var(--vb-muted);
+    font-size: 14px;
+}
+
+/* ---------- Grid ---------- */
+
+.lhc-grid {
+    display: grid;
+    align-items: center;
+    gap: 14px 16px;
+}
+
+.lhc-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lhc-label--top {
+    align-self: start;
+    padding-top: 2px;
+}
+
+.lhc-leghead {
+    align-self: start;
+    min-width: 0;
+}
+
+.lhc-leghead__selection {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.lhc-books {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.lhc-books__main {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    align-self: flex-start;
+    color: var(--vb-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lhc-books__main--link {
+    color: var(--vb-blue);
+    text-decoration: none;
+}
+
+.lhc-books__main--link:hover {
+    text-decoration: underline;
+}
+
+.lhc-books__alts {
+    color: var(--vb-muted);
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Inputs ---------- */
+
+.lhc-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    background: #1c2833;
+    border: 1px solid #2c3a47;
+    border-radius: 6px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s;
+    cursor: text;
+}
+
+.lhc-input:focus-within {
+    border-color: var(--vb-blue);
+}
+
+.lhc-input--error {
+    border-color: rgba(229, 72, 77, 0.6);
+}
+
+.lhc-input input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--vb-text);
+    font: inherit;
+}
+
+.lhc-input input::placeholder {
+    color: var(--vb-dim);
+}
+
+.lhc-input__cur {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #8a939b;
+    color: #1c2833;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.lhc-input--readonly {
+    background: #18222b;
+    color: var(--vb-dim);
+    cursor: default;
+}
+
+.lhc-input--readonly .lhc-input__cur {
+    background: #5b656e;
+}
+
+/* ---------- Footer ---------- */
+
+.lhc-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--vb-border);
+}
+
+.lhc-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--vb-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lhc-switch__track {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: #2c3a47;
+    transition: background 0.15s;
+}
+
+.lhc-switch__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.15s;
+}
+
+.lhc-switch--on {
+    color: var(--vb-text);
+}
+
+.lhc-switch--on .lhc-switch__track {
+    background: var(--vb-blue);
+}
+
+.lhc-switch--on .lhc-switch__thumb {
+    transform: translateX(16px);
+}
+
+.lhc-totals {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+}
+
+.lhc-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lhc-stat__label {
+    color: var(--vb-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.lhc-stat__value {
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.lhc-divider {
+    align-self: stretch;
+    width: 1px;
+    background: var(--vb-border);
+}
+
+/* ---------- Actions ---------- */
+
+.lhc-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.lhc-btn {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.lhc-btn--ghost {
+    background: transparent;
+    border: 1px solid var(--vb-border);
+    color: var(--vb-muted);
+}
+
+.lhc-btn--ghost:hover {
+    border-color: var(--vb-border-strong);
+    color: var(--vb-text);
+}
+
+.lhc-btn--primary {
+    background: #18a3e0;
+    border: 1px solid #18a3e0;
+    color: #fff;
+}
+
+.lhc-btn--primary:hover:not(:disabled) {
+    background: #2bb2ec;
+}
+
+.lhc-btn--primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* ---------- Simple calculator ---------- */
+
+.lhc-simple {
+    width: 340px;
+    max-width: 100%;
+    padding: 22px 24px;
+}
+
+.lhc-simple__row {
+    display: grid;
+    grid-template-columns: 1fr 92px 18px;
+    align-items: center;
+    column-gap: 12px;
+}
+
+.lhc-simple__row + .lhc-simple__row {
+    margin-top: 14px;
+}
+
+.lhc-simple__label {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.lhc-simple__input {
+    height: 40px;
+}
+
+.lhc-simple__remove {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--vb-dim);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lhc-simple__remove:hover {
+    color: var(--vb-text);
+}
+
+.lhc-simple__remove--none {
+    cursor: default;
+}
+
+.lhc-simple__add {
+    display: block;
+    margin: 12px 30px 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--vb-blue);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lhc-simple__result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    margin: 18px 30px 0 0;
+}
+
+.lhc-simple__hold {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.lhc-simple__note {
+    color: var(--vb-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}

@@ -12,6 +12,7 @@ import {
     IconHome,
     IconReceipt2,
 } from '@tabler/icons-react';
+import IconLowhold from './IconLowhold';
 
 export type NavIcon = ComponentType<{ size?: number | string; stroke?: number | string; className?: string }>;
 
@@ -36,7 +37,7 @@ export type NavItem = NavLinkItem | NavGroupItem;
 export const NAV_ITEMS: NavLinkItem[] = [
     { label: 'Positive EV', to: '/positive-ev', icon: IconDice },
     { label: 'Arbitrage', to: '/arbitrage', icon: IconZoomMoney },
-    { label: 'Parlay Builder', to: '/parlay-builder', icon: IconReceipt2 },
+    { label: 'Low Hold', to: '/lowhold', icon: IconLowhold },
     { label: 'Sportsbook Screen', to: '/sportsbooks', icon: IconTable },
     { label: 'Cricket', to: '/cricket', icon: IconCricket },
     { label: 'Calculators', to: '/calculators', icon: IconCalculator },
@@ -53,5 +54,6 @@ export const MORE_TOOLS: NavGroupItem = {
         { label: 'Tournaments', to: '/', match: ['/', '/tournament', '/odds'], icon: IconTournament },
         { label: 'Landing', to: '/landing', icon: IconHome },
         { label: 'Best Odds', to: '/best-odds-view', icon: IconHome },
+        { label: 'Parlay Builder', to: '/parlay-builder', icon: IconReceipt2 },
     ],
 };

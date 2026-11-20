@@ -11,10 +11,12 @@ import HttpClient from "../../common/HttpClient";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
 const CRICKET_TOURNAMENTS_URL = `${API_BASE_URL}/sharp-api/feed/tournaments/get-all`;
+const CRICKET_TOURNAMENTS_LIVE_URL = `${API_BASE_URL}/feed/tournaments/get-live`;
 
 export interface MarketConfig {
     market_config: string;
     league_id: string;
+    league_id_live: string;
     line_status: string;
 
 }
@@ -43,16 +45,18 @@ const LINE_STATUS_GROUPS: SelectGroup[] = [{
 const DEFAULT_VALUES: MarketConfig = {
     market_config: "",
     league_id: "",
+    league_id_live: "",
     line_status: "all",
 };
 
 
 export default function SportsBookScreenView() {
     const [tournaments, setTournaments] = useState<CricketTournament[]>([]);
+    const [liveTournaments, setLiveTournaments] = useState<CricketTournament[]>([]);
     const [searched, setSearched] = useState<MarketConfig | null>(null);
     const [oddsData, setOddsData] = useState<OddsDataResponse | null>(null);
 
-    const {control, handleSubmit, formState: {errors}} = useForm<MarketConfig>({
+    const {control, handleSubmit, setValue, clearErrors, formState: {errors}} = useForm<MarketConfig>({
         defaultValues: DEFAULT_VALUES,
     });
 
@@ -74,14 +78,39 @@ export default function SportsBookScreenView() {
 
             }
         }
+        async function getTournamentsLive() {
+            try {
+                const response = await fetch(CRICKET_TOURNAMENTS_LIVE_URL, {
+
+                    headers: {
+                        'Content-Type': 'application/json',
+
+                        'ngrok-skip-browser-warning': 'true',
+                    }
+                });
+                const data: CricketTournamentsResponse = await response.json();
+                setLiveTournaments(data.all_tournaments);
+            } catch (ex) {
+
+            }
+        }
 
         getTournaments();
+        getTournamentsLive();
 
     }, []);
 
     const leagueGroups = useMemo<SelectGroup[]>(() => [{
         items: tournaments.map(t => ({label: t.tournament_name, value: t.tournament_name})),
     }], [tournaments]);
+
+    const liveLeagueGroups = useMemo<SelectGroup[]>(() => [{
+        items: liveTournaments.map(t => ({label: t.tournament_name, value: t.tournament_name})),
+    }], [liveTournaments]);
+
+    // Должен быть выбран ровно один турнир: прематч или live.
+    const requireOneLeague = (_: string, values: MarketConfig) =>
+        !!values.league_id || !!values.league_id_live;
 
     const onSearch: SubmitHandler<MarketConfig> = async (values) => {
         console.log("search", values);
@@ -121,17 +150,45 @@ export default function SportsBookScreenView() {
                     <Controller
                         name="league_id"
                         control={control}
-                        rules={{required: true}}
+                        rules={{validate: requireOneLeague}}
                         render={({field, fieldState}) => (
                             <GroupedSelect
                                 groups={leagueGroups}
                                 value={field.value}
-                                onChange={field.onChange}
+                                onChange={(v) => {
+                                    field.onChange(v);
+                                    setValue("league_id_live", "");
+                                    clearErrors(["league_id", "league_id_live"]);
+                                }}
                                 onBlur={field.onBlur}
                                 placeholder="League"
                                 panelWidth={320}
                                 invalid={!!fieldState.error}
                                 emptyText="Турниры не загружены"
+                            />
+                        )}
+                    />
+                </div>
+
+                <div className="sb-field sb-field-league">
+                    <Controller
+                        name="league_id_live"
+                        control={control}
+                        rules={{validate: requireOneLeague}}
+                        render={({field, fieldState}) => (
+                            <GroupedSelect
+                                groups={liveLeagueGroups}
+                                value={field.value}
+                                onChange={(v) => {
+                                    field.onChange(v);
+                                    setValue("league_id", "");
+                                    clearErrors(["league_id", "league_id_live"]);
+                                }}
+                                onBlur={field.onBlur}
+                                placeholder="Live League"
+                                panelWidth={320}
+                                invalid={!!fieldState.error}
+                                emptyText="Live-турниры не загружены"
                             />
                         )}
                     />
@@ -158,7 +215,7 @@ export default function SportsBookScreenView() {
                 <button type="submit" className="sb-search">Search</button>
             </form>
 
-            {(errors.market_config || errors.league_id || errors.line_status) && (
+            {(errors.market_config || errors.league_id || errors.league_id_live || errors.line_status) && (
                 <p className="sb-error">Choose intresting data and send Search</p>
             )}
 

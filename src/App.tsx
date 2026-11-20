@@ -32,6 +32,8 @@ import BestOddsView from "./components/sportsBook/bestOdds/bestOddsView";
 import ArbitragesViewPanel from "./components/ArbitragesScreen/ArbitragesViewPanel";
 import ArbitrageBetViewPanel from "./components/ArbitragesScreen/ArbitragebetVievPanel/ArbitrageBetViewPanel";
 import ArbitrageBetCalculator from "./components/calculators/ArbitrageBet/ArbitrageBetCalculator";
+import LowHoldsView from "./components/LowholdsScreen/LowHoldsView";
+import LowHoldBetView from "./components/LowholdsScreen/LowHoldBetViewPanel/LowHoldBetView";
 
 function App() {
 
@@ -45,6 +47,8 @@ function App() {
                         <Route path="/" element={<CricketTab/>}/>
                         <Route path="cricket/*" element={<CricketTab/>}/>
                         <Route path="/landing" element={<Landing/>}/>
+                        <Route path="/lowhold" element={<LowHoldsView/>}/>
+                        <Route path={"/low-hold-lines/:fixture_id/:selection_config"} element={<LowHoldBetView/>}/>
                         <Route path="/error" element={<ErrorView/>}/>
                         <Route path="/register" element={<RegisterForm/>}/>
                         <Route path="/best-odds-view" element={<BestOddsView/>}/>

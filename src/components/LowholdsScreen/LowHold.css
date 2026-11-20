@@ -1,0 +1,185 @@
+/* ===== Low Hold — дополняет ValueBets.css и Arbitrage.css ===== */
+
+/* ---------- Toolbar ---------- */
+
+.lh-credit {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    color: var(--vb-muted);
+}
+
+.lh-credit select {
+    width: 196px;
+    height: 100%;
+    padding: 0 34px 0 14px;
+    background: var(--vb-surface-3);
+    border: 1px solid var(--vb-border);
+    border-radius: 8px;
+    color: var(--vb-muted);
+    font: inherit;
+    font-size: 12px;
+    outline: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    text-overflow: ellipsis;
+}
+
+.lh-credit select:hover,
+.lh-credit select:focus {
+    border-color: var(--vb-border-strong);
+}
+
+.lh-credit select option {
+    background: var(--vb-surface);
+    color: var(--vb-text);
+}
+
+.lh-credit svg {
+    position: absolute;
+    right: 12px;
+    pointer-events: none;
+}
+
+.lh-credit--active select {
+    border-color: var(--vb-blue);
+    color: var(--vb-text);
+}
+
+.lh-search {
+    width: 150px;
+}
+
+/* ---------- Card ---------- */
+
+.lh-hold {
+    color: var(--vb-green);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.lh-hold--high {
+    color: var(--vb-amber);
+}
+
+/* ---------- Legs ---------- */
+
+.lh-leg {
+    display: grid;
+    grid-template-columns: 1fr 76px;
+    align-items: center;
+    column-gap: 10px;
+    padding: 0 10px 0 0;
+}
+
+.lh-leg + .lh-leg {
+    border-top: 1px solid var(--vb-border);
+}
+
+.lh-leg__main {
+    display: grid;
+    grid-template-columns: 1fr 72px 44px 84px;
+    align-items: center;
+    column-gap: 12px;
+    min-height: 56px;
+    padding: 8px 0 8px 12px;
+    border-radius: 5px;
+    color: var(--vb-text);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.lh-leg__main:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.lh-leg__selection {
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.lh-leg__main:hover .lh-leg__selection {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.lh-leg__stake {
+    font-size: 15px;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.lh-leg__price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.lh-leg__odds {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.lh-leg__liq {
+    color: var(--vb-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.lh-leg__bet--none {
+    display: block;
+    height: 34px;
+}
+
+/* ---------- Book icon ---------- */
+
+.lh-book {
+    position: relative;
+    display: inline-flex;
+    justify-self: center;
+}
+
+.lh-book__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.lh-book__logo--img {
+    display: block;
+    object-fit: contain;
+    background: #fff;
+    padding: 2px;
+}
+
+.lh-book__alts {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+    min-width: 18px;
+    height: 16px;
+    padding: 0 4px;
+    border: 1px solid var(--vb-surface-2);
+    border-radius: 8px;
+    background: #5b656e;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+}
