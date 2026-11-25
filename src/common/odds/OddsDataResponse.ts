@@ -1,3 +1,6 @@
+import PlayerOddsdata from "./PlayerOdds";
+import PlayerTotalOddsData from "./PlayerTotalsOdds";
+
 export interface MainOddsData {
     fixture_id: string;
     home_team: string;
@@ -10,6 +13,7 @@ export interface MainOddsData {
     away_avg_price: number;
     home_max_book: string;
     away_max_book: string;
+    table_name?: string|null;
     home_max_link?: string | null;
     away_max_link?: string | null;
 
@@ -37,7 +41,12 @@ export interface TotalOddsData {
     home_team: string;
     away_team: string;
     event_name: string;
-    start_time: string; // ISO 8601
+    table_name: string;
+    start_time: string;
+    total_type: string;
+    team_name?: string;
+    player_name?: string;
+    // ISO 8601
 
     totals?: TotalOddData[]; // в Python по умолчанию []
 }
@@ -45,6 +54,8 @@ export interface TotalOddsData {
 export default interface OddsDataResponse {
     market_type: string;
     main_odds?: MainOddsData[] | null;
-    totals: TotalOddsData[]|null;
+    totals: TotalOddsData[] | null;
+    player_odds:PlayerOddsdata[]|null;
+    player_totals:PlayerTotalOddsData[]|null;
 
 }

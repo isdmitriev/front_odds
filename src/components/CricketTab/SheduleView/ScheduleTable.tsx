@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {CricketGame} from "../../../common/SheduleResponse";
+import ScheduleDatePicker, { toYmd } from './ScheduleDatePicker';
 import './schedule-table.css';
 
 type Props = {
@@ -26,6 +27,8 @@ export default function ScheduleTable({
     // фильтр лиги хранится в URL: /cricket/schedule?league=123
     const [searchParams, setSearchParams] = useSearchParams();
     const leagueKey = searchParams.get('league') ?? '';
+    // фильтр даты: /cricket/schedule?date=2026-11-07 (локальная дата пользователя)
+    const dateKey = searchParams.get('date') ?? '';
 
     // список лиг собирается из самих матчей
     const leagues = useMemo(() => {
@@ -36,17 +39,33 @@ export default function ScheduleTable({
             .sort((a, b) => a.name.localeCompare(b.name));
     }, [games]);
 
+    // матчи выбранной лиги — из них собираются доступные даты
+    const byLeague = useMemo(
+        () => games.filter((g) => !leagueKey || leagueKeyOf(g) === leagueKey),
+        [games, leagueKey]
+    );
+
+    // количество матчей по дням — для подсветки в календаре
+    const dateCounts = useMemo(() => {
+        const counts = new Map<string, number>();
+        byLeague.forEach((g) => {
+            const key = formatYmd(g.start_time);
+            if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
+        });
+        return counts;
+    }, [byLeague]);
+
     // фильтр + сортировка по времени
     const filtered = useMemo(
-        () => games
-            .filter((g) => !leagueKey || leagueKeyOf(g) === leagueKey)
+        () => byLeague
+            .filter((g) => !dateKey || formatYmd(g.start_time) === dateKey)
             .sort((a, b) => Date.parse(a.start_time) - Date.parse(b.start_time)),
-        [games, leagueKey]
+        [byLeague, dateKey]
     );
 
     // постепенная отрисовка: сначала pageSize строк, дальше по мере прокрутки
     const [visibleCount, setVisibleCount] = useState(pageSize);
-    useEffect(() => setVisibleCount(pageSize), [leagueKey, pageSize]);
+    useEffect(() => setVisibleCount(pageSize), [leagueKey, dateKey, pageSize]);
 
     const visible = filtered.slice(0, visibleCount);
     const allShown = visibleCount >= filtered.length;
@@ -67,11 +86,11 @@ export default function ScheduleTable({
         return () => observer.disconnect();
     }, [allShown, loading, pageSize, onEndReached]);
 
-    const onLeagueChange = (value: string) => {
+    const setParam = (name: 'league' | 'date', value: string) => {
         setSearchParams((prev) => {
             const next = new URLSearchParams(prev);
-            if (value) next.set('league', value);
-            else next.delete('league');
+            if (value) next.set(name, value);
+            else next.delete(name);
             return next;
         }, { replace: true });
     };
@@ -80,19 +99,30 @@ export default function ScheduleTable({
         <div className='schedule'>
             <div className='schedule__top'>
                 <h2 className='schedule__title'>{title}</h2>
-                <label className='schedule__filter'>
-                    <span className='schedule__filter-label'>League</span>
-                    <select
-                        className='schedule__select'
-                        value={leagueKey}
-                        onChange={(e) => onLeagueChange(e.target.value)}
-                    >
-                        <option value=''>All leagues</option>
-                        {leagues.map((l) => (
-                            <option key={l.key} value={l.key}>{l.name}</option>
-                        ))}
-                    </select>
-                </label>
+                <div className='schedule__filters'>
+                    <label className='schedule__filter'>
+                        <span className='schedule__filter-label'>League</span>
+                        <select
+                            className='schedule__select'
+                            value={leagueKey}
+                            onChange={(e) => setParam('league', e.target.value)}
+                        >
+                            <option value=''>All leagues</option>
+                            {leagues.map((l) => (
+                                <option key={l.key} value={l.key}>{l.name}</option>
+                            ))}
+                        </select>
+                    </label>
+
+                    <div className='schedule__filter'>
+                        <span className='schedule__filter-label'>Date</span>
+                        <ScheduleDatePicker
+                            value={dateKey}
+                            counts={dateCounts}
+                            onChange={(v) => setParam('date', v)}
+                        />
+                    </div>
+                </div>
             </div>
 
             <div className='schedule__table' role='table' aria-label={title}>
@@ -132,7 +162,10 @@ function ScheduleRow({ game, to }: { game: CricketGame; to?: string }) {
                 <span className='schedule__vs'>vs</span>
                 <TeamName name={game.away_team} logo={game.away_logo}/>
             </div>
-            <div className='schedule__cell' role='cell' data-label='Start time'>{formatStart(game.start_time)}</div>
+            <div className='schedule__cell' role='cell' data-label='Start time'>
+                <span className='schedule__start'>{formatStart(game.start_time)}</span>
+                <span className='schedule__start-ymd'>{formatYmd(game.start_time)}</span>
+            </div>
             <div className='schedule__cell schedule__muted' role='cell' data-label='League'>{game.league_Name}</div>
             <div className='schedule__cell' role='cell' data-label='Format'>
                 {game.game_format && <span className='schedule__format'>{game.game_format}</span>}
@@ -165,4 +198,10 @@ function formatStart(iso: string) {
     const date = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     return `${date} at ${time}`;
+}
+
+/* «2026-11-07» в часовом поясе пользователя */
+function formatYmd(iso: string) {
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? '' : toYmd(d);
 }

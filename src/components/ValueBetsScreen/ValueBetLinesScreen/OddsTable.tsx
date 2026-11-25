@@ -36,7 +36,7 @@ export default function OddsTable({ group, best }: Props) {
 
     // 2 исхода — подписи по центру (как на макете), иначе — слева
     const centered = n === 2;
-    const gridTemplateColumns = centered ? "1fr 76px 1fr" : `76px repeat(${n}, 1fr)`;
+    const gridTemplateColumns = centered ? "1fr 88px 1fr" : `88px repeat(${n}, 1fr)`;
 
     const lineText = group.line ? ` ${group.line}` : "";
     const bestCol = Math.max(0, sels.findIndex((s) => same(s.selection_kind, best?.selection_kind)));
@@ -122,6 +122,7 @@ export default function OddsTable({ group, best }: Props) {
                         provider,
                         <span className="vbl-odds__book" title={provider}>
                             <ProviderLogo name={provider} link={link} size={26} />
+                            <span className="vbl-odds__book-name">{provider}</span>
                         </span>,
                         prices.map((p, col) => (
                             <PriceCell

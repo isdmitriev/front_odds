@@ -1,0 +1,299 @@
+/* Тоталы команд. Цвета и оформление — как у TotalsOddsView / MainOddsView:
+   шапка и пустые ячейки #09131e, записи чередуются #25394d / #142230,
+   разделители #374a5c. */
+
+.ttv {
+  --ttv-head: #09131e;
+  --ttv-blank: #09131e;
+  --ttv-a: #25394d;
+  --ttv-b: #142230;
+  --ttv-line: #374a5c;
+  --ttv-badge: #374a5c;
+  --ttv-text: #ffffff;
+  --ttv-muted: #9aa5b1;
+  --ttv-dim: #8799ab;
+  --ttv-focus: #8fb4ff;
+
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ttv-line);
+  border-radius: 4px;
+  color: var(--ttv-text);
+}
+
+.ttv__scroll {
+  overflow-x: auto;
+  scrollbar-color: var(--ttv-line) transparent;
+}
+
+.ttv__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--ttv-text);  /* таблицы не всегда наследуют цвет и шрифт */
+  font: inherit;
+}
+
+.ttv__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- шапка ---------- */
+
+.ttv__th {
+  height: 40px;
+  padding: 8px 10px;
+  background: var(--ttv-head);
+  border-left: 1px solid var(--ttv-line);
+  color: var(--ttv-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ttv__th:first-child {
+  border-left: 0;
+}
+
+.ttv__th--date { width: 128px; }
+.ttv__th--best { width: 200px; }
+.ttv__th--avg  { width: 120px; }
+.ttv__th--poly { width: 104px; }
+
+/* ---------- строки ---------- */
+
+.ttv__td {
+  height: 82px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--ttv-line);
+  border-left: 1px solid var(--ttv-line);
+  font-size: 14px;
+  line-height: 20px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ttv__td:first-child {
+  border-left: 0;
+}
+
+.ttv__tr--a .ttv__td { background: var(--ttv-a); }
+.ttv__tr--b .ttv__td { background: var(--ttv-b); }
+
+/* пустые ячейки под датой и командой у дополнительных линий */
+.ttv__tr .ttv__td--blank {
+  background: var(--ttv-blank);
+}
+
+/* более заметная линия между записями */
+.ttv__item + .ttv__item .ttv__tr--first .ttv__td {
+  border-top-width: 2px;
+}
+
+/* ---------- дата ---------- */
+
+.ttv__td--date {
+  text-align: center;
+}
+
+.ttv__date {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--ttv-dim);
+  border-radius: 999px;
+  background: var(--ttv-badge);
+  color: var(--ttv-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.ttv__actions {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.ttv__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #e5e8ec;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ttv__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* ---------- команда ---------- */
+
+.ttv__td--team {
+  overflow: hidden;
+}
+
+.ttv__team {
+  display: block;
+  overflow: hidden;
+  color: var(--ttv-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+.ttv__team:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ttv__matchup {
+  display: block;
+  overflow: hidden;
+  color: var(--ttv-dim);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+/* ---------- коэффициенты: Over сверху, Under снизу ---------- */
+
+.ttv__stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.ttv__best {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ttv__line {
+  color: var(--ttv-text);
+  font-weight: 700;
+}
+
+.ttv__slash,
+.ttv__price {
+  color: var(--ttv-muted);
+}
+
+.ttv__price {
+  font-variant-numeric: tabular-nums;
+}
+
+.ttv__price--strong {
+  color: var(--ttv-text);
+  font-weight: 700;
+}
+
+/* Avg: «O 1.85» / линия / «U 1.85» */
+.ttv__stack--avg {
+  align-items: stretch;
+}
+
+.ttv__avg {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ttv__side {
+  color: var(--ttv-text);
+  font-weight: 700;
+}
+
+.ttv__avg-line {
+  color: var(--ttv-text);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ttv__poly {
+  text-align: right;
+}
+
+.ttv__dash {
+  color: var(--ttv-dim);
+}
+
+.ttv__td--none {
+  color: var(--ttv-dim);
+  text-align: center;
+}
+
+/* бейдж букмекера — как в MainOddsView */
+.ttv__book {
+  max-width: 64px;
+  margin-left: auto;
+  overflow: hidden;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d1dc;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ttv__book--link {
+  background: #578830;
+  color: #fff;
+  transition: background-color 0.15s ease;
+}
+
+.ttv__book--link:hover {
+  background: #63993a;
+}
+
+/* ---------- фокус и прочее ---------- */
+
+.ttv__team:focus-visible,
+.ttv__book--link:focus-visible,
+.ttv__icon-btn:focus-visible {
+  outline: 2px solid var(--ttv-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.ttv__empty {
+  padding: 24px 16px;
+  border: 1px solid #374a5c;
+  border-radius: 4px;
+  background: #142230;
+  color: #9aa5b1;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttv__icon-btn,
+  .ttv__book--link {
+    transition: none;
+  }
+}

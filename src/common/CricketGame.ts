@@ -10,6 +10,7 @@ export interface Game {
     away_max_price: number;
     home_max_book: string;
     away_max_book: string;
+    table_name?: string|null;
     home_max_link?: string | null;
     away_max_link?: string | null;
     home_logo?: string | null;

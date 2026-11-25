@@ -1,0 +1,75 @@
+/* ===== Games — дополняет ValueBets.css (переменные и тулбар берутся оттуда) ===== */
+
+.gm-page {
+    padding-bottom: 24px;
+}
+
+.gm-search {
+    width: 160px;
+}
+
+/* ---------- Дата ---------- */
+
+.gm-date {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    background: var(--vb-surface-3);
+    border: 1px solid var(--vb-border);
+    border-radius: 8px;
+    transition: border-color 0.15s;
+}
+
+.gm-date:focus-within {
+    border-color: var(--vb-border-strong);
+}
+
+.gm-date--active {
+    border-color: var(--vb-blue);
+}
+
+.gm-date input {
+    width: 136px;
+    height: 100%;
+    padding: 0 8px 0 10px;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--vb-muted);
+    font: inherit;
+    font-size: 12px;
+    color-scheme: dark; /* тёмный календарь и иконка */
+    cursor: pointer;
+}
+
+.gm-date--active input {
+    color: var(--vb-text);
+}
+
+.gm-date input::-webkit-calendar-picker-indicator {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.gm-date__clear {
+    padding: 0 10px 0 0;
+    background: none;
+    border: 0;
+    color: var(--vb-dim);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.gm-date__clear:hover {
+    color: var(--vb-text);
+}
+
+/* ---------- Skeleton ---------- */
+
+.gm-skeleton {
+    min-height: 148px;
+    border: 1px solid var(--vb-border);
+    border-radius: 10px;
+}

@@ -25,20 +25,12 @@ export function arbDetails(arb: ArbitrageBet): string {
 
 export const arbBooks = (arb: ArbitrageBet) => arb.legs.map((l) => l.sports_book);
 
-export function formatStart(value: string | Date, now = new Date()): string {
+/** Дата и время начала матча: «Wed, Nov 26, 7:30 PM». */
+export function formatStart(value: string | Date): string {
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return String(value);
+    const day = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
     const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    const startOfDay = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-    const diffDays = Math.round((startOfDay(d) - startOfDay(now)) / 86_400_000);
-    const day =
-        diffDays === 0
-            ? "Today"
-            : diffDays === 1
-                ? "Tmrw"
-                : diffDays === -1
-                    ? "Yesterday"
-                    : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
     return `${day}, ${time}`;
 }
 

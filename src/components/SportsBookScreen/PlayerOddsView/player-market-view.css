@@ -1,0 +1,320 @@
+/* Маркеты игроков (одна цена на игрока). Цвета и оформление — как у
+   PlayerTotalsView / TeamTotalsView: шапка #09131e, строки чередуются
+   #25394d / #142230, разделители #374a5c. Строки компактнее. */
+
+.pmv {
+  --pmv-head: #09131e;
+  --pmv-a: #25394d;
+  --pmv-b: #142230;
+  --pmv-line: #374a5c;
+  --pmv-badge: #374a5c;
+  --pmv-text: #ffffff;
+  --pmv-muted: #9aa5b1;
+  --pmv-dim: #8799ab;
+  --pmv-focus: #8fb4ff;
+  --pmv-event: #0f181f;   /* полоса заголовка события */
+  --pmv-accent: #7cc245;  /* акцент слева у заголовка */
+  --pmv-gap: #09131e;     /* зазор между событиями */
+
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--pmv-line);
+  border-radius: 4px;
+  color: var(--pmv-text);
+}
+
+.pmv__scroll {
+  overflow-x: auto;
+  scrollbar-color: var(--pmv-line) transparent;
+}
+
+.pmv__table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--pmv-text);  /* таблицы не всегда наследуют цвет и шрифт */
+  font: inherit;
+}
+
+.pmv__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- шапка ---------- */
+
+.pmv__th {
+  height: 40px;
+  padding: 8px 10px;
+  background: var(--pmv-head);
+  border-left: 1px solid var(--pmv-line);
+  color: var(--pmv-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pmv__th:first-child {
+  border-left: 0;
+}
+
+.pmv__th--date { width: 128px; }
+.pmv__th--best { width: 160px; }
+.pmv__th--avg  { width: 104px; }
+.pmv__th--poly { width: 104px; }
+
+/* ---------- строки ---------- */
+
+/* чередование внутри события (первая строка tbody — заголовок события) */
+.pmv__tr .pmv__td { background: var(--pmv-a); }
+.pmv__tr:nth-child(odd) .pmv__td { background: var(--pmv-b); }
+
+/* ---------- заголовок события ---------- */
+
+/* отступ между событиями */
+.pmv__group + .pmv__group .pmv__event-cell {
+  border-top: 10px solid var(--pmv-gap);
+}
+
+.pmv__event-cell {
+  padding: 8px 12px;
+  background: var(--pmv-event);
+  border-top: 1px solid var(--pmv-line);
+  border-left: 3px solid var(--pmv-accent);
+  text-align: left;
+  font-weight: 400;
+}
+
+.pmv__event-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pmv__event-name {
+  overflow: hidden;
+  color: var(--pmv-text);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pmv__event-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pmv__event-meta {
+  flex-shrink: 0;
+  color: var(--pmv-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pmv__event-count {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--pmv-badge);
+  color: var(--pmv-muted);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pmv__td {
+  height: 56px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--pmv-line);
+  border-left: 1px solid var(--pmv-line);
+  font-size: 14px;
+  line-height: 20px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.pmv__td:first-child {
+  border-left: 0;
+}
+
+/* ---------- дата ---------- */
+
+.pmv__td--date {
+  text-align: center;
+}
+
+.pmv__date {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--pmv-dim);
+  border-radius: 999px;
+  background: var(--pmv-badge);
+  color: var(--pmv-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.pmv__actions {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.pmv__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #e5e8ec;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pmv__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* ---------- игрок и матч ---------- */
+
+.pmv__td--player {
+  overflow: hidden;
+}
+
+.pmv__player {
+  display: block;
+  overflow: hidden;
+  color: var(--pmv-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+.pmv__matchup {
+  display: block;
+  overflow: hidden;
+  color: var(--pmv-dim);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+.pmv__team {
+  color: var(--pmv-dim);
+  text-decoration: none;
+}
+
+.pmv__player:hover,
+.pmv__team:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- коэффициенты ---------- */
+
+.pmv__best {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.pmv__price {
+  color: var(--pmv-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pmv__price--strong {
+  color: var(--pmv-text);
+  font-weight: 700;
+}
+
+.pmv__td--avg {
+  text-align: center;
+}
+
+.pmv__td--poly {
+  text-align: center;
+}
+
+.pmv__dash {
+  color: var(--pmv-dim);
+}
+
+/* бейдж букмекера — как в остальных компонентах */
+.pmv__book {
+  max-width: 70px;
+  overflow: hidden;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d1dc;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pmv__book--link {
+  background: #578830;
+  color: #fff;
+  transition: background-color 0.15s ease;
+}
+
+.pmv__book--link:hover {
+  background: #63993a;
+}
+
+/* ---------- фокус и прочее ---------- */
+
+.pmv__player:focus-visible,
+.pmv__team:focus-visible,
+.pmv__event-name:focus-visible,
+.pmv__book--link:focus-visible,
+.pmv__icon-btn:focus-visible {
+  outline: 2px solid var(--pmv-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.pmv__empty {
+  padding: 24px 16px;
+  border: 1px solid #374a5c;
+  border-radius: 4px;
+  background: #142230;
+  color: #9aa5b1;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pmv__icon-btn,
+  .pmv__book--link {
+    transition: none;
+  }
+}

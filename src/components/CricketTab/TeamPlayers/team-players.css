@@ -66,7 +66,7 @@
 
 .team-players__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 120px 140px;
+    grid-template-columns: minmax(0, 1fr) 160px 120px 140px;
     align-items: center;
     column-gap: 16px;
     min-height: 52px;
@@ -94,6 +94,12 @@
 
 .team-players__muted {
     color: #c9d1dc;
+}
+
+.team-players__position {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .team-players__player {
@@ -148,7 +154,7 @@
     }
 
     .team-players__row {
-        grid-template-columns: minmax(0, 1fr) 44px 64px;
+        grid-template-columns: minmax(0, 1fr) 88px 44px 64px;
         column-gap: 10px;
         padding: 8px 12px;
     }

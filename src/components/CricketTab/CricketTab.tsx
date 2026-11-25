@@ -4,6 +4,7 @@ import CricketGamesView from "./GamesView/CricketGamesView";
 import TournamentGamesView from "./TournamentGamesView/TournamentGamesView";
 import CricketTeamsView from "./CricketTeamsView/CricketTeamsView";
 import SheduleView from "./SheduleView/Sheduleview";
+import GamesViewPanel from "./GamesView/GamesViewPanel";
 // Заглушки — потом заменишь на свои компоненты
 const CricketOverview = () => <div>Overview</div>;
 const CricketGames = () => <div>Games</div>;
@@ -35,7 +36,7 @@ export default function CricketTab() {
             <div className='cricket__content'>
                 <Routes>
                     <Route index element={<TournamentGamesView/>}/>
-                    <Route path="games" element={<CricketGamesView/>}/>
+                    <Route path="games" element={<GamesViewPanel/>}/>
                     <Route path="futures" element={<CricketFutures/>}/>
                     <Route path="teams-view" element={<CricketTeamsView/>}/>
                     <Route path="schedule" element={<SheduleView/>}/>

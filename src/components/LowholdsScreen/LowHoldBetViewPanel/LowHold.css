@@ -82,7 +82,7 @@
 
 .lh-leg__main {
     display: grid;
-    grid-template-columns: 1fr 72px 44px 84px;
+    grid-template-columns: 1fr 72px 140px 84px;
     align-items: center;
     column-gap: 12px;
     min-height: 56px;
@@ -143,9 +143,31 @@
 /* ---------- Book icon ---------- */
 
 .lh-book {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.lh-book__icon {
     position: relative;
     display: inline-flex;
-    justify-self: center;
+    flex-shrink: 0;
+}
+
+.lh-book__name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--vb-text);
+    font-size: 13px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* «+N» висит на иконке — отодвигаем имя, чтобы не наезжало */
+.lh-book__icon:has(.lh-book__alts) + .lh-book__name {
+    margin-left: 6px;
 }
 
 .lh-book__logo {

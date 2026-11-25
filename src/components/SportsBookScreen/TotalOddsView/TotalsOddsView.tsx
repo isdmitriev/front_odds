@@ -23,21 +23,30 @@ export interface TotalOddsData {
     home_team: string;
     away_team: string;
     event_name: string;
+    total_type:string;
+    table_name: string;
+
+
     start_time: string; // ISO 8601
     totals?: TotalOddData[];
+    team_name?: string;
+    player_name?: string;
 }
 
 type Props = {
     games: TotalOddsData[];
     /** Путь по клику на команду. Поменяй под свой роут. */
-    getOddsPath?: (fixtureId: string) => string;
+    getOddsPath?: (fixtureId: string, tableName?: string | null) => string;
     /** Если переданы — под датой появляются звёздочка и плюс */
     onFavorite?: (game: TotalOddsData) => void;
     onAdd?: (game: TotalOddsData) => void;
     emptyText?: string;
 };
 
-const defaultOddsPath = (fixtureId: string) => `/odds/${fixtureId}`;
+// Читается так: useParams<{ fixture_id }>() и searchParams.get('table_name')
+const defaultOddsPath = (fixtureId: string, tableName?: string | null) =>
+    `/odds/event-odds/${encodeURIComponent(fixtureId)}` +
+    (tableName ? `?table_name=${encodeURIComponent(tableName)}` : '');
 
 export default function TotalsOddsView({
     games,
@@ -74,7 +83,7 @@ export default function TotalsOddsView({
                             key={g.fixture_id}
                             game={g}
                             index={gi}
-                            path={getOddsPath(g.fixture_id)}
+                            path={getOddsPath(g.fixture_id, g.table_name)}
                             onFavorite={onFavorite}
                             onAdd={onAdd}
                         />
@@ -104,8 +113,7 @@ function GameRows({ game, index, path, onFavorite, onAdd }: GameRowsProps) {
     const head = (
         <>
             <td className="tov__td tov__td--date" rowSpan={2}>
-                <span className="tov__date">{formatStart(game.start_time)}</span>
-                {(onFavorite || onAdd) && (
+                <span className="tov__date">{formatStart(game.start_time)}</span>                {(onFavorite || onAdd) && (
                     <span className="tov__actions">
                         {onFavorite && (
                             <button type="button" className="tov__icon-btn" title="Add to favorites"

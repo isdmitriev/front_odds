@@ -331,9 +331,9 @@
 }
 
 .arb-leg__book-name {
-    color: var(--vb-muted);
-    font-size: 12px;
-    font-weight: 600;
+    color: var(--vb-text);
+    font-size: 13px;
+    font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -375,4 +375,14 @@
 
 .arb-bet-btn--disabled:hover {
     background: #2c3a46;
+}
+
+.arb-leg__selection--link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.arb-leg__selection--link:hover {
+    text-decoration: underline;
 }

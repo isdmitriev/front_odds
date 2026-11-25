@@ -1,0 +1,322 @@
+/* Тоталы игроков. Цвета и оформление — как у TeamTotalsView / TotalsOddsView:
+   шапка и пустые ячейки #09131e, записи чередуются #25394d / #142230,
+   разделители #374a5c. */
+
+.ptv {
+  --ptv-head: #09131e;
+  --ptv-blank: #09131e;
+  --ptv-a: #25394d;
+  --ptv-b: #142230;
+  --ptv-line: #374a5c;
+  --ptv-badge: #374a5c;
+  --ptv-text: #ffffff;
+  --ptv-muted: #9aa5b1;
+  --ptv-dim: #8799ab;
+  --ptv-focus: #8fb4ff;
+
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ptv-line);
+  border-radius: 4px;
+  color: var(--ptv-text);
+}
+
+.ptv__scroll {
+  overflow-x: auto;
+  scrollbar-color: var(--ptv-line) transparent;
+}
+
+.ptv__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--ptv-text);  /* таблицы не всегда наследуют цвет и шрифт */
+  font: inherit;
+}
+
+.ptv__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- шапка ---------- */
+
+.ptv__th {
+  height: 40px;
+  padding: 8px 10px;
+  background: var(--ptv-head);
+  border-left: 1px solid var(--ptv-line);
+  color: var(--ptv-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ptv__th:first-child {
+  border-left: 0;
+}
+
+.ptv__th--date { width: 140px; }
+.ptv__th--best { width: 200px; }
+.ptv__th--avg  { width: 120px; }
+.ptv__th--poly { width: 104px; }
+
+/* ---------- строки ---------- */
+
+.ptv__td {
+  height: 82px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--ptv-line);
+  border-left: 1px solid var(--ptv-line);
+  font-size: 14px;
+  line-height: 20px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ptv__td:first-child {
+  border-left: 0;
+}
+
+.ptv__tr--a .ptv__td { background: var(--ptv-a); }
+.ptv__tr--b .ptv__td { background: var(--ptv-b); }
+
+/* пустые ячейки под датой и командой у дополнительных линий */
+.ptv__tr .ptv__td--blank {
+  background: var(--ptv-blank);
+}
+
+/* более заметная линия между записями */
+.ptv__item + .ptv__item .ptv__tr--first .ptv__td {
+  border-top-width: 2px;
+}
+
+/* ---------- дата ---------- */
+
+.ptv__td--date {
+  text-align: center;
+}
+
+.ptv__date {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--ptv-dim);
+  border-radius: 999px;
+  background: var(--ptv-badge);
+  color: var(--ptv-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.ptv__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.ptv__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #e5e8ec;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ptv__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* шеврон в кружке */
+.ptv__icon-btn--round {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0 2px;
+  border: 1px solid var(--ptv-dim);
+  border-radius: 50%;
+  background: #0f181f;
+}
+
+/* ---------- игрок и матч ---------- */
+
+.ptv__td--player {
+  overflow: hidden;
+}
+
+.ptv__player {
+  display: block;
+  overflow: hidden;
+  color: var(--ptv-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+/* «Verva @ HC Rytiri Kladno»: гости серым, хозяева белым */
+.ptv__matchup {
+  display: block;
+  overflow: hidden;
+  color: var(--ptv-dim);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.ptv__team {
+  color: var(--ptv-dim);
+  text-decoration: none;
+}
+
+.ptv__team--home {
+  color: var(--ptv-text);
+}
+
+.ptv__player:hover,
+.ptv__team:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- коэффициенты: Over сверху, Under снизу ---------- */
+
+.ptv__stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.ptv__best {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptv__line {
+  color: var(--ptv-text);
+  font-weight: 700;
+}
+
+.ptv__slash,
+.ptv__price {
+  color: var(--ptv-muted);
+}
+
+.ptv__price {
+  font-variant-numeric: tabular-nums;
+}
+
+.ptv__price--strong {
+  color: var(--ptv-text);
+  font-weight: 700;
+}
+
+/* Avg: «O 1.85» / линия / «U 1.85» */
+.ptv__stack--avg {
+  align-items: stretch;
+}
+
+.ptv__avg {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ptv__side {
+  color: var(--ptv-text);
+  font-weight: 700;
+}
+
+.ptv__avg-line {
+  color: var(--ptv-text);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptv__poly {
+  text-align: right;
+}
+
+.ptv__dash {
+  color: var(--ptv-dim);
+}
+
+.ptv__td--none {
+  color: var(--ptv-dim);
+  text-align: center;
+}
+
+/* бейдж букмекера — как в MainOddsView */
+.ptv__book {
+  max-width: 64px;
+  margin-left: auto;
+  overflow: hidden;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d1dc;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ptv__book--link {
+  background: #578830;
+  color: #fff;
+  transition: background-color 0.15s ease;
+}
+
+.ptv__book--link:hover {
+  background: #63993a;
+}
+
+/* ---------- фокус и прочее ---------- */
+
+.ptv__player:focus-visible,
+.ptv__team:focus-visible,
+.ptv__book--link:focus-visible,
+.ptv__icon-btn:focus-visible {
+  outline: 2px solid var(--ptv-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.ptv__empty {
+  padding: 24px 16px;
+  border: 1px solid #374a5c;
+  border-radius: 4px;
+  background: #142230;
+  color: #9aa5b1;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptv__icon-btn,
+  .ptv__book--link {
+    transition: none;
+  }
+}

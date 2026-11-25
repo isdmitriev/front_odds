@@ -1,4 +1,4 @@
-import {useParams} from "react-router-dom";
+import {useParams, useSearchParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import BetEventOdds from "./eventOdds";
 
@@ -10,9 +10,11 @@ export default function EventOddsPanel() {
     const [odds, setOdds] = useState<BetEventOdds | null>(null);
     const [status, setStatus] = useState<"loading" | "success" | "not_found" | "error">("loading");
     const {fixture_id} = useParams<{ fixture_id: string }>();
+    const [searchParams] = useSearchParams();
+    const table_name = searchParams.get('table_name');
 
     useEffect(() => {
-        console.log('fixture_id =', fixture_id);
+        console.log('fixture_id =', fixture_id, 'table_name =', table_name);
         let cancelled = false;
 
         async function getEventOdds() {
@@ -27,7 +29,9 @@ export default function EventOddsPanel() {
             try {
                 const url = new URL(`${API_BASE_URL}/odds/get-bet-event`);
                 url.searchParams.append('fixture_id', fixture_id);
-
+                if (table_name) {
+                    url.searchParams.append('table_name', table_name);
+                }
 
                 console.log('fetching', url.toString());
                 const response = await fetch(url.toString(), {
@@ -69,7 +73,7 @@ export default function EventOddsPanel() {
         return () => {
             cancelled = true;
         };
-    }, [fixture_id]); // Добавили fixture_id в зависимости
+    }, [fixture_id, table_name]);
     if (status === 'loading') {
         return <div>Loading odds...</div>;
     }

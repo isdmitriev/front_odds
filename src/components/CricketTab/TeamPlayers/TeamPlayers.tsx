@@ -36,6 +36,7 @@ export default function TeamPlayers({ team }: Props) {
             <div className='team-players__table' role='table' aria-label={`${team.team_name} players`}>
                 <div className='team-players__row team-players__row--head' role='row'>
                     <div role='columnheader'>Player</div>
+                    <div role='columnheader'>Position</div>
                     <div role='columnheader'>Age</div>
                     <div role='columnheader'>Gender</div>
                 </div>
@@ -45,6 +46,9 @@ export default function TeamPlayers({ team }: Props) {
                         <div className='team-players__cell team-players__player' role='cell'>
                             <Avatar logo={p.logo} name={p.player_name} className='team-players__logo'/>
                             <span className='team-players__name' title={p.player_name}>{p.player_name}</span>
+                        </div>
+                        <div className='team-players__cell team-players__muted team-players__position' role='cell' data-label='Position' title={p.position}>
+                            {formatPosition(p.position)}
                         </div>
                         <div className='team-players__cell' role='cell' data-label='Age'>
                             {p.age != null ? p.age : '–'}
@@ -75,6 +79,16 @@ function Avatar({ logo, name, className }: { logo?: string; name: string; classN
             {name.charAt(0).toUpperCase()}
         </span>
     );
+}
+
+/* "batsman" / "BOWLER" / "wicket_keeper" → "Batsman" / "Bowler" / "Wicket Keeper" */
+function formatPosition(pos?: string) {
+    if (!pos || !pos.trim()) return '–';
+    return pos
+        .trim()
+        .replace(/[_-]+/g, ' ')
+        .toLowerCase()
+        .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 /* "male" / "M" / "MALE" → "Male" */

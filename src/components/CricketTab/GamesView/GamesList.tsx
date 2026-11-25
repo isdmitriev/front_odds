@@ -7,10 +7,12 @@ type Props = {
     games: Game[];
     emptyText?: string;
     /** Путь на детали odds по клику на команду. Поменяй под свой роут. */
-    getOddsPath?: (fixtureId: string) => string;
+    getOddsPath?: (fixtureId: string, tableName?: string | null) => string;
 };
 
-const defaultOddsPath = (fixtureId: string) => `/odds/event-odds/${fixtureId}`;
+const defaultOddsPath = (fixtureId: string, tableName?: string | null) =>
+    `/odds/event-odds/${fixtureId}` +
+    (tableName ? `?table_name=${encodeURIComponent(tableName)}` : '');
 
 export default function GamesList({
     games,
@@ -29,7 +31,7 @@ export default function GamesList({
     return (
         <div className='games-list'>
             {sorted.map((game) => (
-                <GameCard key={game.fixture_id} game={game} oddsPath={getOddsPath(game.fixture_id)}/>
+                <GameCard key={game.fixture_id} game={game} oddsPath={getOddsPath(game.fixture_id, game.table_name)}/>
             ))}
         </div>
     );

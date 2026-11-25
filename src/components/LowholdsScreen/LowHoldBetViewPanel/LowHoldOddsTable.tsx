@@ -48,7 +48,7 @@ export default function LowHoldOddsTable({ group, legs }: Props) {
     }
 
     const centered = n === 2;
-    const gridTemplateColumns = centered ? "1fr 76px 1fr" : `76px repeat(${n}, 1fr)`;
+    const gridTemplateColumns = centered ? "1fr 88px 1fr" : `88px repeat(${n}, 1fr)`;
     const lineText = group.line ? ` ${group.line}` : "";
 
     const isLeg = (provider: string, selectionKind: string) =>
@@ -132,6 +132,7 @@ export default function LowHoldOddsTable({ group, legs }: Props) {
                         provider,
                         <span className="arl-odds__book" title={provider}>
                             <LowHoldBookIcon name={provider} link={link} size={28} />
+                            <span className="arl-odds__book-name">{provider}</span>
                         </span>,
                         prices.map((p, col) => (
                             <PriceCell key={col} price={p} highlight={isLeg(provider, sels[col].selection_kind)} />

@@ -31,14 +31,17 @@ function BookBadge({ leg }: { leg: LowHoldBetLeg }) {
 
     return (
         <span className="lh-book" title={title}>
-            {url && !failed ? (
-                <img className="lh-book__logo lh-book__logo--img" src={url} alt="" onError={() => setFailed(true)} />
-            ) : (
-                <span className="lh-book__logo" style={{ background: providerColor(leg.bet_provider) }}>
-                    {providerInitials(leg.bet_provider)}
-                </span>
-            )}
-            {alts.length > 0 && <span className="lh-book__alts">+{alts.length}</span>}
+            <span className="lh-book__icon">
+                {url && !failed ? (
+                    <img className="lh-book__logo lh-book__logo--img" src={url} alt="" onError={() => setFailed(true)} />
+                ) : (
+                    <span className="lh-book__logo" style={{ background: providerColor(leg.bet_provider) }}>
+                        {providerInitials(leg.bet_provider)}
+                    </span>
+                )}
+                {alts.length > 0 && <span className="lh-book__alts">+{alts.length}</span>}
+            </span>
+            <span className="lh-book__name">{leg.bet_provider}</span>
         </span>
     );
 }

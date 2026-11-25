@@ -4,7 +4,7 @@ import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import './app.css';
 import ErrorView from "./components/errorPage/ErrorView";
 // import NavBar from "./components/NavBar/NavBar";
-import LiveTab from "./components/livePanel/LiveTab";
+
 import NavBar from "./components/MainMenu/NavBar";
 import {BetForm} from "./components/betTracker/BetForm";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
@@ -18,9 +18,8 @@ import RegisterForm from "./components/auth/RegisterForm";
 import Login from "./components/auth/login/Login";
 import BetTrackerTab from "./components/betTracker/BetTrackerTab";
 import Landing from "./components/landing/Landing";
-import BestOddLiveView from "./components/livePanel/bestOddsLive/BestOddLiveView";
+
 import SportsBookScreenView from "./components/SportsBookScreen/SportsBookScreenView";
-import LiveOddsPanel from "./components/livePanel/liveOdds/LiveOddsPanel";
 import ValueBetLinesView from "./components/ValueBetsScreen/ValueBetLinesScreen/ValubetLinesView";
 import CricketTournaments from "./components/sharpApi/TournamentsView/CricketTournaments";
 import CricketEvents from "./components/sharpApi/EventsView/CricketEvents";
@@ -34,6 +33,7 @@ import ArbitrageBetViewPanel from "./components/ArbitragesScreen/ArbitragebetVie
 import ArbitrageBetCalculator from "./components/calculators/ArbitrageBet/ArbitrageBetCalculator";
 import LowHoldsView from "./components/LowholdsScreen/LowHoldsView";
 import LowHoldBetView from "./components/LowholdsScreen/LowHoldBetViewPanel/LowHoldBetView";
+import GamesViewPanel from "./components/CricketTab/GamesView/GamesViewPanel";
 
 function App() {
 
@@ -54,15 +54,14 @@ function App() {
                         <Route path="/best-odds-view" element={<BestOddsView/>}/>
                         <Route path="/value-bet-lines/:fixture_id/:selection_config" element={<ValueBetLinesView/>}/>
                         <Route path="/login" element={<Login/>}/>
-                        <Route path="/live-tab/*" element={<LiveTab/>}/>
-                        <Route path="/live-best" element={<BestOddLiveView/>}/>
+
                         <Route path="/players/team-players/:team_id" element={<TeamPlayersView/>}/>
 
 
                         {/*<Route path="/tournament/events/:tournament_id" element={<Events/>}/>*/}
                         <Route path="/tournament/events/:tournament_name" element={<CricketEvents/>}/>
                         <Route path="/odds/event-odds/:fixture_id" element={<EventOddsPanel/>}/>
-                        <Route path="/odds/live-event-odds/:fixture_id" element={<LiveOddsPanel/>}/>
+
                         <Route path="/cricket/teams" element={<CricketTeamsView/>}/>
                         <Route path="/cricket/teams/:team_id/players" element={<CricketTeamPlayersView/>}/>
 

@@ -25,8 +25,11 @@ function BookBadge({ leg }: { leg: LowHoldBetLeg }) {
 
     return (
         <span className="lh-book" title={title}>
-            <LowHoldBookIcon name={leg.bet_provider} link={leg.bet_slip} />
-            {alts.length > 0 && <span className="lh-book__alts">+{alts.length}</span>}
+            <span className="lh-book__icon">
+                <LowHoldBookIcon name={leg.bet_provider} link={leg.bet_slip} />
+                {alts.length > 0 && <span className="lh-book__alts">+{alts.length}</span>}
+            </span>
+            <span className="lh-book__name">{leg.bet_provider}</span>
         </span>
     );
 }

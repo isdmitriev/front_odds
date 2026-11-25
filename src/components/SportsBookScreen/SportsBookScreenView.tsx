@@ -22,16 +22,19 @@ export interface MarketConfig {
 }
 
 const MainMarkets = ["1X2 outcome fulltime", "win-coin outcome fulltime", "winner outcome fulltime"];
-const TotalMarkets = ["total runs fulltime", "total sixes fulltime", "total fours fulltime", "total run outs fulltime", "total runs first_inning","total runs second_inning"];
-const PlayerProps = ["top-batter outcome fulltime", "top-bowler outcome fulltime", "top-player outcome fulltime"];
-
+const TotalMarkets = ["total runs fulltime","total ducks fulltime", "total sixes fulltime", "total fours fulltime", "total run outs fulltime", "total runs first_inning","total runs second_inning"];
+const PlayerProps = ["top-batsman outcome fulltime", "top-bowler outcome fulltime", "top-player outcome fulltime"];
+const TeamTotals=["team-total-team1 runs fulltime", "team-total-team2 runs fulltime"];
+const PlayerTotals=["total-player runs fulltime","total-player fours fulltime","total-player sixes fulltime"];
 const toItems = (values: string[]) => values.map(v => ({label: v, value: v}));
 
 // Новый тип рынков = новая строка здесь. Компонент и форму менять не нужно.
 const MARKET_GROUPS: SelectGroup[] = [
     {title: "Main Markets", items: toItems(MainMarkets)},
     {title: "Total Markets", items: toItems(TotalMarkets)},
+    {title:"Player Totals", items: toItems(PlayerTotals)},
     {title: "Player Props", items: toItems(PlayerProps)},
+    {title:"Team Totals", items: toItems(TeamTotals)},
 ];
 
 const LINE_STATUS_GROUPS: SelectGroup[] = [{

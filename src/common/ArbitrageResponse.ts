@@ -1,6 +1,7 @@
 import MarketGroup from "./MarketGroup";
 export interface ArbitrageBetLeg {
-    deep_link: string;
+    deep_link?: string | null;
+    link?: string | null;
     sports_book: string;
     stake_percent: number;
     line: number | null;
@@ -26,6 +27,7 @@ export interface ArbitrageBet {
     profit_percent: number;
     start_time: string;
     player?:string|null;
+    link?: string | null;
     legs: ArbitrageBetLeg[];
 }
 export interface ArbitrageBetLinesResponse{

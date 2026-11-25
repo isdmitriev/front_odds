@@ -20,19 +20,23 @@ export interface MainOddsData {
     away_max_link?: string | null;
     polymarket_home_price?: number | null;
     polymarket_away_price?: number | null;
+    table_name?: string | null;
 }
 
 type Props = {
     games: MainOddsData[];
     /** Путь по клику на команду. Поменяй под свой роут. */
-    getOddsPath?: (fixtureId: string) => string;
+    getOddsPath?: (fixtureId: string, tableName?: string | null) => string;
     /** Если переданы — под датой появляются звёздочка и плюс */
     onFavorite?: (game: MainOddsData) => void;
     onAdd?: (game: MainOddsData) => void;
     emptyText?: string;
 };
 
-const defaultOddsPath = (fixtureId: string) => `/odds/event-odds/${fixtureId}`;
+// Читается так: useParams<{ fixture_id }>() и searchParams.get('table_name')
+const defaultOddsPath = (fixtureId: string, tableName?: string | null) =>
+    `/odds/event-odds/${encodeURIComponent(fixtureId)}` +
+    (tableName ? `?table_name=${encodeURIComponent(tableName)}` : '');
 
 export default function MainOddsView({
     games,
@@ -65,7 +69,7 @@ export default function MainOddsView({
                     <tbody>
                         {sorted.map((g, i) => {
                             const zebra = i % 2 === 0 ? 'mo__tr--a' : 'mo__tr--b';
-                            const path = getOddsPath(g.fixture_id);
+                            const path = getOddsPath(g.fixture_id, g.table_name);
                             return (
                                 <Fragment key={g.fixture_id}>
                                     {/* хозяева */}

@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowUpRightIcon, LeagueIcon, PlusCircleIcon } from "./Icons";
 import BookIcon from "./BookIcon";
 import {
@@ -10,54 +10,49 @@ import {
     formatStart,
     formatPrice,
     formatUsd,
+    legDeepLink,
     legSelection,
     profitAmount,
     stakeAmount,
 } from "./arbitrageFormat";
 
-function ArbitrageLegRow({ leg, bank }: { leg: ArbitrageBetLeg; bank: number }) {
-    const link = leg.deep_link || undefined;
-    const navigate = useNavigate();
-
-    const openBetView = () => {
-        if (!leg.selection_config) return;
-        navigate(`/arbitrage/bet-view/${encodeURIComponent(leg.selection_config)}`);
-    };
-
-    // Клики по ссылкам (BET / иконка букмекера) не должны вызывать переход на bet-view
-    const stop = (e: React.MouseEvent) => e.stopPropagation();
+function ArbitrageLegRow({ leg, arb, bank }: { leg: ArbitrageBetLeg; arb: ArbitrageBet; bank: number }) {
+    const link = legDeepLink(leg, arb);
+    const betViewPath = leg.selection_config
+        ? `/arbitrage/bet-view/${encodeURIComponent(leg.selection_config)}`
+        : null;
 
     return (
-        <div
-            className="arb-leg"
-            role="link"
-            tabIndex={0}
-            style={{ cursor: leg.selection_config ? "pointer" : undefined }}
-            onClick={openBetView}
-            onKeyDown={(e) => {
-                if (e.key === "Enter") openBetView();
-            }}
-        >
-            <div className="arb-leg__selection">{legSelection(leg)}</div>
+        <div className="arb-leg">
+            {/* Клик по selection + line — переход на odds table (как в Low Hold) */}
+            {betViewPath ? (
+                <Link to={betViewPath} className="arb-leg__selection arb-leg__selection--link">
+                    {legSelection(leg)}
+                </Link>
+            ) : (
+                <div className="arb-leg__selection">{legSelection(leg)}</div>
+            )}
 
             <div className="arb-leg__stake">
                 <div className="arb-leg__pct">{formatPercent(leg.stake_percent)}</div>
                 <div className="arb-leg__amount">{formatUsd(stakeAmount(bank, leg))}</div>
             </div>
 
-            <div className="arb-leg__book" title={leg.sports_book} onClick={stop}>
-                <BookIcon name={leg.sports_book} link={leg.deep_link} />
+            <div className="arb-leg__book" title={leg.sports_book}>
+                <BookIcon name={leg.sports_book} link={link} />
                 <span className="arb-leg__book-name">{leg.sports_book}</span>
             </div>
 
             <div className="arb-leg__odds">{formatPrice(leg.price)}</div>
 
             {link ? (
-                <a className="arb-bet-btn" href={link} target="_blank" rel="noopener noreferrer" onClick={stop}>
+                <a className="arb-bet-btn" href={link} target="_blank" rel="noopener noreferrer" title={link}>
                     BET <ArrowUpRightIcon size={13} />
                 </a>
             ) : (
-                <span className="arb-bet-btn arb-bet-btn--disabled">BET</span>
+                <span className="arb-bet-btn arb-bet-btn--disabled" title="No link for this leg">
+                    BET
+                </span>
             )}
         </div>
     );
@@ -111,7 +106,7 @@ export default function ArbitrageCard({ arb, bank }: Props) {
 
                 <div className="arb-legs">
                     {arb.legs.map((leg, i) => (
-                        <ArbitrageLegRow key={`${leg.sports_book}-${leg.selection}-${i}`} leg={leg} bank={bank} />
+                        <ArbitrageLegRow key={`${leg.sports_book}-${leg.selection}-${i}`} leg={leg} arb={arb} bank={bank} />
                     ))}
                 </div>
             </div>
