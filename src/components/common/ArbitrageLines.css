@@ -1,0 +1,349 @@
+/* ===== Детали арбитража — дополняет ValueBets.css и Arbitrage.css ===== */
+
+.arl-page {
+    padding-bottom: 24px;
+}
+
+.arl-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.arl-card {
+    background: var(--vb-surface);
+    border: 1px solid var(--vb-border);
+    border-radius: 10px;
+}
+
+.arl-placeholder {
+    padding: 12px 0 4px;
+    color: var(--vb-dim);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- Top bar ---------- */
+
+.arl-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+}
+
+.arl-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    padding: 0 12px 0 8px;
+    background: transparent;
+    border: 1px solid var(--vb-border);
+    border-radius: 8px;
+    color: var(--vb-muted);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.arl-back:hover {
+    border-color: var(--vb-border-strong);
+    color: var(--vb-text);
+}
+
+.arl-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.arl-menu__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: var(--vb-muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.arl-menu__btn:hover {
+    background: var(--vb-btn);
+    color: var(--vb-text);
+}
+
+.arl-menu__btn--accent,
+.arl-menu__btn--accent:hover {
+    color: var(--vb-blue);
+}
+
+/* ---------- Section ---------- */
+
+.arl-section {
+    padding: 0 16px;
+}
+
+.arl-section__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 46px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--vb-muted);
+    cursor: pointer;
+}
+
+.arl-section__head:hover {
+    color: var(--vb-text);
+}
+
+.arl-section__title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.arl-section__chevron {
+    position: absolute;
+    right: 0;
+    display: inline-flex;
+}
+
+.arl-section__body {
+    padding-bottom: 16px;
+}
+
+/* ---------- Outcomes ---------- */
+
+.arl-outcomes {
+    display: grid;
+}
+
+.arl-outcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 4px 16px 0;
+}
+
+.arl-outcome + .arl-outcome {
+    border-left: 1px solid var(--vb-border);
+}
+
+.arl-outcome__head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.arl-outcome__check {
+    display: inline-flex;
+    color: var(--vb-green);
+}
+
+.arl-outcome__net {
+    margin-top: 2px;
+    color: var(--vb-green);
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.arl-outcome__net--neg {
+    color: #e5484d;
+}
+
+.arl-outcome__chart {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 26px;
+    width: 100%;
+    margin: 14px 0 24px;
+}
+
+.arl-outcome__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--vb-border-strong);
+    pointer-events: none;
+}
+
+.arl-bar {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 36px;
+    padding-bottom: 4px;
+    border-radius: 6px 6px 3px 3px;
+}
+
+.arl-bar--win {
+    background: linear-gradient(180deg, #8fd152 0%, #4f7f2a 100%);
+}
+
+.arl-bar--loss {
+    background: linear-gradient(180deg, #f0686c 0%, #a8343a 100%);
+}
+
+.arl-bar__icon {
+    display: inline-flex;
+}
+
+.arl-bar__icon .vb-book__logo {
+    width: 24px;
+    height: 24px;
+}
+
+.arl-barcol {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+}
+
+.arl-outcome__label {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--vb-muted);
+    font-size: 11px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Odds ---------- */
+
+.arl-odds__subtitle {
+    margin: -6px 0 10px;
+    color: var(--vb-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.arl-odds {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.arl-odds__row {
+    display: grid;
+    align-items: center;
+    column-gap: 12px;
+}
+
+.arl-odds__head {
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.arl-odds__label {
+    display: flex;
+    justify-content: center;
+    color: var(--vb-dim);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.4px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.arl-odds__sort {
+    display: inline-flex;
+    padding: 4px;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: var(--vb-muted);
+    cursor: pointer;
+}
+
+.arl-odds__sort:hover {
+    color: var(--vb-text);
+}
+
+.arl-odds__book {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.arl-odds__book-name {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--vb-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.arl-odds__cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    background: var(--vb-surface-2);
+    border: 1px solid var(--vb-border);
+    border-radius: 6px;
+    color: var(--vb-text);
+    font-size: 15px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+}
+
+.arl-odds__cell--best {
+    background: rgba(124, 193, 66, 0.1);
+    border-color: rgba(124, 193, 66, 0.35);
+}
+
+.arl-odds__cell--pick {
+    background: rgba(124, 193, 66, 0.1);
+    border-color: var(--vb-green);
+    box-shadow: inset 0 0 0 1px var(--vb-green);
+}
+
+.arl-odds__cell--empty {
+    color: var(--vb-dim);
+    background: transparent;
+    border-style: dashed;
+}
+
+.arl-odds__cell--link:hover {
+    border-color: var(--vb-border-strong);
+}
+
+.arl-odds__arrow {
+    position: absolute;
+    right: 10px;
+    color: var(--vb-muted);
+}

@@ -1,0 +1,212 @@
+/* ===== Middle Bets — дополняет ValueBets.css и Arbitrage.css ===== */
+
+.mid-search {
+    width: 150px;
+}
+
+.mid-pos {
+    color: var(--vb-green);
+}
+
+.mid-neg {
+    color: #e5484d;
+}
+
+/* ---------- Card ---------- */
+
+.mid-card {
+    grid-template-columns: 112px 20px 1fr;
+}
+
+.mid-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.mid-metric {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.mid-metric--both {
+    margin-top: 12px;
+}
+
+.mid-metric__icon {
+    display: inline-flex;
+    color: var(--vb-muted);
+}
+
+.mid-ev {
+    color: var(--vb-green);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.mid-ev.mid-neg {
+    color: #e5484d;
+}
+
+.mid-both {
+    color: var(--vb-text);
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.mid-box {
+    margin-top: 5px;
+    padding: 2px 6px;
+    color: var(--vb-green);
+    background: rgba(124, 193, 66, 0.08);
+    border: 1px solid rgba(124, 193, 66, 0.45);
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.mid-box--neg {
+    color: #ff9a9d;
+    background: rgba(229, 72, 77, 0.08);
+    border-color: rgba(229, 72, 77, 0.45);
+}
+
+.mid-box--plain {
+    color: var(--vb-muted);
+    background: transparent;
+    border-color: var(--vb-border-strong);
+}
+
+.mid-width {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--vb-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.mid-arb {
+    margin-top: 8px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(30, 155, 240, 0.15);
+    color: var(--vb-blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.mid-league {
+    align-items: flex-start;
+}
+
+.mid-league span {
+    white-space: normal;
+    line-height: 1.3;
+}
+
+/* ---------- Legs ---------- */
+
+.mid-leg {
+    display: grid;
+    grid-template-columns: 1fr 76px;
+    align-items: center;
+    column-gap: 10px;
+    padding: 0 10px 0 0;
+}
+
+.mid-leg + .mid-leg {
+    border-top: 1px solid var(--vb-border);
+}
+
+.mid-leg__main {
+    display: grid;
+    grid-template-columns: 1fr 72px 140px 52px;
+    align-items: center;
+    column-gap: 12px;
+    min-height: 56px;
+    padding: 8px 0 8px 12px;
+    border-radius: 5px;
+    color: var(--vb-text);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.mid-leg__main:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.mid-leg__selection {
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.mid-leg__main:hover .mid-leg__selection {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mid-leg__stake {
+    font-size: 15px;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.mid-leg__book {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mid-leg__book-name {
+    color: var(--vb-muted);
+    font-size: 12px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mid-leg__odds {
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.mid-leg__bet--none {
+    display: block;
+    height: 34px;
+}
+
+.mid-book__logo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.mid-book__logo--img {
+    display: block;
+    object-fit: contain;
+    background: #fff;
+    padding: 2px;
+}

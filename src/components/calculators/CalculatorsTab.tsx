@@ -4,6 +4,7 @@ import BestParlaysView from '../parlayBets/BestParlaysView';
 import EVCalculator from './expectedValue';
 import NoVigCalculator from './noVig/noVigCalculator';
 import LowHoldCalculator from "./LowHold/LowHoldCalculator";
+import MiddleBetCalculator from "./MiddleBet/MiddleBetCalculator";
 import './CalculatorTabs.css';
 
 type CalcTab = {
@@ -20,6 +21,7 @@ const TABS: CalcTab[] = [
     { label: 'No-Vig Fair Odds Calculator', path: '/calculators/noVig', title: 'No-Vig Fair Odds Calculator' },
     { label: 'Arbitrage Calculator', path: '/calculators/arbitrage', title: 'Arbitrage Calculator' },
     {label:'Low Hold Calculator', path: '/calculators/low-hold-calculator', title: 'Low Hold Calculator' },
+    {label: 'Mddle Calculator',path:'/calculators/middle-calculator',title: 'Middle Calculator' },
     { label: 'Parlay Calculator', path: '/calculators/parlays', title: 'Parlay Calculator', end: true },
     { label: 'Best Parlays', path: '/calculators/parlays/best', title: 'Best Parlays' },
 ];
@@ -55,6 +57,8 @@ export default function CalculatorsTab() {
             <div className='calc-page__content'>
                 <Routes>
                     <Route index element={<Navigate to='kelly' replace/>}/>
+                    <Route path='middle-calculator' element={<MiddleBetCalculator/>}/>
+                    <Route path='middle-calculator/:id' element={<MiddleBetCalculator/>}/>
 
                     <Route path='kelly' element={<KellyCalculator/>}/>
                     <Route path='kelly/:price' element={<KellyCalculator/>}/>

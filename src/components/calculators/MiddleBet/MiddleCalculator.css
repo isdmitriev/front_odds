@@ -1,0 +1,320 @@
+/* ===== Калькулятор миддла — дополняет ValueBets.css (переменные) и Middle.css (иконки букмекеров) ===== */
+
+.mcc-page {
+    padding-bottom: 24px;
+}
+
+.mcc-pos {
+    color: var(--vb-green);
+}
+
+.mcc-neg {
+    color: #e5484d;
+}
+
+/* ---------- Top bar ---------- */
+
+.mcc-topbar {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+}
+
+.mcc-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    padding: 0 12px 0 8px;
+    background: transparent;
+    border: 1px solid var(--vb-border);
+    border-radius: 8px;
+    color: var(--vb-muted);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.mcc-back:hover {
+    border-color: var(--vb-border-strong);
+    color: var(--vb-text);
+}
+
+/* ---------- Card ---------- */
+
+.mcc-card {
+    padding: 24px;
+    background: var(--vb-surface);
+    border: 1px solid var(--vb-border);
+    border-radius: 10px;
+}
+
+.mcc-head {
+    margin-bottom: 24px;
+}
+
+.mcc-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.mcc-sub {
+    margin-top: 4px;
+    color: var(--vb-muted);
+    font-size: 14px;
+}
+
+/* ---------- Grid ---------- */
+
+.mcc-grid {
+    display: grid;
+    grid-template-columns: 90px repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 14px 16px;
+}
+
+.mcc-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mcc-colhead {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mcc-colhead__selection {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.mcc-book {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mcc-book__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--vb-muted);
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mcc-book__name--link {
+    color: var(--vb-blue);
+    text-decoration: none;
+}
+
+.mcc-book__name--link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Inputs ---------- */
+
+.mcc-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    background: #1c2833;
+    border: 1px solid #2c3a47;
+    border-radius: 6px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s;
+    cursor: text;
+}
+
+.mcc-input:focus-within {
+    border-color: var(--vb-blue);
+}
+
+.mcc-input--error {
+    border-color: rgba(229, 72, 77, 0.6);
+}
+
+.mcc-input input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--vb-text);
+    font: inherit;
+}
+
+.mcc-input input::placeholder {
+    color: var(--vb-dim);
+}
+
+.mcc-input__cur {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #8a939b;
+    color: #1c2833;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.mcc-input--readonly {
+    background: #18222b;
+    color: var(--vb-dim);
+    cursor: default;
+}
+
+.mcc-input--readonly .mcc-input__cur {
+    background: #5b656e;
+}
+
+/* ---------- Totals ---------- */
+
+.mcc-totals {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 28px;
+    margin-top: 24px;
+}
+
+.mcc-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mcc-stat__label {
+    color: var(--vb-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.mcc-stat__value {
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.mcc-divider {
+    align-self: stretch;
+    width: 1px;
+    background: var(--vb-border);
+}
+
+/* ---------- Scenarios ---------- */
+
+.mcc-scenarios {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--vb-border);
+}
+
+.mcc-scenario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px;
+    background: var(--vb-surface-2);
+    border: 1px solid var(--vb-border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.mcc-scenario--middle {
+    border-color: rgba(124, 193, 66, 0.45);
+    background: rgba(124, 193, 66, 0.06);
+}
+
+.mcc-scenario__title {
+    color: var(--vb-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.mcc-scenario__value {
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.mcc-scenario__hint {
+    color: var(--vb-dim);
+    font-size: 11px;
+}
+
+.mcc-scenarios__empty {
+    color: var(--vb-dim);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- Actions ---------- */
+
+.mcc-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.mcc-btn {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.mcc-btn--ghost {
+    background: transparent;
+    border: 1px solid var(--vb-border);
+    color: var(--vb-muted);
+}
+
+.mcc-btn--ghost:hover {
+    border-color: var(--vb-border-strong);
+    color: var(--vb-text);
+}
+
+.mcc-btn--primary {
+    background: #18a3e0;
+    border: 1px solid #18a3e0;
+    color: #fff;
+}
+
+.mcc-btn--primary:hover:not(:disabled) {
+    background: #2bb2ec;
+}
+
+.mcc-btn--primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

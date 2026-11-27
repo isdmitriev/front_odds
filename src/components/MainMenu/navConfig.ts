@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import {
     IconDice,
+
     IconZoomMoney,
     IconTable,
     IconCricket,
@@ -13,6 +14,7 @@ import {
     IconReceipt2,
 } from '@tabler/icons-react';
 import IconLowhold from './IconLowhold';
+import IconMiddles from './IconMiddles';
 
 export type NavIcon = ComponentType<{ size?: number | string; stroke?: number | string; className?: string }>;
 
@@ -37,6 +39,7 @@ export type NavItem = NavLinkItem | NavGroupItem;
 export const NAV_ITEMS: NavLinkItem[] = [
     { label: 'Positive EV', to: '/positive-ev', icon: IconDice },
     { label: 'Arbitrage', to: '/arbitrage', icon: IconZoomMoney },
+    { label: 'Middles', to: '/middles', icon: IconMiddles },
     { label: 'Low Hold', to: '/lowhold', icon: IconLowhold },
     { label: 'Sportsbook Screen', to: '/sportsbooks', icon: IconTable },
     { label: 'Cricket', to: '/cricket', icon: IconCricket },

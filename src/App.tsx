@@ -21,7 +21,7 @@ import Landing from "./components/landing/Landing";
 
 import SportsBookScreenView from "./components/SportsBookScreen/SportsBookScreenView";
 import ValueBetLinesView from "./components/ValueBetsScreen/ValueBetLinesScreen/ValubetLinesView";
-import CricketTournaments from "./components/sharpApi/TournamentsView/CricketTournaments";
+
 import CricketEvents from "./components/sharpApi/EventsView/CricketEvents";
 import CricketTeamsView from "./components/sportmonks/CricketTeamsView";
 import CricketTeamPlayersView from "./components/sportmonks/CricketTeamPlayersView";
@@ -33,6 +33,8 @@ import ArbitrageBetViewPanel from "./components/ArbitragesScreen/ArbitragebetVie
 import ArbitrageBetCalculator from "./components/calculators/ArbitrageBet/ArbitrageBetCalculator";
 import LowHoldsView from "./components/LowholdsScreen/LowHoldsView";
 import LowHoldBetView from "./components/LowholdsScreen/LowHoldBetViewPanel/LowHoldBetView";
+import MiddleBetView from "./components/MiddlesScreen/MiddleBetView";
+import MiddlebetViewPanel from "./components/MiddlesScreen/MiddleBetViewPanel/MiddlebetViewPanel";
 import GamesViewPanel from "./components/CricketTab/GamesView/GamesViewPanel";
 
 function App() {
@@ -47,6 +49,8 @@ function App() {
                         <Route path="/" element={<CricketTab/>}/>
                         <Route path="cricket/*" element={<CricketTab/>}/>
                         <Route path="/landing" element={<Landing/>}/>
+                        <Route path="/middles" element={<MiddleBetView/>}/>
+                        <Route path="/middle-lines/:id" element={<MiddlebetViewPanel/>}/>
                         <Route path="/lowhold" element={<LowHoldsView/>}/>
                         <Route path={"/low-hold-lines/:fixture_id/:selection_config"} element={<LowHoldBetView/>}/>
                         <Route path="/error" element={<ErrorView/>}/>
