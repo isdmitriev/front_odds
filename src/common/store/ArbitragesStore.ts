@@ -28,6 +28,7 @@ class ArbitragesStore {
     constructor() {
         makeAutoObservable(this, {}, {autoBind: true})
     }
+
     getArbitragebetById(id?: string): ArbitrageBet | null {
         if (!id) return null;
         return (
@@ -36,7 +37,6 @@ class ArbitragesStore {
             null
         );
     }
-
 
 
     public getArbitrageBySelectionConfigLive(selectionConfig: string): ArbitrageBet | null {
