@@ -70,7 +70,7 @@ export default function ValueBetsView() {
 
     // Нет токена — на логин (в эффекте, а не во время рендера)
     useEffect(() => {
-        if (!hasToken) navigate("/login", { replace: true });
+        // if (!hasToken) navigate("/login", { replace: true });
     }, [hasToken, navigate]);
 
     // Первая загрузка; при размонтировании отменяем запрос
