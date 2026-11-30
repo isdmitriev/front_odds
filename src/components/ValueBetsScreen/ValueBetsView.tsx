@@ -34,7 +34,7 @@ export default function ValueBetsView() {
     const abortRef = useRef<AbortController | null>(null);
 
     const load = useCallback(async () => {
-        if (!hasToken) return;
+        // if (!hasToken) return;
         abortRef.current?.abort();
         const ctrl = new AbortController();
         abortRef.current = ctrl;
