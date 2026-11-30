@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
+import ScheduleDatePicker from "../SheduleView/ScheduleDatePicker";
+import "../SheduleView/schedule-table.css";
 import { ChevronDownIcon, PauseIcon, PlayIcon, RefreshIcon, SearchIcon, SlidersIcon } from "./Icons";
 
 export type GamesTab = "prematch" | "live";
@@ -39,6 +41,8 @@ interface Props {
     /** Дата матча в формате YYYY-MM-DD; "" — все даты */
     date: string;
     onDateChange: (value: string) => void;
+    /** Количество матчей по дням: "YYYY-MM-DD" → count */
+    dateCounts: Map<string, number>;
 
     tournaments: string[];
     tournament: string;
@@ -93,25 +97,11 @@ export default function GamesToolbar(props: Props) {
                     />
                 </form>
 
-                <div className={`gm-date${props.date ? " gm-date--active" : ""}`}>
-                    <input
-                        type="date"
-                        aria-label="Match date"
-                        value={props.date}
-                        onChange={(e) => props.onDateChange(e.target.value)}
-                    />
-                    {props.date && (
-                        <button
-                            type="button"
-                            className="gm-date__clear"
-                            onClick={() => props.onDateChange("")}
-                            aria-label="All dates"
-                            title="All dates"
-                        >
-                            ×
-                        </button>
-                    )}
-                </div>
+                <ScheduleDatePicker
+                    value={props.date}
+                    onChange={props.onDateChange}
+                    counts={props.dateCounts}
+                />
 
                 <button
                     type="button"

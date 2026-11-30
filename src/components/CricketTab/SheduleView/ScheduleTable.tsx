@@ -131,6 +131,7 @@ export default function ScheduleTable({
                     <div role='columnheader'>Start time</div>
                     <div role='columnheader'>League</div>
                     <div role='columnheader'>Format</div>
+                    <div role='columnheader'>Venue</div>
                     <div role='columnheader'>Location</div>
                 </div>
 
@@ -170,6 +171,9 @@ function ScheduleRow({ game, to }: { game: CricketGame; to?: string }) {
             <div className='schedule__cell' role='cell' data-label='Format'>
                 {game.game_format && <span className='schedule__format'>{game.game_format}</span>}
             </div>
+            <div className='schedule__cell' role='cell' data-label='Venue'>
+                {game.venue && <VenueName name={game.venue} logo={game.venue_logo}/>}
+            </div>
             <div className='schedule__cell schedule__muted' role='cell' data-label='Location'>{game.country ?? ''}</div>
         </>
     );
@@ -187,6 +191,18 @@ function TeamName({ name, logo }: { name: string; logo?: string }) {
                 ? <img className='schedule__logo' src={logo} alt='' loading='lazy' onError={() => setFailed(true)}/>
                 : <span className='schedule__logo schedule__logo--fallback'>{name.charAt(0)}</span>}
             <span className='schedule__team-name'>{name}</span>
+        </span>
+    );
+}
+
+function VenueName({ name, logo }: { name: string; logo?: string }) {
+    const [failed, setFailed] = useState(false);
+    return (
+        <span className='schedule__venue' title={name}>
+            {logo && !failed && (
+                <img className='schedule__venue-logo' src={logo} alt='' loading='lazy' onError={() => setFailed(true)}/>
+            )}
+            <span className='schedule__venue-name'>{name}</span>
         </span>
     );
 }

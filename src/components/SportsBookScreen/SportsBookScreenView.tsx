@@ -21,7 +21,7 @@ export interface MarketConfig {
 
 }
 
-const MainMarkets = ["1X2 outcome fulltime", "win-coin outcome fulltime", "winner outcome fulltime"];
+const MainMarkets = ["team with top bowler outcome result","team with top batsman outcome result","1X2 outcome fulltime", "win-coin outcome fulltime", "winner outcome fulltime"];
 const TotalMarkets = ["total runs fulltime","total ducks fulltime", "total sixes fulltime", "total fours fulltime", "total run outs fulltime", "total runs first_inning","total runs second_inning"];
 const PlayerProps = ["top-batsman outcome fulltime", "top-bowler outcome fulltime", "top-player outcome fulltime"];
 const TeamTotals=["team-total-team1 runs fulltime", "team-total-team2 runs fulltime"];
@@ -39,7 +39,6 @@ const MARKET_GROUPS: SelectGroup[] = [
 
 const LINE_STATUS_GROUPS: SelectGroup[] = [{
     items: [
-        {label: "All", value: "all"},
         {label: "Pre-Match", value: "prematch"},
         {label: "Live", value: "live"},
     ],
@@ -49,7 +48,7 @@ const DEFAULT_VALUES: MarketConfig = {
     market_config: "",
     league_id: "",
     league_id_live: "",
-    line_status: "all",
+    line_status: "prematch",
 };
 
 

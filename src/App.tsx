@@ -3,13 +3,13 @@ import React from 'react';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import './app.css';
 import ErrorView from "./components/errorPage/ErrorView";
-// import NavBar from "./components/NavBar/NavBar";
+
 
 import NavBar from "./components/MainMenu/NavBar";
 import {BetForm} from "./components/betTracker/BetForm";
 import TeamGamesView from "./components/sportsBook/teams/teamGames/TeamGamesView";
 import ValueBetsView from "./components/ValueBetsScreen/ValueBetsView";
-import {RadixTabs} from "./components/sportsBook/sportsBookTab";
+
 import EventOddsPanel from "./components/eventOddsView/EventOddsPanel";
 import CalculatorsTab from "./components/calculators/CalculatorsTab";
 import FixtureMarketsView from "./components/sportsBook/odds/fixtureMarkets/FixtureMarketsView";
@@ -35,7 +35,7 @@ import LowHoldsView from "./components/LowholdsScreen/LowHoldsView";
 import LowHoldBetView from "./components/LowholdsScreen/LowHoldBetViewPanel/LowHoldBetView";
 import MiddleBetView from "./components/MiddlesScreen/MiddleBetView";
 import MiddlebetViewPanel from "./components/MiddlesScreen/MiddleBetViewPanel/MiddlebetViewPanel";
-import GamesViewPanel from "./components/CricketTab/GamesView/GamesViewPanel";
+
 
 function App() {
 

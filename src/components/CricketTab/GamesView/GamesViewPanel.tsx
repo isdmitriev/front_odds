@@ -70,6 +70,16 @@ const GamesViewPanel = observer(() => {
 
     const filtered = Boolean(q || tournament || date);
 
+    // Матчей по дням (с учётом поиска и турнира) — для календаря
+    const dateCounts = new Map<string, number>();
+    all
+        .filter((g) => !q || [g.event_name, g.home_team, g.away_team].some((s) => (s ?? "").toLowerCase().includes(q)))
+        .filter((g) => !tournament || g.tournament_name === tournament)
+        .forEach((g) => {
+            const key = localDateKey(g.start_time);
+            if (key) dateCounts.set(key, (dateCounts.get(key) ?? 0) + 1);
+        });
+
     return (
         <div className="vb-page gm-page">
             <GamesToolbar
@@ -81,6 +91,7 @@ const GamesViewPanel = observer(() => {
                 onSearchChange={setSearch}
                 date={date}
                 onDateChange={setDate}
+                dateCounts={dateCounts}
                 tournaments={tournaments}
                 tournament={tournament}
                 onTournamentChange={setTournament}

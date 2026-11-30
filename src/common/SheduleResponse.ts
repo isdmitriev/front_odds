@@ -12,6 +12,8 @@ export interface CricketGame {
     country?: string;
     home_logo?: string;
     away_logo?: string;
+    venue?:string;
+    venue_logo?: string;
 }
 export default interface SheduleResponse{
     all_matches: CricketGame[];
