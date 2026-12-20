@@ -1,0 +1,489 @@
+/* Fonts: add the Google Fonts <link> (Barlow Condensed + JetBrains Mono) to public/index.html */
+
+/* ---------- tokens (from the P1 screen) ---------- */
+.cricket-signals {
+    --sig-yellow: #ffcd00;
+    --sig-ink: #111111;
+    --sig-orange: #ff4b1f;
+    --sig-bg: #f2f1ed;
+    --sig-panel: #e7e6e1;
+    --sig-muted: #8f8e88;
+    --sig-seg-off: rgba(17, 17, 17, 0.16);
+    --sig-display: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+    --sig-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sig-card-min: 300px; /* narrowest card */
+    --sig-group-min: 340px; /* narrowest tournament panel */
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px;
+    background: var(--sig-bg);
+    color: var(--sig-ink);
+    -webkit-font-smoothing: antialiased;
+
+    /* Tournament panels fill the width of the container, not of the window:
+       single-signal tournaments sit side by side, multi-signal ones take a full row. */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sig-group-min)), 1fr));
+    grid-auto-flow: row dense;
+    align-items: start;
+    gap: 16px;
+}
+
+.cricket-signals *,
+.cricket-signals *::before,
+.cricket-signals *::after {
+    box-sizing: inherit;
+}
+
+/* ---------- reset against global project styles ---------- */
+.cricket-signals h2,
+.cricket-signals h3,
+.cricket-signals p {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-style: normal;
+    text-align: left;
+    text-shadow: none;
+    background: none;
+}
+
+.cricket-signals button {
+    -webkit-appearance: none;
+    appearance: none;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+    text-decoration: none;
+}
+
+/* ---------- empty ---------- */
+.cricket-signals .cricket-signals__empty {
+    grid-column: 1 / -1;
+    padding: 40px 16px;
+    border-radius: 14px;
+    background: var(--sig-panel);
+    text-align: center;
+    font: 500 10px/1.4 var(--sig-mono);
+    letter-spacing: 0.1em;
+    color: var(--sig-muted);
+}
+
+/* ---------- tournament group: grey panel like "UPCOMING MATCHES" ---------- */
+.cricket-signals .sig-group {
+    min-width: 0;
+    padding: 4px 12px 12px;
+    border-radius: 14px;
+    background: var(--sig-panel);
+}
+
+.cricket-signals .sig-group--wide {
+    grid-column: 1 / -1;
+}
+
+.cricket-signals .sig-group__head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 4px 10px;
+    background: var(--sig-panel);
+}
+
+.cricket-signals .sig-group__title {
+    min-width: 0;
+    font: 500 10px/1.2 var(--sig-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sig-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cricket-signals .sig-group__count {
+    flex-shrink: 0;
+    font: 500 10px/1.2 var(--sig-mono);
+    letter-spacing: 0.1em;
+    color: var(--sig-muted);
+    white-space: nowrap;
+}
+
+.cricket-signals .sig-group__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sig-card-min)), 1fr));
+    gap: 12px;
+}
+
+/* ---------- yellow card ---------- */
+.cricket-signals .sig-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 16px 16px 18px;
+    border-radius: 14px;
+    background: var(--sig-yellow);
+}
+
+.cricket-signals .sig-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cricket-signals .sig-card__titles {
+    min-width: 0;
+    flex: 1;
+    min-height: 52px; /* title + market block: numbers stay aligned across a row */
+}
+
+.cricket-signals .sig-card__title {
+    font: 700 14px/1.15 var(--sig-display);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.cricket-signals .sig-card__market {
+    margin-top: 4px;
+    font: 500 10px/1.35 var(--sig-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.cricket-signals .sig-card__pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--sig-ink);
+    color: #fff;
+    font: 700 10px/1 var(--sig-display);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.cricket-signals .sig-card__pill--ghost {
+    background: transparent;
+    color: var(--sig-ink);
+    box-shadow: inset 0 0 0 1px var(--sig-ink);
+}
+
+.cricket-signals .sig-card__pill-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--sig-yellow);
+}
+
+.cricket-signals .sig-card__body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.cricket-signals .sig-card__fair {
+    flex-shrink: 0;
+    font: 800 52px/0.88 var(--sig-display);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.cricket-signals .sig-card__edge-block {
+    min-width: 0;
+    text-align: right;
+}
+
+.cricket-signals .sig-card__consensus {
+    font: 500 9px/1.2 var(--sig-mono);
+    letter-spacing: 0.04em;
+}
+
+.cricket-signals .sig-card__edge {
+    margin-top: 2px;
+    font: 800 25px/1 var(--sig-display);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.cricket-signals .sig-card__edge--neg {
+    color: var(--sig-orange);
+}
+
+.cricket-signals .sig-card__bar {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    gap: 3px;
+    height: 11px;
+    margin-top: 14px;
+}
+
+.cricket-signals .sig-card__seg {
+    background: var(--sig-seg-off);
+}
+
+.cricket-signals .sig-card__seg--on {
+    background: var(--sig-ink);
+}
+
+.cricket-signals .sig-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 8px;
+    margin-top: 6px;
+    margin-bottom: 16px; /* min gap to the button */
+    font: 500 9px/1.3 var(--sig-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.cricket-signals .sig-card__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: auto; /* keeps buttons aligned in a grid row */
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--sig-ink);
+    color: #fff;
+    font: 700 13px/1 var(--sig-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.cricket-signals .sig-card__btn:hover {
+    background: #2a2a2a;
+}
+
+.cricket-signals .sig-card__btn:active {
+    transform: scale(0.98);
+}
+
+.cricket-signals .sig-card__btn:focus-visible {
+    outline: 2px solid var(--sig-ink);
+    outline-offset: 3px;
+}
+
+/* ---------- match: yellow card + its other signals ---------- */
+.cricket-signals .sig-match {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* ---------- other signals list (like "UPCOMING MATCHES") ---------- */
+.cricket-signals .sig-list {
+    padding: 4px 8px 8px;
+    border-radius: 14px;
+    background: #efeee9;
+}
+
+.cricket-signals .sig-list__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 8px 6px;
+    font: 500 9px/1.2 var(--sig-mono);
+    letter-spacing: 0.1em;
+    color: var(--sig-muted);
+}
+
+.cricket-signals .sig-list__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cricket-signals .sig-list__row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 48px 44px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sig-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.cricket-signals .sig-list__code {
+    padding-right: 8px;
+    border-right: 2px solid rgba(17, 17, 17, 0.15);
+    font: 500 9px/1.4 var(--sig-mono);
+    letter-spacing: 0.04em;
+    color: var(--sig-muted);
+}
+
+.cricket-signals .sig-list__label {
+    font: 700 13px/1.2 var(--sig-display);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.cricket-signals .sig-list__fair {
+    font: 800 16px/1 var(--sig-display);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cricket-signals .sig-list__edge {
+    font: 500 9px/1 var(--sig-mono);
+    color: var(--sig-orange);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cricket-signals .sig-list__edge--neg {
+    color: var(--sig-muted);
+}
+
+/* active row from the screen: white background, orange code */
+.cricket-signals .sig-list__row:focus-visible,
+.cricket-signals .sig-list__row:active {
+    background: #fff;
+    outline: none;
+}
+
+.cricket-signals .sig-list__row:focus-visible .sig-list__code,
+.cricket-signals .sig-list__row:active .sig-list__code {
+    color: var(--sig-orange);
+    border-right-color: var(--sig-orange);
+}
+
+@media (hover: hover) {
+    .cricket-signals .sig-list__row:hover {
+        background: #fff;
+    }
+
+    .cricket-signals .sig-list__row:hover .sig-list__code {
+        color: var(--sig-orange);
+        border-right-color: var(--sig-orange);
+    }
+}
+
+.cricket-signals .sig-list__more {
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sig-muted);
+    font: 500 9px/1 var(--sig-mono);
+    letter-spacing: 0.1em;
+    cursor: pointer;
+}
+
+.cricket-signals .sig-list__more:hover {
+    color: var(--sig-ink);
+}
+
+/* ---------- roomier spacing on bigger screens ---------- */
+@media (min-width: 600px) {
+    .cricket-signals {
+        gap: 20px;
+        padding: 24px 20px;
+    }
+
+    .cricket-signals .sig-group {
+        padding: 4px 16px 16px;
+    }
+
+    .cricket-signals .sig-group__grid {
+        gap: 14px;
+    }
+}
+
+/* small phones: give the list labels room */
+@media (max-width: 400px) {
+    .cricket-signals .sig-list__row {
+        grid-template-columns: minmax(0, 1fr) 46px 42px;
+        gap: 8px;
+    }
+
+    .cricket-signals .sig-list__code {
+        display: none;
+    }
+
+    .cricket-signals .sig-list__label {
+        -webkit-line-clamp: 3;
+    }
+}
+
+/* very narrow phones (iPhone SE, 320px) */
+@media (max-width: 360px) {
+    .cricket-signals {
+        padding: 10px 8px;
+        gap: 12px;
+    }
+
+    .cricket-signals .sig-group {
+        padding: 2px 8px 8px;
+    }
+
+    .cricket-signals .sig-card {
+        padding: 14px 14px 16px;
+    }
+
+    .cricket-signals .sig-card__fair {
+        font-size: 42px;
+    }
+
+    .cricket-signals .sig-card__edge {
+        font-size: 21px;
+    }
+
+    .cricket-signals .sig-card__consensus {
+        font-size: 8px;
+        white-space: nowrap;
+    }
+
+    .cricket-signals .sig-list {
+        padding: 2px 4px 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cricket-signals .sig-card__btn,
+    .cricket-signals .sig-list__row {
+        transition: none;
+    }
+}

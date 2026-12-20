@@ -23,6 +23,7 @@ import SportsBookScreenView from "./components/SportsBookScreen/SportsBookScreen
 import ValueBetLinesView from "./components/ValueBetsScreen/ValueBetLinesScreen/ValubetLinesView";
 
 import CricketEvents from "./components/sharpApi/EventsView/CricketEvents";
+import CricketBetSignalsPanel from "./components/BetSignals/CricketBetSignalsPanel";
 import CricketTeamsView from "./components/sportmonks/CricketTeamsView";
 import CricketTeamPlayersView from "./components/sportmonks/CricketTeamPlayersView";
 import CricketTab from "./components/CricketTab/CricketTab";
@@ -46,7 +47,7 @@ function App() {
 
                 <main className="app-content">
                     <Routes>
-                        <Route path="/" element={<CricketTab/>}/>
+                        <Route path="/" element={<CricketBetSignalsPanel/>}/>
                         <Route path="cricket/*" element={<CricketTab/>}/>
                         <Route path="/landing" element={<Landing/>}/>
                         <Route path="/middles" element={<MiddleBetView/>}/>
@@ -62,7 +63,6 @@ function App() {
                         <Route path="/players/team-players/:team_id" element={<TeamPlayersView/>}/>
 
 
-                        {/*<Route path="/tournament/events/:tournament_id" element={<Events/>}/>*/}
                         <Route path="/tournament/events/:tournament_name" element={<CricketEvents/>}/>
                         <Route path="/odds/event-odds/:fixture_id" element={<EventOddsPanel/>}/>
 
