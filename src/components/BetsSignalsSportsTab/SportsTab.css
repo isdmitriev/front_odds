@@ -1,0 +1,101 @@
+/* Cricket / Football switch (P1 screen style). Same 920px base width as the feed. */
+
+.sports-tab {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #f2f1ed;
+    color: #111111;
+}
+
+.sports-tab .sports-tab__bar {
+    box-sizing: border-box;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+}
+
+.sports-tab .sports-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 10px;
+    background: #e7e6e1;
+}
+
+.sports-tab .sports-tabs__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: #8f8e88;
+    font: 700 13px/1 "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sports-tab .sports-tabs__link--active {
+    background: #111111;
+    color: #ffffff;
+}
+
+.sports-tab .sports-tabs__link:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+}
+
+@media (hover: hover) {
+    .sports-tab .sports-tabs__link:not(.sports-tabs__link--active):hover {
+        color: #111111;
+    }
+}
+
+.sports-tab .sports-tab__empty {
+    box-sizing: border-box;
+    margin: 16px 16px 0;
+    padding: 48px 16px;
+    border-radius: 14px;
+    background: #e7e6e1;
+    text-align: center;
+    color: #8f8e88;
+    font: 500 10px/1.4 "JetBrains Mono", ui-monospace, monospace;
+    letter-spacing: 0.1em;
+}
+
+@media (min-width: 600px) {
+    .sports-tab .sports-tab__bar {
+        padding: 24px 20px 0;
+    }
+
+    .sports-tab .sports-tabs {
+        max-width: 420px;
+    }
+
+    .sports-tab .sports-tab__empty {
+        margin: 24px 20px 0;
+    }
+}
+
+@media (min-width: 960px) {
+    .sports-tab .sports-tab__bar {
+        padding: 32px 24px 0;
+    }
+
+    .sports-tab .sports-tab__empty {
+        margin: 32px auto 0;
+        max-width: 872px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sports-tab .sports-tabs__link {
+        transition: none;
+    }
+}

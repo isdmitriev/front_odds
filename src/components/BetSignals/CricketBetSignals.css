@@ -12,11 +12,11 @@
     --sig-display: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
     --sig-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --sig-card-min: 300px; /* narrowest card */
-    --sig-group-min: 340px; /* narrowest tournament panel */
+    --sig-group-min: 350px; /* narrowest tournament panel */
 
     box-sizing: border-box;
     width: 100%;
-    max-width: 1280px;
+    max-width: 920px; /* desktop base width; below 920px the feed is fluid */
     margin: 0 auto;
     padding: 16px;
     background: var(--sig-bg);
@@ -86,6 +86,11 @@
     grid-column: 1 / -1;
 }
 
+/* a tournament with one match: its card always fills the panel (no empty half) */
+.cricket-signals .sig-group:not(.sig-group--wide) .sig-group__grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .cricket-signals .sig-group__head {
     position: sticky;
     top: 0;
@@ -125,6 +130,7 @@
 
 /* ---------- yellow card ---------- */
 .cricket-signals .sig-card {
+    container-type: inline-size; /* sizes below follow the card width */
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -198,32 +204,37 @@
 
 .cricket-signals .sig-card__body {
     display: flex;
+    flex-wrap: wrap; /* last resort: edge block drops below instead of overflowing */
     align-items: flex-end;
     justify-content: space-between;
-    gap: 12px;
+    gap: 6px 12px;
     margin-top: 12px;
 }
 
 .cricket-signals .sig-card__fair {
     flex-shrink: 0;
-    font: 800 52px/0.88 var(--sig-display);
+    font: 800 46px/0.88 var(--sig-display);
+    font-size: clamp(36px, 16cqi, 58px);
     letter-spacing: -0.01em;
     white-space: nowrap;
 }
 
 .cricket-signals .sig-card__edge-block {
     min-width: 0;
+    margin-left: auto;
     text-align: right;
 }
 
 .cricket-signals .sig-card__consensus {
     font: 500 9px/1.2 var(--sig-mono);
     letter-spacing: 0.04em;
+    white-space: nowrap;
 }
 
 .cricket-signals .sig-card__edge {
     margin-top: 2px;
-    font: 800 25px/1 var(--sig-display);
+    font: 800 22px/1 var(--sig-display);
+    font-size: clamp(18px, 7.5cqi, 27px);
     letter-spacing: 0.01em;
     white-space: nowrap;
 }
@@ -463,17 +474,8 @@
         padding: 14px 14px 16px;
     }
 
-    .cricket-signals .sig-card__fair {
-        font-size: 42px;
-    }
-
-    .cricket-signals .sig-card__edge {
-        font-size: 21px;
-    }
-
     .cricket-signals .sig-card__consensus {
         font-size: 8px;
-        white-space: nowrap;
     }
 
     .cricket-signals .sig-list {

@@ -1,0 +1,147 @@
+/* Telemetry tab bar, light theme.
+   Phone (< 768px): fixed to the bottom of the screen, icon above label.
+   Desktop (>= 768px): sticky bar at the top, icon beside label.
+   Fonts: Barlow Condensed (same <link> as the signals feed). */
+
+:root {
+    /* Height of the bottom bar on phones, without the iPhone home-indicator area.
+       Use it to keep page content clear of the bar (see .tabbar-offset below). */
+    --tabbar-h: 64px;
+}
+
+.tabbar {
+    --tab-bg: #f2f1ed;
+    --tab-border: #d9d8d2;
+    --tab-ink: #111111;
+    --tab-muted: #8f8e88;
+    --tab-font: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+
+    box-sizing: border-box;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom, 0px); /* iPhone home indicator */
+    background: var(--tab-bg);
+    border-top: 1px solid var(--tab-border);
+    -webkit-font-smoothing: antialiased;
+}
+
+.tabbar *,
+.tabbar *::before,
+.tabbar *::after {
+    box-sizing: border-box;
+}
+
+.tabbar .tabbar__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: var(--tabbar-h);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tabbar .tabbar__item {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.tabbar .tabbar__link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    color: var(--tab-muted);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.15s ease;
+}
+
+.tabbar .tabbar__icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.tabbar .tabbar__label {
+    font: 700 11px/1 var(--tab-font);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabbar .tabbar__link--active {
+    color: var(--tab-ink);
+}
+
+.tabbar .tabbar__link:focus-visible {
+    outline: 2px solid var(--tab-ink);
+    outline-offset: -4px;
+    border-radius: 6px;
+}
+
+@media (hover: hover) {
+    .tabbar .tabbar__link:hover {
+        color: var(--tab-ink);
+    }
+}
+
+/* Keeps page content above the bottom bar on phones. Put it on <main>. */
+.tabbar-offset {
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- desktop: top bar ---------- */
+@media (min-width: 768px) {
+    .tabbar {
+        position: sticky;
+        top: 0;
+        bottom: auto;
+        padding-bottom: 0;
+        border-top: 0;
+        border-bottom: 1px solid var(--tab-border);
+    }
+
+    .tabbar .tabbar__list {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        height: 56px;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .tabbar .tabbar__link {
+        flex: none;
+        flex-direction: row;
+        gap: 8px;
+        padding: 0 20px;
+        border-bottom: 2px solid transparent;
+    }
+
+    .tabbar .tabbar__label {
+        font-size: 13px;
+    }
+
+    .tabbar .tabbar__link--active {
+        border-bottom-color: var(--tab-ink);
+    }
+
+    .tabbar-offset {
+        padding-bottom: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tabbar .tabbar__link {
+        transition: none;
+    }
+}

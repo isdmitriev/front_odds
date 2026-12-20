@@ -4,6 +4,7 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import {livefixturesStore} from "./common/store/DataStore";
+import CricketApp from "./components/CricketAppp/CricketApp";
 import{sheduleStore} from "./common/store/SheduleStore";
 
 livefixturesStore.connect();
@@ -14,7 +15,7 @@ const root = ReactDOM.createRoot(
 );
 root.render(
   <React.StrictMode>
-    <App />
+    <CricketApp />
   </React.StrictMode>
 );
 
